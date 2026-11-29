@@ -42,7 +42,6 @@ export const PROJECT_CATEGORIES = [
   "All Projects",
   "Web Development",
   "Machine Learning",
-  "Deep Learning",
   "Generative AI",
   "Multimodal AI",
   "Computer Vision",
@@ -153,7 +152,7 @@ export const projects: Project[] = [
       "A cleaning-products brand selling only on WhatsApp needed a real storefront — browsable products, real prices, and an easy way to order — without losing the personal WhatsApp touch.",
     features: [
       "20 products + 9 bundles with real prices",
-      "BUNTO-style rotating product-ring hero",
+      "Rotating product-ring hero",
       "COD + WhatsApp checkout",
       "10% coupon (EVERSHINE10)",
       "Lahore flat shipping Rs 150",

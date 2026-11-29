@@ -63,7 +63,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToHash />
-          <Suspense fallback={<div className="min-h-screen" />}>
+          <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-muted-foreground text-sm">Loading…</div>}>
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/ai-skin-specialist" element={<AiSkinSpecialist />} />

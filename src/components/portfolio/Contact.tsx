@@ -107,8 +107,8 @@ const Contact = memo(() => {
             <div className="space-y-3 sm:space-y-4">
               {[
                 { icon: Mail, label: "adiltariq0327@gmail.com", href: "mailto:adiltariq0327@gmail.com" },
-                { icon: Phone, label: "03706710778", href: "tel:+923706710778" },
-                { icon: Linkedin, label: "LinkedIn Profile", href: "https://www.linkedin.com/in/innovex-marketing-41bb13392/" },
+                { icon: Phone, label: "+92 370 6710778", href: "tel:+923706710778" },
+                { icon: Linkedin, label: "LinkedIn Profile", href: "https://www.linkedin.com/in/adil-tariq-ai/" },
                 { icon: MessageCircle, label: "WhatsApp Available", href: `https://wa.me/${WHATSAPP_NUMBER}` },
                 { icon: MapPin, label: "Available Worldwide", href: undefined },
               ].map((item) => (

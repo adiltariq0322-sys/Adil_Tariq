@@ -12,7 +12,7 @@ const faqs = [
   },
   {
     q: "What is a RAG chatbot and how can it help my business?",
-    a: "A RAG (Retrieval-Augmented Generation) chatbot combines a large language model with your private knowledge base, so it answers customer or employee questions using your own documents — accurately and without hallucinations. It provides 24/7 instant answers and takes pressure off your team.",
+    a: "A RAG (Retrieval-Augmented Generation) chatbot combines a large language model with your private knowledge base, so it answers customer or employee questions using your own documents — accurately, grounded in what your business actually says. It provides 24/7 instant answers and takes pressure off your team.",
   },
   {
     q: "How can AI automation help my business?",
@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "How do we start working together?",
-    a: "Use the contact form on the website or message us on WhatsApp. You'll get a free demo and a custom quote within 24 hours.",
+    a: "Use the contact form on the website or message us on WhatsApp. You'll get a free demo and a custom quote within 2 days.",
   },
   {
     q: "Which languages does the website support?",

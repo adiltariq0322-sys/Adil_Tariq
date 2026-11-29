@@ -1,4 +1,5 @@
 import { memo, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Check,
@@ -388,7 +389,7 @@ const ProjectDetails = ({
 }) => {
   const Icon = project.icon;
   const [videoError, setVideoError] = useState(false);
-  return (
+  return createPortal(
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -618,7 +619,7 @@ const ProjectDetails = ({
         </div>
       </motion.div>
     </motion.div>
-  );
+  ), document.body);
 };
 
 const Section = ({

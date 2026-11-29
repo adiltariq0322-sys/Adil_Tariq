@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, ExternalLink } from "lucide-react";
+import { Github, Linkedin } from "lucide-react";
 
 const Footer = memo(() => (
   <footer className="border-t border-border/50 py-6 sm:py-8 md:py-10 px-4">
@@ -16,9 +16,8 @@ const Footer = memo(() => (
 
       <div className="flex items-center gap-3 sm:gap-4">
         {[
-          { icon: Linkedin, href: "https://www.linkedin.com/in/innovex-marketing-41bb13392/", label: "LinkedIn" },
-          { icon: ExternalLink, href: "#", label: "Fiverr" },
-          { icon: Github, href: "#", label: "GitHub" },
+          { icon: Linkedin, href: "https://www.linkedin.com/in/adil-tariq-ai/", label: "LinkedIn" },
+          { icon: Github, href: "https://github.com/adiltariq234", label: "GitHub" },
         ].map((s) => (
           <a
             key={s.label}
