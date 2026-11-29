@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
 import { Bot, Layers, Globe, Zap } from "lucide-react";
-import portrait from "@/assets/adil-tariq-portrait.webp";
+import portrait from "@/assets/adil-tariq-about.webp";
 
 const highlights = [
   { icon: Bot, label: "Projects Delivered", value: "19" },
