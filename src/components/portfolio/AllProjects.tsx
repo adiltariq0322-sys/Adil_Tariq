@@ -618,8 +618,9 @@ const ProjectDetails = ({
           </div>
         </div>
       </motion.div>
-    </motion.div>
-  ), document.body);
+    </motion.div>,
+    document.body
+  );
 };
 
 const Section = ({
