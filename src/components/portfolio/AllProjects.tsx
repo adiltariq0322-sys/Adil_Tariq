@@ -36,10 +36,21 @@ const AllProjects = memo(() => {
     [],
   );
 
-  const visible = useMemo(
-    () => filterProjects(projects, active, query).sort(sortByPriority),
-    [active, query],
+  // The two projects in the Featured strip above are shown once there;
+  // hide them from the grid in the default view so no project appears twice.
+  // Filtered / searched views still show every match.
+  const featuredStripIds = useMemo(
+    () => new Set(featured.slice(0, 2).map((p) => p.id)),
+    [featured],
   );
+
+  const visible = useMemo(() => {
+    const list = filterProjects(projects, active, query).sort(sortByPriority);
+    const isDefaultView = active === "All Projects" && query.trim() === "";
+    return isDefaultView
+      ? list.filter((p) => !featuredStripIds.has(p.id))
+      : list;
+  }, [active, query, featuredStripIds]);
 
   const counts = useMemo(() => {
     const map: Record<string, number> = { "All Projects": projects.length };

@@ -109,7 +109,7 @@ export const projects: Project[] = [
     secondaryCategories: ["Generative AI"],
     tagline: "Scroll-Cinematic Website · AI Video · Real Estate",
     shortDescription:
-      "A scroll-cinematic luxury real estate website for Los Angeles. As visitors scroll, the camera flies through four AI-generated scenes — Hollywood Hills, Bel Air, a crafted interior, and the residence at golden hour — turning the page into a guided tour of the property.",
+      "A scroll-cinematic website for a Los Angeles luxury brokerage. As visitors scroll, the camera flies through four AI-generated scenes — Hollywood Hills, Bel Air, a crafted interior, and the residence at golden hour — a guided tour across four Los Angeles residences.",
     overview:
       "A concept luxury real estate website for a fictional Los Angeles brand. Scrolling flies the camera through four residences — a Hollywood Hills approach, a Bel Air entry, a crafted interior, and a golden-hour residence finale. All four scenes are AI-generated video dives (1080p on desktop, portrait 720p on mobile so the effect matches on every phone), chained into one seamless scroll-driven journey with the lets-scroll engine and crossfade transitions. Dark premium theme in charcoal, ivory, and brass.",
     problemStatement:
@@ -182,13 +182,13 @@ export const projects: Project[] = [
     title: "AI with ADIL — Luxury Villa Flythrough",
     category: "Web Development",
     secondaryCategories: ["Generative AI"],
-    tagline: "Scroll-Cinematic Website · AI Video · Real Estate",
+    tagline: "Scroll-Cinematic Villa Tour · AI Video · Single Property",
     shortDescription:
-      "A scroll-driven cinematic villa website. As visitors scroll, the camera flies through four AI-generated scenes — a dusk exterior, a warm corridor, a double-height atrium with an indoor pool, and a daylight exterior — turning the page into a walkthrough of the home.",
+      "A single-villa walkthrough built as the AI with ADIL showpiece for scroll-cinematic property tours. One home, dusk to daylight — a continuous AI-generated flight through the exterior, corridor, atrium and pool, toured entirely by scrolling.",
     overview:
       "A luxury villa website where scrolling flies the camera through the property: a dusk exterior, a warm interior corridor, a double-height atrium with a skylight and indoor pool, and a daylight exterior. All four scenes are AI-generated video dives (Google Flow), chained into one seamless scroll-driven journey with the lets-scroll engine and crossfade transitions, with mobile-optimized video variants included. Brand: AI with ADIL.",
     problemStatement:
-      "Still photos cannot convey the feeling of walking through a villa. Here, the scroll is the tour — the camera glides through the home as the visitor scrolls.",
+      "This is the format demo itself: one villa, one continuous flight, built under the AI with ADIL brand to show a broker what a scroll-driven tour feels like on their own listing.",
     features: [
       "4 AI-generated video dives chained into one scroll journey",
       "Scroll-scrubbed camera flights with crossfade transitions",
