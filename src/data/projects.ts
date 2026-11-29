@@ -110,11 +110,11 @@ export const projects: Project[] = [
     secondaryCategories: ["Generative AI"],
     tagline: "Scroll-Cinematic Website · AI Video · Real Estate",
     shortDescription:
-      "A dark, scroll-cinematic luxury real estate website for Los Angeles — the camera flies through 4 AI-generated scenes (Hollywood Hills, Bel Air, interior craft, the residence) as you scroll. Built with the lets-scroll engine.",
+      "A scroll-cinematic luxury real estate website for Los Angeles. As visitors scroll, the camera flies through four AI-generated scenes — Hollywood Hills, Bel Air, a crafted interior, and the residence at golden hour — turning the page into a guided tour of the property.",
     overview:
-      "A concept luxury real estate website for a fictional Los Angeles brand: scrolling flies the camera through four residences — a Hollywood Hills approach, a Bel Air entry, a crafted interior, and a golden-hour residence finale. All four scenes are AI-generated video dives (1080p on desktop, portrait 720p variants on phones so the effect matches on every mobile), chained into one seamless scroll-driven journey with the lets-scroll engine — scenes crossfade between dives. Dark premium theme: charcoal, ivory and brass.",
+      "A concept luxury real estate website for a fictional Los Angeles brand. Scrolling flies the camera through four residences — a Hollywood Hills approach, a Bel Air entry, a crafted interior, and a golden-hour residence finale. All four scenes are AI-generated video dives (1080p on desktop, portrait 720p on mobile so the effect matches on every phone), chained into one seamless scroll-driven journey with the lets-scroll engine and crossfade transitions. Dark premium theme in charcoal, ivory, and brass.",
     problemStatement:
-      "A property website with only still photos cannot sell the feeling of arriving at a home. This site makes the scroll itself the tour — the camera glides from the ridge to the front door and through the rooms as the visitor scrolls.",
+      "Still photos cannot convey the experience of arriving at a home. Here, the scroll is the tour — the camera glides from the ridge to the front door and through the rooms as the visitor scrolls.",
     features: [
       "4 AI-generated video dives chained into one scroll journey",
       "Scroll-scrubbed camera flights with crossfade transitions",
@@ -123,7 +123,7 @@ export const projects: Project[] = [
       "Scene navigation with dot rail and per-scene copy",
     ],
     tech: ["lets-scroll", "Google Flow", "AI Video Generation", "Scroll Animation", "Vercel"],
-    result: "Live scroll-cinematic site — 4 scenes, 1080p desktop + portrait mobile clips",
+    result: "Live scroll-cinematic website — four scenes, 1080p desktop and portrait mobile video",
     metrics: [
       { label: "Scenes", value: "4" },
       { label: "Video dives", value: "4" },
@@ -146,22 +146,24 @@ export const projects: Project[] = [
     category: "Web Development",
     tagline: "Luxury E-Commerce Store · Next.js · WooCommerce",
     shortDescription:
-      "A luxury headless e-commerce storefront for EverShine cleaning products — Next.js + WooCommerce, rotating product-ring hero, real prices, COD + WhatsApp checkout.",
+      "A headless e-commerce storefront for EverShine cleaning products — Next.js and WooCommerce, with a rotating product-ring hero, real prices, and COD and WhatsApp checkout.",
     overview:
-      "EverShine's online store — a Next.js headless storefront on WooCommerce: 21 cleaning products + 9 bundles with real prices, a BUNTO-style rotating product ring hero, COD and WhatsApp ordering, Lahore flat shipping, and a 10% coupon. Luxury navy + gold design, fully responsive.",
+      "EverShine's online store — a Next.js headless storefront on WooCommerce with 20 cleaning products and 9 bundles at real prices, a rotating product-ring hero, COD and WhatsApp ordering, flat Rs 150 Lahore delivery, a self-RAG AI assistant that answers customer questions from the live catalog, and 'Apna Package Banayein' — a build-your-own bundle with Rs 90 off any 3+ products. Luxury navy-and-gold design, fully responsive.",
     problemStatement:
-      "A cleaning-products brand selling on WhatsApp alone needed a real storefront — browsable products, real prices, and an easy way to order — without losing the personal WhatsApp touch.",
+      "A cleaning-products brand selling only on WhatsApp needed a real storefront — browsable products, real prices, and an easy way to order — without losing the personal WhatsApp touch.",
     features: [
-      "21 products + 9 bundles with real prices",
+      "20 products + 9 bundles with real prices",
       "BUNTO-style rotating product-ring hero",
       "COD + WhatsApp checkout",
       "10% coupon (EVERSHINE10)",
       "Lahore flat shipping Rs 150",
+      "Build-your-own package — any 3+ products, Rs 90 off",
+      "Self-RAG AI assistant answering from the live catalog",
     ],
     tech: ["Next.js", "WooCommerce", "React", "Tailwind CSS", "Vercel"],
     result: "Live storefront — all 55 BeyondSEO audit issues fixed live",
     metrics: [
-      { label: "Products", value: "21" },
+      { label: "Products", value: "20" },
       { label: "Bundles", value: "9" },
       { label: "SEO issues fixed", value: "55" },
     ],
@@ -183,11 +185,11 @@ export const projects: Project[] = [
     secondaryCategories: ["Generative AI"],
     tagline: "Scroll-Cinematic Website · AI Video · Real Estate",
     shortDescription:
-      "A scroll-driven cinematic villa website — the camera flies through 4 AI-generated scenes (dusk exterior, corridor, atrium, daylight) as you scroll. Built with the lets-scroll engine.",
+      "A scroll-driven cinematic villa website. As visitors scroll, the camera flies through four AI-generated scenes — a dusk exterior, a warm corridor, a double-height atrium with an indoor pool, and a daylight exterior — turning the page into a walkthrough of the home.",
     overview:
-      "A luxury villa website where scrolling flies the camera through the property: a dusk exterior, a warm interior corridor, a double-height atrium with skylight and indoor pool, and a daylight exterior. All four scenes are AI-generated video dives (Google Flow), chained into one seamless scroll-driven journey with the lets-scroll engine — scenes crossfade between dives. Mobile-optimized video variants included. Brand: AI with ADIL.",
+      "A luxury villa website where scrolling flies the camera through the property: a dusk exterior, a warm interior corridor, a double-height atrium with a skylight and indoor pool, and a daylight exterior. All four scenes are AI-generated video dives (Google Flow), chained into one seamless scroll-driven journey with the lets-scroll engine and crossfade transitions, with mobile-optimized video variants included. Brand: AI with ADIL.",
     problemStatement:
-      "A property website with only still photos cannot sell the feeling of walking through a villa. This site makes the scroll itself the tour — the camera glides through the home as the visitor scrolls.",
+      "Still photos cannot convey the feeling of walking through a villa. Here, the scroll is the tour — the camera glides through the home as the visitor scrolls.",
     features: [
       "4 AI-generated video dives chained into one scroll journey",
       "Scroll-scrubbed camera flights with crossfade transitions",
@@ -196,7 +198,7 @@ export const projects: Project[] = [
       "Warm cream + gold luxury theme",
     ],
     tech: ["lets-scroll", "Google Flow", "AI Video Generation", "Scroll Animation", "Vercel"],
-    result: "Live scroll-cinematic villa site — visual check passed on all 4 scenes",
+    result: "Live scroll-cinematic villa website — all four scenes verified on desktop and mobile",
     metrics: [
       { label: "Scenes", value: "4" },
       { label: "Video dives", value: "4" },
@@ -255,11 +257,11 @@ export const projects: Project[] = [
     category: "Web Development",
     tagline: "Restaurant Website · Menu · WhatsApp Ordering",
     shortDescription:
-      "A welcoming restaurant website showcasing the menu, local location, and direct WhatsApp ordering for NICE Fast Food in Kahna Nau.",
+      "A restaurant website for NICE Fast Food & Broast in Kahna Nau, Lahore — menu discovery, special offers, and direct WhatsApp ordering.",
     overview:
-      "Designed and built a restaurant website for NICE Fast Food & Broast. The experience introduces the local restaurant, presents popular menu items and special offers, and helps customers find the Kahna Nau location or ask about current prices and availability through WhatsApp.",
+      "A website for NICE Fast Food & Broast, a local restaurant in Kahna Nau, Lahore. It introduces the restaurant, presents popular menu items and special offers, and lets customers find the location or ask about prices and availability directly on WhatsApp.",
     problemStatement:
-      "Local diners need a simple way to explore the menu, find the restaurant, and ask about current prices before placing an order.",
+      "Local diners need a simple way to explore the menu, find the restaurant, and check prices before ordering.",
     features: [
       "Restaurant introduction and location details",
       "Popular menu items and special-offer sections",
@@ -267,7 +269,7 @@ export const projects: Project[] = [
       "Click-to-call contact information",
     ],
     tech: ["Responsive Web Design", "Restaurant Website", "Menu & Offers", "WhatsApp Ordering"],
-    result: "Restaurant website with menu discovery and direct ordering enquiries",
+    result: "Live restaurant website — menu discovery with direct WhatsApp ordering enquiries",
     metrics: [
       { label: "Menu highlights", value: "8" },
       { label: "Service area", value: "Kahna Nau, Lahore" },
@@ -290,11 +292,11 @@ export const projects: Project[] = [
     category: "Web Development",
     tagline: "Restaurant Website · Menu · Reservations",
     shortDescription:
-      "An editorial restaurant website for a London kitchen and wine bar, with signature dishes, opening hours, reservations, and a digital dining concierge.",
+      "An editorial website for Aurelle, a London kitchen and wine bar — signature dishes, opening hours, reservations, and a digital dining concierge.",
     overview:
-      "Designed and built an immersive restaurant website for Aurelle, a modern kitchen and wine bar concept in London. The site brings the dining atmosphere forward, makes signature dishes and opening hours easy to explore, and provides reservation links alongside a digital concierge for common menu questions.",
+      "An immersive website for Aurelle, a modern kitchen and wine bar concept in London. The design leads with the dining atmosphere, makes signature dishes and opening hours easy to explore, and connects guests to reservations and a digital concierge for menu questions.",
     problemStatement:
-      "A restaurant's digital presence should communicate its atmosphere while making the menu, visit details, and booking path easy to find.",
+      "A restaurant's website should communicate its atmosphere while making the menu, visit details, and the booking path easy to find.",
     features: [
       "Full-screen restaurant introduction and visual identity",
       "Signature dishes and categorized menu browsing",
@@ -303,7 +305,7 @@ export const projects: Project[] = [
       "Digital concierge for menu and dining questions",
     ],
     tech: ["Responsive Web Design", "Restaurant Website", "Menu Discovery", "Reservations", "AI Concierge"],
-    result: "Restaurant discovery experience connecting menu exploration to reservations",
+    result: "Live restaurant experience connecting menu exploration to reservations",
     metrics: [
       { label: "Menu categories", value: "5" },
       { label: "Location", value: "London" },
@@ -326,11 +328,11 @@ export const projects: Project[] = [
     category: "Web Development",
     tagline: "Real Estate · Neighborhood Discovery · Property Tours",
     shortDescription:
-      "A visual real-estate discovery experience connecting neighborhood context, verified listings, property tours, and the path to move-in.",
+      "A real-estate discovery experience connecting neighborhood context, verified listings, property tours, and the path to move-in.",
     overview:
-      "Designed and built a real-estate website for Marbrook Estates, presenting the home-search journey as four connected stages: neighborhood discovery, verified property listings, immersive property tours, and move-in support. The experience highlights local context such as schools, commutes, parks, listing details, and tour options.",
+      "A real-estate website for Marbrook Estates, presenting the home-search journey as four connected stages: neighborhood discovery, verified property listings, immersive property tours, and move-in support — with local context on schools, commutes, and parks, plus listing details and tour options.",
     problemStatement:
-      "Home seekers need more context than a listing photo alone; they want to understand the neighborhood, inspect a property, and know what comes next.",
+      "Home seekers need more than a listing photo — they want to understand the neighborhood, inspect a property, and know what comes next.",
     features: [
       "Four-stage neighborhood-to-move-in website experience",
       "Neighborhood context for schools, commutes, and parks",
@@ -339,7 +341,7 @@ export const projects: Project[] = [
       "Calls to action for browsing listings and contacting an agent",
     ],
     tech: ["Responsive Web Design", "Real Estate Website", "Property Discovery", "Neighborhood Guides", "Tour Experience"],
-    result: "Guided real-estate discovery experience from neighborhood to move-in",
+    result: "Live discovery experience guiding buyers from neighborhood to move-in",
     metrics: [
       { label: "Journey stages", value: "4" },
       { label: "Markets presented", value: "40+" },
@@ -362,9 +364,9 @@ export const projects: Project[] = [
     category: "Web Development",
     tagline: "Education · Institute Website · Lahore",
     shortDescription:
-      "A polished institute website introducing Azeem Inspiration, its academic programs, student-focused approach, and admission information.",
+      "The institute website for Azeem Inspiration Institute in Kahna Nau, Lahore — academic programs, admissions information, and a student-focused approach.",
     overview:
-      "Designed and built the public website for Azeem's Inspiration Institute in Kahna Nau, Lahore. The site introduces the academy and its leadership, presents programs for school, college, and ADP students, and helps families find key information about activities, fees, timings, location, and admissions.",
+      "The public website for Azeem Inspiration Institute in Kahna Nau, Lahore. It introduces the academy and its leadership, presents programs for school, college, and ADP students, and gives families clear information on activities, fees, timings, location, and admissions.",
     problemStatement:
       "Students and families need a clear, welcoming place to understand the institute's programs and find practical admission details.",
     features: [
@@ -375,7 +377,7 @@ export const projects: Project[] = [
       "Student activities and learning approach",
     ],
     tech: ["Web Design", "Responsive Website", "Program Discovery", "Admissions Information"],
-    result: "Complete public website for the institute",
+    result: "Live public website covering programs, fees, and admissions",
     metrics: [
       { label: "Student levels", value: "9th–ADP" },
       { label: "Location", value: "Kahna Nau, Lahore" },
