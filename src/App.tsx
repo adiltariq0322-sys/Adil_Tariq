@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
@@ -15,6 +16,7 @@ const AdilGPT = lazy(() => import("./pages/AdilGPT.tsx"));
 const NoirPantry = lazy(() => import("./pages/NoirPantry.tsx"));
 const Blog = lazy(() => import("./pages/Blog.tsx"));
 const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
+const Quote = lazy(() => import("./pages/Quote.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -57,6 +59,7 @@ const App = () => (
     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
   >
   <QueryClientProvider client={queryClient}>
+    <Analytics />
     <LanguageProvider>
       <TooltipProvider>
         <Toaster />
@@ -71,6 +74,7 @@ const App = () => (
               <Route path="/noir-pantry" element={<NoirPantry />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/quote" element={<Quote />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
