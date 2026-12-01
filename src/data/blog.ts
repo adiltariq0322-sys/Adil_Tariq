@@ -12,6 +12,7 @@ import smbAiMd from "../content/blog/two-thirds-of-small-businesses-now-use-ai.m
 import shoppingAgentsMd from "../content/blog/ai-shopping-agents-checkout.md?raw";
 import brandSearchMd from "../content/blog/google-ai-answers-your-brand-search.md?raw";
 import chatgptAdsMd from "../content/blog/chatgpt-ads-go-global-early-roi-warning.md?raw";
+import gartnerRoiMd from "../content/blog/gartner-only-4-percent-ai-roi-small-business.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -144,6 +145,17 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(chatgptAdsMd),
+  },
+  {
+    slug: "gartner-only-4-percent-ai-roi-small-business",
+    title: "Only 4% of businesses got the AI return they expected — here's how to be one of them",
+    excerpt:
+      "Gartner found that just 4% of customer service teams achieved the ROI they expected from AI — even as AI spending jumped 38%. The problem isn't the technology. It's how most businesses buy and measure it. Here's the honest fix.",
+    date: "2026-12-01",
+    image: "/images/blog/gartner-only-4-percent-ai-roi-small-business.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(gartnerRoiMd),
   },
 ];
 
