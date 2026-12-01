@@ -13,6 +13,7 @@ import shoppingAgentsMd from "../content/blog/ai-shopping-agents-checkout.md?raw
 import brandSearchMd from "../content/blog/google-ai-answers-your-brand-search.md?raw";
 import chatgptAdsMd from "../content/blog/chatgpt-ads-go-global-early-roi-warning.md?raw";
 import gartnerRoiMd from "../content/blog/gartner-only-4-percent-ai-roi-small-business.md?raw";
+import schoolMd from "../content/blog/smart-school-website-admissions-automation.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -156,6 +157,17 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(gartnerRoiMd),
+  },
+  {
+    slug: "smart-school-website-admissions-automation",
+    title: "What a smart school website should do — beyond a brochure with your phone number on it",
+    excerpt:
+      "Most school websites are a digital brochure. Parents visit, find nothing they need, and call the school instead. A smart school website takes admissions, confirms them on WhatsApp, collects fees and publishes results — here is what to ask for.",
+    date: "2026-12-01",
+    image: "/images/blog/smart-school-website-admissions-automation.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(schoolMd),
   },
 ];
 

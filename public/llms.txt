@@ -84,6 +84,7 @@ A: Auto-detection plus a manual switcher for English, Urdu, Arabic, Hindi, Spani
   - [Google's AI now answers for your business before you do](https://adil-tariq-ai.vercel.app/blog/google-ai-answers-your-brand-search)
   - [ChatGPT Ads just went global — but the early numbers say test before you spend](https://adil-tariq-ai.vercel.app/blog/chatgpt-ads-go-global-early-roi-warning)
   - [Only 4% of businesses got the AI return they expected — here's how to be one of them](https://adil-tariq-ai.vercel.app/blog/gartner-only-4-percent-ai-roi-small-business)
+  - [What a smart school website should do — beyond a brochure with your phone number on it](https://adil-tariq-ai.vercel.app/blog/smart-school-website-admissions-automation)
 - [About](https://adil-tariq-ai.vercel.app/#about): Background, mission, and credentials
 - [Services](https://adil-tariq-ai.vercel.app/#services): Full breakdown of AI engineering offerings
 - [Projects](https://adil-tariq-ai.vercel.app/#projects): Case studies with metrics and outcomes
