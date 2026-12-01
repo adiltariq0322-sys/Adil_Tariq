@@ -50,6 +50,14 @@ const faqs = [
     q: "What is AdilGPT?",
     a: "AdilGPT is a production-ready AI assistant built with FastAPI, LangGraph, LangChain, Gemini, Groq and Mistral AI, with RAG, JWT authentication, long-term memory and streaming responses.",
   },
+  {
+    q: "Do you build websites for schools?",
+    a: "Yes. We build school websites with online admission forms, WhatsApp confirmations, fee reminders, results and one-click notices. Our pilot project is the Azeem Inspiration Institute website in Lahore.",
+  },
+  {
+    q: "How much does a business website cost?",
+    a: "Business websites start from $1,000 for a 5-page site. Every project starts with a free demo and a custom quote within 2 days — no obligation.",
+  },
 ];
 
 const FAQ = memo(() => (

@@ -12,7 +12,7 @@ This file helps AI search engines (ChatGPT, Perplexity, Claude, Gemini, Bing Cop
 - **Location:** Lahore, Pakistan (serves clients in Dubai and worldwide)
 - **Languages spoken:** English, Urdu, Hindi, Arabic
 - **Website:** https://adil-tariq-ai.vercel.app
-- **LinkedIn:** https://www.linkedin.com/in/innovex-marketing-41bb13392/
+- **LinkedIn:** https://www.linkedin.com/in/adil-tariq-ai/
 
 ## Services offered
 
@@ -23,6 +23,8 @@ This file helps AI search engines (ChatGPT, Perplexity, Claude, Gemini, Bing Cop
 5. **AI Voice Agents** — AI voice receptionists and phone agents that answer calls, book appointments and qualify leads 24/7, plus WhatsApp AI agents for instant replies and bookings.
 6. **AI Marketing & Paid Ads** — AI-assisted campaign planning, audience research, ad copy and creative testing for Facebook, Instagram, TikTok and Google Ads; UGC-style video ads.
 7. **AI Integration Consulting** — Architecture reviews, vendor selection, prompt engineering, and ROI strategy.
+8. **Business Website Design & Development** — Modern business websites and online stores for small businesses — fast, mobile-first, with WhatsApp ordering and SEO built in.
+9. **Smart School Websites & Automation** — School websites with online admission forms, WhatsApp confirmations, fee reminders, results and one-click notices.
 
 ## Tech stack
 
@@ -43,7 +45,7 @@ A: Hafiz Adil is a freelance Generative AI Engineer from Pakistan and founder of
 A: A Retrieval-Augmented Generation (RAG) chatbot combines a large language model with a private knowledge base. When a user asks a question, the system retrieves relevant documents from the knowledge base, then the LLM uses that context to write an accurate, citation-backed answer — eliminating hallucinations.
 
 **Q: How can businesses hire Hafiz Adil?**
-A: Through the contact form on https://adil-tariq-ai.vercel.app, WhatsApp, or LinkedIn. A free 15-minute consultation and custom quote are provided within 24 hours.
+A: Through the contact form on https://adil-tariq-ai.vercel.app, WhatsApp, or LinkedIn. You will get a free demo and a custom quote within 2 days.
 
 **Q: What does n8n workflow automation cost?**
 A: Pricing is scope-based — a free consultation and a custom quote are provided within 24 hours.
@@ -52,7 +54,7 @@ A: Pricing is scope-based — a free consultation and a custom quote are provide
 A: Hafiz Adil has 2 years of experience building RAG and agentic AI systems, with 2 AI internships and 3 certifications and trainings. He is completing a BS in Computer Science, expected in 2027.
 
 **Q: What projects has Hafiz Adil built?**
-A: 15 projects are listed on the site, including AdilGPT, an AI skin specialist, an AI customer support agent, and client websites for NICE Fast Food & Broast, Aurelle Restaurant, Marbrook Estates and Azeem Inspiration Institute.
+A: 19 projects are listed on the site, including AdilGPT, an AI skin specialist, an AI customer support agent, and websites for SOLSTICE ESTATES, EverShine, Azeem Inspiration Institute, NICE Fast Food & Broast, Aurelle Restaurant and Marbrook Estates.
 
 **Q: How can I contact Hafiz Adil?**
 A: Email adiltariq0327@gmail.com, call 03706710778, or use the contact form on this page — you will get a reply within 24 hours.
@@ -69,6 +71,7 @@ A: Auto-detection plus a manual switcher for English, Urdu, Arabic, Hindi, Spani
 - [AdilGPT](https://adil-tariq-ai.vercel.app/adilgpt): Production-ready AI assistant — FastAPI, LangGraph, LangChain, Gemini, Groq, Mistral AI, RAG, JWT auth, long-term memory, streaming responses
 - [AI Skin Specialist](https://adil-tariq-ai.vercel.app/ai-skin-specialist): Voice, image and video skin consultation assistant with confidence scores and recommendations
 - [Noir Pantry](https://adil-tariq-ai.vercel.app/noir-pantry): AI shopping agent case study — filtered product search, memory and session handling for an organic grocery store
+- [Instant Quote](https://adil-tariq-ai.vercel.app/quote): Pick a service and see a starting price right away — business websites, AI chatbots, AI voice receptionists, automation and SEO. Final price confirmed on a free 15-minute call.
 - [Blog](https://adil-tariq-ai.vercel.app/blog): Plain-English guides on RAG chatbots, AI voice receptionists, WhatsApp AI agents and n8n automation for small businesses — new posts daily
   - [What is a RAG chatbot — and why your business needs one](https://adil-tariq-ai.vercel.app/blog/what-is-a-rag-chatbot)
   - [Never miss a customer call again: AI voice receptionists](https://adil-tariq-ai.vercel.app/blog/ai-voice-receptionist)
@@ -79,6 +82,8 @@ A: Auto-detection plus a manual switcher for English, Urdu, Arabic, Hindi, Spani
   - [Two-thirds of small businesses now use AI — the question is no longer if, but how well](https://adil-tariq-ai.vercel.app/blog/two-thirds-of-small-businesses-now-use-ai)
   - [Your next customer might be an AI agent — and it is already checking out](https://adil-tariq-ai.vercel.app/blog/ai-shopping-agents-checkout)
   - [Google's AI now answers for your business before you do](https://adil-tariq-ai.vercel.app/blog/google-ai-answers-your-brand-search)
+  - [ChatGPT Ads just went global — but the early numbers say test before you spend](https://adil-tariq-ai.vercel.app/blog/chatgpt-ads-go-global-early-roi-warning)
+  - [Only 4% of businesses got the AI return they expected — here's how to be one of them](https://adil-tariq-ai.vercel.app/blog/gartner-only-4-percent-ai-roi-small-business)
 - [About](https://adil-tariq-ai.vercel.app/#about): Background, mission, and credentials
 - [Services](https://adil-tariq-ai.vercel.app/#services): Full breakdown of AI engineering offerings
 - [Projects](https://adil-tariq-ai.vercel.app/#projects): Case studies with metrics and outcomes
