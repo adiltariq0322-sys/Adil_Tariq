@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Brain, Bot, Workflow, Code2, Globe, AudioLines, Clapperboard, Megaphone, Search, ArrowRight, type LucideIcon } from "lucide-react";
+import { Brain, Bot, Workflow, Code2, Globe, AudioLines, Clapperboard, Megaphone, Search, Smartphone, ArrowRight, type LucideIcon } from "lucide-react";
 import { useRef, type MouseEvent, memo } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -66,6 +66,7 @@ const services = [
   { icon: AudioLines, title: "AI Voice Agents", desc: "AI receptionists that answer calls, qualify leads and book appointments while you work." },
   { icon: Clapperboard, title: "UGC Ads & Short-Form Video", desc: "UGC-style video ads that make your product clear, relatable and easy to buy." },
   { icon: Megaphone, title: "AI Marketing & Paid Ads", desc: "AI-assisted campaigns and ad creative for Facebook, Instagram, TikTok and Google — measured on leads and sales." },
+  { icon: Smartphone, title: "Mobile App Development (Flutter)", desc: "Flutter apps for Android and iOS from one codebase — fast, native-feel, connected to your website, chatbot and automation." },
 ];
 
 const Services = memo(() => (
@@ -80,7 +81,7 @@ const Services = memo(() => (
       >
         <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">What We Do</p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">Everything your business needs to grow</h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">AI agents, websites, automation and SEO — built for small businesses, delivered live.</p>
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">AI agents, websites, mobile apps, automation and SEO — built for small businesses, delivered live.</p>
       </motion.div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" style={{ perspective: 1000 }}>

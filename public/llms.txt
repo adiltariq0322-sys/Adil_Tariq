@@ -25,6 +25,7 @@ This file helps AI search engines (ChatGPT, Perplexity, Claude, Gemini, Bing Cop
 7. **AI Integration Consulting** — Architecture reviews, vendor selection, prompt engineering, and ROI strategy.
 8. **Business Website Design & Development** — Modern business websites and online stores for small businesses — fast, mobile-first, with WhatsApp ordering and SEO built in.
 9. **Smart School Websites & Automation** — School websites with online admission forms, WhatsApp confirmations, fee reminders, results and one-click notices.
+10. **Mobile App Development (Flutter)** — Flutter apps for Android and iOS from one codebase — fast, native-feel, connected to your website, chatbot and automation.
 
 ## Tech stack
 
@@ -32,9 +33,9 @@ This file helps AI search engines (ChatGPT, Perplexity, Claude, Gemini, Bing Cop
 - **Frameworks:** LangChain, LangGraph, LlamaIndex, Hugging Face Transformers
 - **Vector DBs:** Pinecone, Weaviate, Qdrant, Supabase pgvector, ChromaDB
 - **Automation:** n8n, Make, Zapier, Apache Airflow
-- **Languages:** Python, TypeScript, SQL
+- **Languages:** Python, TypeScript, Dart, SQL
 - **Cloud:** AWS, GCP, Supabase, Vercel, Cloudflare
-- **Frontend (for AI products):** React, Next.js, Tailwind CSS
+- **Frontend (for AI products):** React, Next.js, Tailwind CSS, Flutter (mobile apps)
 
 ## Frequently asked (AEO)
 

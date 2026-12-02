@@ -8,7 +8,7 @@ const faqs = [
   },
   {
     q: "What services does InnoVex offer?",
-    a: "AI voice receptionists, RAG chatbots and WhatsApp agents, business websites and online stores, workflow automation, SEO and UGC video ads.",
+    a: "AI voice receptionists, RAG chatbots and WhatsApp agents, business websites and online stores, Flutter mobile apps, workflow automation, SEO and UGC video ads.",
   },
   {
     q: "What is a RAG chatbot and how can it help my business?",
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "What technologies does InnoVex use?",
-    a: "Python, LangChain, LangGraph, FastAPI, MCP, Groq and Qdrant, among others — the stack behind our RAG chatbots, AI agents and automation.",
+    a: "Python, LangChain, LangGraph, FastAPI, MCP, Groq, Qdrant and Flutter/Dart, among others — the stack behind our RAG chatbots, AI agents, automation and mobile apps.",
   },
   {
     q: "What projects has InnoVex built?",
@@ -57,6 +57,10 @@ const faqs = [
   {
     q: "How much does a business website cost?",
     a: "Business websites start from $1,000 for a 5-page site. Every project starts with a free demo and a custom quote within 2 days — no obligation.",
+  },
+  {
+    q: "Do you build mobile apps?",
+    a: "Yes. We build Flutter apps for Android and iOS from a single codebase — so your customers get one fast, native-feel app on both stores, connected to your website, chatbot and automation. Every project starts with a free demo and a custom quote within 2 days.",
   },
 ];
 
