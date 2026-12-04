@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://adil-tariq-ai.vercel.app/blog</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -117,6 +117,18 @@
   <url>
     <loc>https://adil-tariq-ai.vercel.app/blog/smart-school-website-admissions-automation</loc>
     <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adil-tariq-ai.vercel.app/blog/chatgptforce-voice-crm-small-business</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://adil-tariq-ai.vercel.app/blog/half-of-small-business-ai-tasks-now-autonomous</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

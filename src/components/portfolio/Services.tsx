@@ -66,15 +66,15 @@ const TiltCard = ({ icon: Icon, title, desc, index, guide }: ServiceCardProps) =
 };
 
 const services = [
-  { icon: Brain, title: "Generative AI & LLM Solutions", desc: "Custom AI apps and copilots that automate decisions and open new revenue." },
-  { icon: Bot, title: "Custom RAG Chatbots & AI Agents", desc: "Chatbots trained on your business that answer customers 24/7 on your website and WhatsApp.", guide: { href: "/blog/what-is-a-rag-chatbot", label: "What is a RAG chatbot?" } },
-  { icon: Workflow, title: "Workflow Automation", desc: "Bookings, follow-ups and CRM updates that run themselves — no extra hiring.", guide: { href: "/blog/automate-with-n8n", label: "How n8n automation works" } },
-  { icon: Code2, title: "Python Development & AI Integration", desc: "Production-grade Python backends and APIs that connect AI to the tools you already use." },
-  { icon: Globe, title: "Website Development", desc: "Fast, conversion-focused websites and online stores that turn visitors into enquiries." },
+  { icon: Brain, title: "Generative AI & LLM Solutions", desc: "Custom AI agents that answer, book and follow up — automating decisions and opening new revenue." },
+  { icon: Bot, title: "AI Chatbots & Agents for Your Website and WhatsApp", desc: "Chatbots trained on your business — your prices, policies and FAQs — that answer customers 24/7 on your website and WhatsApp.", guide: { href: "/blog/what-is-a-rag-chatbot", label: "What is a RAG chatbot?" } },
+  { icon: Workflow, title: "Workflow & Business Automation", desc: "Business automation for bookings, follow-ups and CRM updates — follow-ups that send themselves, so no enquiry is missed.", guide: { href: "/blog/automate-with-n8n", label: "How n8n automation works" } },
+  { icon: Code2, title: "Python Development & AI Integration", desc: "Add AI to the tools you already use — production-grade Python backends and APIs that connect AI to your existing software." },
+  { icon: Globe, title: "Website Development", desc: "Fast websites and online stores that turn visitors into enquiries and bookings." },
   { icon: Search, title: "SEO & Local Search", desc: "Rank on Google and in AI answers from ChatGPT and Gemini when customers search near you.", guide: { href: "/blog/google-ai-answers-your-brand-search", label: "Google AI and your brand search" } },
-  { icon: AudioLines, title: "AI Voice Agents", desc: "AI receptionists that answer calls, qualify leads and book appointments while you work.", guide: { href: "/blog/ai-voice-receptionist", label: "AI voice receptionists, explained" } },
-  { icon: Clapperboard, title: "UGC Ads & Short-Form Video", desc: "UGC-style video ads that make your product clear, relatable and easy to buy." },
-  { icon: Megaphone, title: "AI Marketing & Paid Ads", desc: "AI-assisted campaigns and ad creative for Facebook, Instagram, TikTok and Google — measured on leads and sales." },
+  { icon: AudioLines, title: "AI Receptionist & Voice Agents", desc: "An AI receptionist that answers every call, books appointments and qualifies leads 24/7 — so you never miss a customer call.", guide: { href: "/blog/ai-voice-receptionist", label: "AI receptionists, explained" } },
+  { icon: Clapperboard, title: "UGC Ads & Short-Form Video", desc: "UGC-style video ads for TikTok, Reels and Facebook that make your product clear, relatable and easy to buy." },
+  { icon: Megaphone, title: "AI Marketing & Paid Ads", desc: "AI-assisted campaigns and ad creative for Facebook, Instagram, TikTok and Google — measured on leads and sales, with instant follow-up so ad leads don't go cold." },
   { icon: Smartphone, title: "Mobile App Development (Flutter)", desc: "Flutter apps for Android and iOS from one codebase — fast, native-feel, connected to your website, chatbot and automation." },
 ];
 
@@ -90,7 +90,7 @@ const Services = memo(() => (
       >
         <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">What We Do</p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">Everything your business needs to grow</h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">AI agents, websites, mobile apps, automation and SEO — built for small businesses, delivered live.</p>
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">AI agents, websites, mobile apps, business automation and SEO for small businesses in the USA, Canada, Australia and worldwide — delivered live, fully remote.</p>
       </motion.div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" style={{ perspective: 1000 }}>

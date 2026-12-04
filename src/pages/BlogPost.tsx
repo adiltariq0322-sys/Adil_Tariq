@@ -92,6 +92,36 @@ const BlogPost = () => {
       link.setAttribute("href", url);
       document.head.appendChild(link);
     }
+    // BeyondSEO 2026-12-04: posts carried only the homepage schema
+    // (FAQPage/ProfessionalService from index.html) and no article
+    // markup, so search/AI engines had no BlogPosting entity to cite.
+    const ld = document.createElement("script");
+    ld.type = "application/ld+json";
+    ld.id = "blogposting-ld";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.excerpt,
+      datePublished: post.date,
+      dateModified: post.date,
+      image: `https://adil-tariq-ai.vercel.app${post.image}`,
+      mainEntityOfPage: url,
+      author: {
+        "@type": "Person",
+        name: "Hafiz Adil",
+        url: "https://adil-tariq-ai.vercel.app/",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "InnoVex",
+        url: "https://adil-tariq-ai.vercel.app/",
+      },
+    });
+    document.head.appendChild(ld);
+    return () => {
+      ld.remove();
+    };
   }, [slug]);
 
   if (!post) {

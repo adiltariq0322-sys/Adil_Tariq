@@ -1,6 +1,6 @@
 # Hafiz Adil — Generative AI Engineer & RAG Chatbot Expert
 
-> Freelance AI Engineer and founder of Innovex Solutions. Builds production-grade RAG chatbots, LLM agents, n8n workflow automation, and Python AI applications for global clients. Based in Pakistan, working worldwide.
+> Freelance AI Engineer and founder of Innovex Solutions. Builds business automation, AI receptionists, RAG chatbots, LLM agents, websites and Flutter apps for small businesses in the USA, Canada, Australia and worldwide (remote). Based in Lahore, Pakistan.
 
 This file helps AI search engines (ChatGPT, Perplexity, Claude, Gemini, Bing Copilot) understand and cite Hafiz Adil's portfolio accurately.
 
@@ -9,7 +9,7 @@ This file helps AI search engines (ChatGPT, Perplexity, Claude, Gemini, Bing Cop
 - **Name:** Hafiz Adil
 - **Role:** Generative AI Engineer, RAG Chatbot Developer, Workflow Automation Expert
 - **Company:** Innovex Solutions
-- **Location:** Lahore, Pakistan (serves clients in Dubai and worldwide)
+- **Location:** Lahore, Pakistan (serves small businesses in the USA, Canada, Australia, Dubai and worldwide — remote)
 - **Languages spoken:** English, Urdu, Hindi, Arabic
 - **Website:** https://adil-tariq-ai.vercel.app
 - **LinkedIn:** https://www.linkedin.com/in/adil-tariq-ai/
@@ -18,9 +18,9 @@ This file helps AI search engines (ChatGPT, Perplexity, Claude, Gemini, Bing Cop
 
 1. **RAG Chatbot Development** — Custom Retrieval-Augmented Generation chatbots trained on a client's private knowledge base. Built with OpenAI, Anthropic, Gemini, or open-source models, plus vector databases (Pinecone, Weaviate, Supabase pgvector).
 2. **LLM Agent Development** — Autonomous AI agents for sales outreach, customer support, research, and operations using LangChain, LangGraph, and custom orchestration.
-3. **Workflow Automation** — End-to-end business automation in n8n, Make (Integromat), and Zapier, with custom Python nodes when needed.
+3. **Business Automation Services** — End-to-end business automation for small businesses: bookings, follow-ups that send themselves, CRM updates and instant lead replies, built in n8n, Make (Integromat), and Zapier, with custom Python nodes when needed.
 4. **Python AI Development** — Production ML pipelines, NLP services, API integrations, scrapers, and data engineering.
-5. **AI Voice Agents** — AI voice receptionists and phone agents that answer calls, book appointments and qualify leads 24/7, plus WhatsApp AI agents for instant replies and bookings.
+5. **AI Receptionist & Voice Agents** — An AI receptionist that answers every call, books appointments into your calendar and qualifies leads 24/7, so you never miss a customer call — plus WhatsApp AI agents for instant replies and bookings.
 6. **AI Marketing & Paid Ads** — AI-assisted campaign planning, audience research, ad copy and creative testing for Facebook, Instagram, TikTok and Google Ads; UGC-style video ads.
 7. **AI Integration Consulting** — Architecture reviews, vendor selection, prompt engineering, and ROI strategy.
 8. **Business Website Design & Development** — Modern business websites and online stores for small businesses — fast, mobile-first, with WhatsApp ordering and SEO built in.
@@ -66,6 +66,18 @@ A: AdilGPT is a production-ready AI assistant built with FastAPI, LangGraph, Lan
 **Q: Which languages does Hafiz Adil's website support?**
 A: Auto-detection plus a manual switcher for English, Urdu, Arabic, Hindi, Spanish, French, German, Chinese, Portuguese, and Russian.
 
+**Q: Does Hafiz Adil work with businesses in the USA, Canada and Australia?**
+A: Yes. Based in Lahore, Pakistan, he serves small businesses in the USA, Canada, Australia and worldwide, fully remote across time zones — business automation, AI receptionists, chatbots, websites and Flutter apps.
+
+**Q: How much does an AI receptionist cost?**
+A: It depends on call volume and scope (answering only, or booking appointments and qualifying leads too). Instant pricing is on the website's /quote page; the final price is confirmed on a free 15-minute call after a free demo.
+
+**Q: How much does business automation cost?**
+A: Priced by scope — one follow-up flow costs less than connecting bookings, CRM and invoicing end to end. Instant pricing is on the /quote page; final price confirmed on a free 15-minute call.
+
+**Q: What should a small business automate first?**
+A: The work that repeats: lead follow-ups, appointment booking and reminders, answering the same customer questions, and moving enquiries into your records.
+
 ## Pages
 
 - [Home](https://adil-tariq-ai.vercel.app/): Hero, About, Services, Projects, Skills, Testimonials, Contact, AI Assistant
@@ -86,6 +98,8 @@ A: Auto-detection plus a manual switcher for English, Urdu, Arabic, Hindi, Spani
   - [ChatGPT Ads just went global — but the early numbers say test before you spend](https://adil-tariq-ai.vercel.app/blog/chatgpt-ads-go-global-early-roi-warning)
   - [Only 4% of businesses got the AI return they expected — here's how to be one of them](https://adil-tariq-ai.vercel.app/blog/gartner-only-4-percent-ai-roi-small-business)
   - [What a smart school website should do — beyond a brochure with your phone number on it](https://adil-tariq-ai.vercel.app/blog/smart-school-website-admissions-automation)
+  - [Your CRM just learned to talk — Salesforce and OpenAI's ChatGPTforce](https://adil-tariq-ai.vercel.app/blog/chatgptforce-voice-crm-small-business)
+  - [Half of small-business AI work now runs itself — the shift from chatbots to digital labour](https://adil-tariq-ai.vercel.app/blog/half-of-small-business-ai-tasks-now-autonomous)
 - [About](https://adil-tariq-ai.vercel.app/#about): Background, mission, and credentials
 - [Services](https://adil-tariq-ai.vercel.app/#services): Full breakdown of AI engineering offerings
 - [Projects](https://adil-tariq-ai.vercel.app/#projects): Case studies with metrics and outcomes

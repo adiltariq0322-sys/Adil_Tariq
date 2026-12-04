@@ -14,6 +14,8 @@ import brandSearchMd from "../content/blog/google-ai-answers-your-brand-search.m
 import chatgptAdsMd from "../content/blog/chatgpt-ads-go-global-early-roi-warning.md?raw";
 import gartnerRoiMd from "../content/blog/gartner-only-4-percent-ai-roi-small-business.md?raw";
 import schoolMd from "../content/blog/smart-school-website-admissions-automation.md?raw";
+import chatgptforceMd from "../content/blog/chatgptforce-voice-crm-small-business.md?raw";
+import autonomousMd from "../content/blog/half-of-small-business-ai-tasks-now-autonomous.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -168,6 +170,32 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(schoolMd),
+  },
+  {
+    slug: "chatgptforce-voice-crm-small-business",
+    title: "Your CRM just learned to talk — Salesforce and OpenAI's ChatGPTforce",
+    excerpt:
+      "On December 2, Salesforce and OpenAI launched ChatGPTforce: your CRM inside ChatGPT, updated by voice, with AI agents that keep working between conversations. Here is what it means for a small business — and what to do before you buy into it.",
+    date: "2026-12-04",
+    // Reused cover until a dedicated one is uploaded via GitHub web UI
+    // (push-files cannot carry binaries).
+    image: "/images/blog/businesses-in-chatgpt.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(chatgptforceMd),
+  },
+  {
+    slug: "half-of-small-business-ai-tasks-now-autonomous",
+    title: "Half of small-business AI work now runs itself — the shift from chatbots to digital labour",
+    excerpt:
+      "A new report from Hatz AI, published December 3, 2026, finds about half of all AI tasks in small businesses now run autonomously — answering calls, booking appointments, entering orders — with no human in the loop. Here is what that shift means for your business, and the one risk nobody should ignore.",
+    date: "2026-12-04",
+    // Reused cover until a dedicated one is uploaded via GitHub web UI
+    // (push-files cannot carry binaries).
+    image: "/images/blog/two-thirds-of-small-businesses-now-use-ai.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(autonomousMd),
   },
 ];
 

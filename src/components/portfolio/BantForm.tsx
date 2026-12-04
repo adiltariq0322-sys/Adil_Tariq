@@ -57,6 +57,15 @@ const TIMELINES = [
   { id: "exploring", label: "Just exploring for now" },
 ];
 
+// Preferred call time (Pakistan time) — matches the Calendly hours
+// (Mon–Fri 9am–5pm) so even a lead who never books a slot tells Adil
+// when to call.
+const CALL_TIMES = [
+  { id: "morning", label: "Morning (9 AM–12 PM)" },
+  { id: "afternoon", label: "Afternoon (12–3 PM)" },
+  { id: "evening", label: "Evening (3–5 PM)" },
+];
+
 interface BantFormProps {
   serviceName: string;
   tierName: string;
@@ -80,6 +89,7 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
   const [authority, setAuthority] = useState("");
   const [decisionMaker, setDecisionMaker] = useState("");
   const [timeline, setTimeline] = useState("");
+  const [callTime, setCallTime] = useState("");
   const [details, setDetails] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -93,8 +103,8 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
       toast({ title: "Please enter a valid email address", variant: "destructive" });
       return false;
     }
-    if (!budget || !authority || !timeline) {
-      toast({ title: "Please answer the budget, decision and timing questions", variant: "destructive" });
+    if (!budget || !authority || !timeline || !callTime) {
+      toast({ title: "Please answer the budget, decision, timing and call-time questions", variant: "destructive" });
       return false;
     }
     return true;
@@ -107,6 +117,7 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
     const needLabel = NEEDS.find((n) => n.id === need)?.label ?? need;
     const budgetLabel = BUDGETS.find((b) => b.id === budget)?.label ?? budget;
     const timelineLabel = TIMELINES.find((t) => t.id === timeline)?.label ?? timeline;
+    const callTimeLabel = CALL_TIMES.find((t) => t.id === callTime)?.label ?? callTime;
     const authorityLabel =
       authority === "yes"
         ? "Yes — I decide"
@@ -121,6 +132,7 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
       `Budget: ${budgetLabel}`,
       `Decision-maker: ${authorityLabel}`,
       `Timeline: ${timelineLabel}`,
+      `Preferred call time: ${callTimeLabel} Pakistan time (Mon–Fri)`,
       `Business: ${business.trim() || "—"}`,
       "",
       "Details:",
@@ -390,6 +402,25 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
               onClick={() => setTimeline(t.id)}
               aria-pressed={timeline === t.id}
               className={optionBtn(timeline === t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend className="text-sm font-heading font-semibold mb-2">
+          Preferred call time <span className="text-muted-foreground font-body font-normal">(Pakistan time, Mon–Fri) *</span>
+        </legend>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          {CALL_TIMES.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setCallTime(t.id)}
+              aria-pressed={callTime === t.id}
+              className={optionBtn(callTime === t.id)}
             >
               {t.label}
             </button>

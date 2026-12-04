@@ -4,7 +4,7 @@ import { memo } from "react";
 const faqs = [
   {
     q: "What is InnoVex?",
-    a: "InnoVex is an AI agency in Lahore, Pakistan. We build AI agents, business websites and automation for small businesses — in Lahore, Dubai and worldwide.",
+    a: "InnoVex is an AI agency based in Lahore, Pakistan, serving small businesses in the USA, Canada, Australia and worldwide (remote). We build AI agents, business websites and business automation.",
   },
   {
     q: "What services does InnoVex offer?",
@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     q: "Do you work with clients outside Pakistan?",
-    a: "Yes. We're based in Lahore, Pakistan, and work with clients in Dubai and worldwide, fully remote across time zones.",
+    a: "Yes. We're based in Lahore, Pakistan, and serve small businesses in the USA, Canada, Australia, Dubai and worldwide — fully remote across time zones.",
   },
   {
     q: "Can you build an AI voice agent or WhatsApp chatbot for my business?",
@@ -61,6 +61,46 @@ const faqs = [
   {
     q: "Do you build mobile apps?",
     a: "Yes. We build Flutter apps for Android and iOS from a single codebase — so your customers get one fast, native-feel app on both stores, connected to your website, chatbot and automation. Every project starts with a free demo and a custom quote within 2 days.",
+  },
+  {
+    q: "How much does an AI receptionist cost?",
+    a: "It depends on call volume and what it must do — answer only, or book appointments and qualify leads too. See instant pricing on this site for a starting figure, then we confirm the final price on a free 15-minute call. Every project starts with a free demo.",
+  },
+  {
+    q: "Can an AI receptionist book appointments into my calendar?",
+    a: "Yes. The AI receptionist answers every call, checks your availability, books the appointment, and logs the enquiry — and hands over to a human the moment a caller needs one, so you never miss a customer call.",
+  },
+  {
+    q: "How much does business automation cost?",
+    a: "Automation is priced by scope — one follow-up flow costs less than connecting bookings, CRM and invoicing end to end. See instant pricing on this site for a starting figure; the final price is confirmed on a free 15-minute call, after a free demo.",
+  },
+  {
+    q: "What should a small business automate first?",
+    a: "Start with the work that repeats: lead follow-ups, appointment booking and reminders, answering the same customer questions, and moving enquiries into your records. Those four usually pay for themselves first.",
+  },
+  {
+    q: "How do I add an AI chatbot to my business website?",
+    a: "We train the chatbot on your own prices, policies and FAQs, then add it to your website and WhatsApp so it answers customers 24/7 and captures leads while you sleep. You see a free demo on your own business information before you commit.",
+  },
+  {
+    q: "What can an AI agent actually do for a small business?",
+    a: "Answer customers, book appointments, follow up leads until they book, and update your records — the repetitive jobs that eat an owner's week. A custom AI agent is built around your business, not a generic script.",
+  },
+  {
+    q: "How do I get my business recommended by ChatGPT?",
+    a: "AI answers pull from clear, answer-first content, structured data (schema), consistent business details and mentions on other sites. We set all of that up — but nobody can guarantee a spot in ChatGPT or Google's AI answers, and anyone who promises one is guessing.",
+  },
+  {
+    q: "What should a small business website include to get enquiries?",
+    a: "A booking or contact button on every page, clear services with prices, reviews, fast mobile loading, and WhatsApp enquiries. A website that gets enquiries is built around the next step, not just looking good.",
+  },
+  {
+    q: "How much does Flutter app development cost?",
+    a: "It depends on scope — a booking app costs less than a full store with payments. Flutter builds Android and iOS from one codebase, which keeps cost down. See instant pricing on this site, then we confirm the final price on a free 15-minute call.",
+  },
+  {
+    q: "Are Facebook ads worth it for a small business?",
+    a: "They can be — when the campaign is built for leads and every lead is followed up instantly. Boosted posts bring likes; campaigns with fast follow-up bring customers. We measure on leads and sales, not clicks.",
   },
 ];
 

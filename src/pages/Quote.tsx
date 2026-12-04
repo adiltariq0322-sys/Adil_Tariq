@@ -53,6 +53,28 @@ const Quote = () => {
       "description",
       "Pick a service and see a starting price right away — business websites, AI chatbots, AI voice receptionists, automation and SEO. Final price confirmed on a free 15-minute call."
     );
+    // BeyondSEO 2026-12-04: /quote never updated its OG/Twitter tags, so
+    // shares of the pricing page showed the homepage title/description.
+    const setOg = (property: string, content: string) => {
+      let el = document.querySelector(`meta[property="${property}"]`);
+      if (!el) {
+        el = document.createElement("meta");
+        el.setAttribute("property", property);
+        document.head.appendChild(el);
+      }
+      el.setAttribute("content", content);
+    };
+    setOg("og:title", "Grow Your Business — Instant pricing | Hafiz Adil");
+    setOg(
+      "og:description",
+      "Pick a service and see a starting price right away — websites, AI chatbots, AI voice receptionists, automation and SEO."
+    );
+    setOg("og:url", "https://adil-tariq-ai.vercel.app/quote");
+    setMeta("twitter:title", "Grow Your Business — Instant pricing | Hafiz Adil");
+    setMeta(
+      "twitter:description",
+      "Pick a service and see a starting price right away — websites, AI chatbots, AI voice receptionists, automation and SEO."
+    );
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute("href", "https://adil-tariq-ai.vercel.app/quote");
     else {
