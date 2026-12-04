@@ -17,12 +17,10 @@ import { WHATSAPP_NUMBER } from "@/data/quote";
 // focus-visible rings on fields). The Hairline Phone figure marks the booking
 // moment: a phone in layers that answers the cursor.
 
-// TODO (Adil): paste your Calendly event link here, e.g.
-// "https://calendly.com/adil-tariq/15min".
-// Until this is replaced, the thank-you state shows a clearly-marked
-// placeholder box instead of the booking widget. No Calendly account was
-// created and no URL was invented.
-const CALENDLY_URL = "CALENDLY_URL_TO_REPLACE";
+// Calendly event link — created 2026-12-04 via Google sign-in
+// (adiltariq0322@gmail.com, free plan). Event: "Free 15-min call",
+// 15 minutes, Asia/Karachi, Mon–Fri 9am–5pm, Google Meet.
+const CALENDLY_URL = "https://calendly.com/adil-tariq-ai/free-15-min-call";
 
 // BANT = Budget, Authority, Need, Timeline (Saddam Hasan one-page funnel).
 export type BantNeedId =
