@@ -15,6 +15,12 @@ const Footer = memo(() => (
       </motion.p>
 
       <div className="flex items-center gap-3 sm:gap-4">
+        <a href="/quote" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
+          Instant Quote
+        </a>
+        <a href="/blog" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
+          Blog
+        </a>
         {[
           { icon: Linkedin, href: "https://www.linkedin.com/in/adil-tariq-ai/", label: "LinkedIn" },
           { icon: Github, href: "https://github.com/adiltariq234", label: "GitHub" },
