@@ -96,7 +96,7 @@ const Hero = memo(() => {
             </motion.div>
 
             <motion.div
-              className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4"
+              className="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.65, duration: 0.55 }}
@@ -108,12 +108,30 @@ const Hero = memo(() => {
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="min-h-12 rounded-sm border-secondary/45 bg-background/40 text-foreground hover:bg-secondary/10 hover:text-secondary">
+                <a href="/quote">
+                  Grow Your Business
+                  <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="min-h-12 rounded-sm border-secondary/45 bg-background/40 text-foreground hover:bg-secondary/10 hover:text-secondary">
                 <a href="#projects">
                   Explore Projects
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               </Button>
             </motion.div>
+
+            <motion.p
+              className="mt-4 text-xs sm:text-sm text-muted-foreground"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.75, duration: 0.5 }}
+            >
+              Prefer a number first?{" "}
+              <a href="/quote" className="text-secondary underline underline-offset-4 hover:opacity-80">
+                See instant pricing
+              </a>
+            </motion.p>
 
             <motion.div
               className="hidden lg:grid grid-cols-3 gap-6 mt-10 pt-6 border-t border-border/70 max-w-2xl"

@@ -16,7 +16,7 @@ const Footer = memo(() => (
 
       <div className="flex items-center gap-3 sm:gap-4">
         <a href="/quote" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
-          Instant Quote
+          Grow Your Business
         </a>
         <a href="/blog" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
           Blog

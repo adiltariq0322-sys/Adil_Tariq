@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import {
   ArrowRight,
   BadgePercent,
-  Calculator,
+  TrendingUp,
   Check,
   Globe,
   MessageCircle,
@@ -39,7 +39,7 @@ const Quote = () => {
   const [tierId, setTierId] = useState("basic");
 
   useEffect(() => {
-    document.title = "Instant Quote — Websites, AI agents & automation | Hafiz Adil";
+    document.title = "Grow Your Business — Instant pricing for websites, AI agents & automation | Hafiz Adil";
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector(`meta[name="${name}"]`);
       if (!el) {
@@ -79,7 +79,7 @@ const Quote = () => {
   };
 
   const whatsappText = encodeURIComponent(
-    `Hi Adil, I got an instant quote on your site: ${service.name} — ${tier.name}, starting from ${formatPrice(tier.setupFrom, tier.monthlyFrom)}. Can we talk?`
+    `Hi Adil, I got instant pricing on your site: ${service.name} — ${tier.name}, starting from ${formatPrice(tier.setupFrom, tier.monthlyFrom)}. Can we talk?`
   );
 
   // BANT "Need" for the qualifying form: the quote calculator's chatbot
@@ -108,7 +108,7 @@ const Quote = () => {
             className="text-center mb-10 sm:mb-14"
           >
             <p className="flex items-center justify-center gap-2 text-xs sm:text-sm text-secondary mb-3">
-              <Calculator className="h-4 w-4" aria-hidden="true" /> Instant quote
+              <TrendingUp className="h-4 w-4" aria-hidden="true" /> Grow your business
             </p>
             <h1 className="font-heading font-bold text-3xl sm:text-5xl leading-tight">
               What will it <span className="text-secondary">cost?</span>
@@ -259,9 +259,9 @@ const Quote = () => {
           {/* Step 4 — BANT qualifying form (one-page funnel, step 2).
               Submits through the same /api/contact path as the contact form;
               the thank-you state carries the Calendly booking step. */}
-          <section id="bant-form" aria-label="Get your quote" className="scroll-mt-28 mb-8">
+          <section id="bant-form" aria-label="Get your plan" className="scroll-mt-28 mb-8">
             <h2 className="font-heading font-semibold text-lg sm:text-xl mb-2">
-              <span className="text-secondary mr-2">4.</span> Get the quote + book your call
+              <span className="text-secondary mr-2">4.</span> Get your plan + book your call
             </h2>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
               Four quick questions, so the call is about your business, not a
