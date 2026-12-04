@@ -138,6 +138,30 @@ const AiSkinSpecialist = () => {
         )}
       </section>
 
+      <section className="mt-20 sm:mt-28 text-center max-w-2xl mx-auto">
+        <h2 className="font-heading text-2xl sm:text-3xl font-bold">
+          Want an AI assistant like this for your business?
+        </h2>
+        <p className="text-muted-foreground mt-3 leading-relaxed">
+          I build AI agents, chatbots and automation for small businesses. See what
+          yours would cost — or tell me what your team spends its time on.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3 mt-6">
+          <a
+            href="/quote"
+            className="inline-flex items-center rounded-full bg-gradient-to-r from-sky-500 to-teal-500 px-6 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition"
+          >
+            See instant pricing
+          </a>
+          <a
+            href="/#contact"
+            className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.02] px-6 py-2.5 text-sm font-semibold text-foreground hover:bg-white/10 transition"
+          >
+            Get in touch
+          </a>
+        </div>
+      </section>
+
       <ReportDialog
         open={reportOpen}
         onOpenChange={setReportOpen}

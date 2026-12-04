@@ -6,7 +6,7 @@ import { ArrowLeft, CalendarDays, MessageSquare } from "lucide-react";
 import Navbar from "@/components/portfolio/Navbar";
 import Footer from "@/components/portfolio/Footer";
 import ParticleField from "@/components/portfolio/ParticleField";
-import { getPost } from "@/data/blog";
+import { blogPosts, getPost } from "@/data/blog";
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString("en-GB", {
@@ -163,13 +163,42 @@ const BlogPost = () => {
             automation for small businesses. Tell me what takes up your team&apos;s time —
             I&apos;ll show you what an AI agent can take off their plate.
           </p>
-          <Link
-            to="/#contact"
-            className="btn-neon inline-block mt-5 text-sm font-heading font-semibold"
-          >
-            Get in touch
-          </Link>
+          <div className="flex flex-wrap gap-3 mt-5">
+            <Link
+              to="/#contact"
+              className="btn-neon inline-block text-sm font-heading font-semibold"
+            >
+              Get in touch
+            </Link>
+            <Link
+              to="/quote"
+              className="inline-flex items-center rounded-md border border-secondary/40 px-5 py-2.5 text-sm font-heading font-semibold text-secondary hover:bg-secondary/10 transition-colors"
+            >
+              See instant pricing
+            </Link>
+          </div>
         </div>
+
+        <section aria-label="Related posts" className="mt-14">
+          <h2 className="font-heading font-bold text-xl sm:text-2xl">Related posts</h2>
+          <ul className="mt-5 space-y-4">
+            {blogPosts
+              .filter((p) => p.slug !== post.slug)
+              .slice(-3)
+              .reverse()
+              .map((p) => (
+                <li key={p.slug} className="border-t border-border pt-4">
+                  <Link
+                    to={`/blog/${p.slug}`}
+                    className="font-heading font-semibold leading-snug hover:text-secondary transition-colors"
+                  >
+                    {p.title}
+                  </Link>
+                  <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{p.excerpt}</p>
+                </li>
+              ))}
+          </ul>
+        </section>
       </main>
       <Footer />
     </div>

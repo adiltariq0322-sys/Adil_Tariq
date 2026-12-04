@@ -15,11 +15,11 @@ A smart school website answers those questions by itself — and does the work b
 
 The single most useful feature is an online admission form. A parent fills it in from their phone — student details, previous school, class applying for — and the school is notified instantly. No paper form to collect, no lost documents, no missed applicant.
 
-The form should end with something the parent can keep: an application number and a confirmation on WhatsApp. That one message does two jobs — it tells the parent their application exists, and it gives the school a direct line to them for the next step.
+The form should end with something the parent can keep: an application number and a [confirmation on WhatsApp](/blog/whatsapp-ai-agent). That one message does two jobs — it tells the parent their application exists, and it gives the school a direct line to them for the next step.
 
 ## 2. Fees without chasing anyone
 
-Fee collection is where school offices lose the most time. A smart school website shows the fee structure clearly and lets parents pay through the methods they already use — in Pakistan that means JazzCash and Easypaisa — with a receipt and a reminder sent automatically. The parent never has to visit the school to pay, and the office never has to chase a payment it cannot see.
+Fee collection is where school offices lose the most time. A smart school website shows the fee structure clearly and lets parents pay through the methods they already use — in Pakistan that means JazzCash and Easypaisa — with a receipt and a reminder sent automatically — the kind of [workflow automation](/blog/automate-with-n8n) that removes chasing from the office's day. The parent never has to visit the school to pay, and the office never has to chase a payment it cannot see.
 
 ## 3. Results by roll number, not by phone call
 
@@ -37,4 +37,4 @@ A beautiful school website that generates no admission inquiries is a failed pro
 
 I built the website for Azeem Inspiration Institute in Lahore — a school in Kahna Nau. It is a live example of the approach above: the school's information, admissions and contact in one place, built so parents can act on it instead of just reading it. The automation around it — admission confirmations on WhatsApp, fee reminders, results by roll number — is the same system I now build for other schools.
 
-If you run a school and your website still cannot take an admission, that is the first thing to fix. A free demo takes two days, and you will know from the demo whether the system fits your school — before you spend anything.
+If you run a school and your website still cannot take an admission, that is the first thing to fix. A free demo takes two days, and you will know from the demo whether the system fits your school — before you spend anything. You can also [see instant pricing for a school website](/quote), or browse the [services page](/#services) for what else can be automated.

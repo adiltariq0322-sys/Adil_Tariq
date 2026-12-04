@@ -9,7 +9,7 @@ date: 2026-11-19
 
 A missed call is a quiet loss. The customer rings, nobody picks up, and they ring the next business instead. You never find out. For a small business, that happens more often than anyone likes to admit — after hours, during a busy spell, when the one person who answers the phone is on another call or out for lunch.
 
-An AI voice receptionist exists for this gap. It answers the phone when your team cannot, talks to the caller in plain language, and handles the straightforward parts of the call.
+An AI voice receptionist exists for this gap. It answers the phone when your team cannot — the same instant-reply idea behind [WhatsApp AI agents](/blog/whatsapp-ai-agent), applied to calls, talks to the caller in plain language, and handles the straightforward parts of the call.
 
 ## What it actually does
 
@@ -37,6 +37,6 @@ For a clinic, a workshop, a restaurant or a rental business, that record matters
 
 ## Getting started
 
-A useful first version is simple: answer calls, answer the common questions, take bookings and messages, and hand over to you when needed. You decide the hours it covers, the questions it can answer, and when it should transfer a call to you. It can be adjusted as you see how callers use it.
+A useful first version is simple, and it sits naturally alongside [workflow automation](/blog/automate-with-n8n) for bookings and follow-ups: answer calls, answer the common questions, take bookings and messages, and hand over to you when needed. You decide the hours it covers, the questions it can answer, and when it should transfer a call to you. It can be adjusted as you see how callers use it.
 
-If you would like an AI voice receptionist for your business, get in touch with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or visit adil-tariq-ai.vercel.app.
+If you would like an AI voice receptionist for your business, [get in touch](/#contact) with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for an AI voice receptionist](/quote).

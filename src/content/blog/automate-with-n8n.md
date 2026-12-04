@@ -15,13 +15,13 @@ Automation is about removing that work, not about replacing people. n8n is a too
 
 n8n is an automation tool. You build a workflow out of steps: when something happens in one place, something happens in another. A new form submission arrives, so a row is added to a spreadsheet and a reply is sent. An appointment is booked, so a reminder goes out the day before. A new order comes in, so the customer gets a confirmation and your team gets a notification.
 
-You do not need to write code to understand the idea, and you do not need to replace the tools you already use. n8n sits between them — your forms, your email, your WhatsApp, your calendar, your spreadsheet or CRM — and carries the information from one to the next. Hafiz Adil builds these workflows with n8n, along with Python where a step needs custom work.
+You do not need to write code to understand the idea, and you do not need to replace the tools you already use. n8n sits between them — your forms, your email, your [WhatsApp](/blog/whatsapp-ai-agent), your calendar, your spreadsheet or CRM — and carries the information from one to the next. Hafiz Adil builds these workflows with n8n, along with Python where a step needs custom work.
 
 ## What it can automate
 
 The best place to start is the work that repeats in the same way every time. A few examples that fit most small businesses:
 
-A new enquiry arrives through your website form. The details are saved, the customer gets an immediate reply confirming you received it, and your team gets a notification with the enquiry attached. Nothing waits for someone to check the inbox.
+A new enquiry arrives through your website form — or through an [AI voice receptionist](/blog/ai-voice-receptionist) taking a booking on the phone. The details are saved, the customer gets an immediate reply confirming you received it, and your team gets a notification with the enquiry attached. Nothing waits for someone to check the inbox.
 
 A booking is made. The customer gets a confirmation, a reminder goes out before the appointment, and the booking is added to your calendar. Fewer no-shows, fewer phone calls asking whether the booking went through.
 
@@ -47,4 +47,4 @@ It also means fewer mistakes. When a person copies details from one place to ano
 
 The sensible way to start is with one workflow, not ten. Pick the repetitive task that costs the most time or causes the most missed follow-ups — usually new enquiries or appointment reminders — and automate that first. Once it is running and you trust it, add the next one.
 
-If you would like to automate the repetitive work in your business, get in touch with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or visit adil-tariq-ai.vercel.app.
+If you would like to automate the repetitive work in your business, [get in touch](/#contact) with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for workflow automation](/quote).

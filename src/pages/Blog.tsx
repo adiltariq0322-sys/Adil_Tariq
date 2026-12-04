@@ -122,6 +122,22 @@ const Blog = () => {
           </motion.article>
         ))}
       </div>
+
+      <div className="glass-card rounded-2xl p-6 sm:p-8 mt-12 flex flex-col sm:flex-row sm:items-center gap-5">
+        <div className="flex-1">
+          <h2 className="font-heading font-bold text-xl">Grow your business — instant pricing</h2>
+          <p className="text-muted-foreground mt-2 leading-relaxed">
+            Websites, AI agents and automation, priced up front. Answer a few questions and
+            get your plan — no obligation.
+          </p>
+        </div>
+        <Link
+          to="/quote"
+          className="btn-neon inline-flex items-center justify-center gap-2 text-sm font-heading font-semibold shrink-0"
+        >
+          See instant pricing <ArrowRight size={16} />
+        </Link>
+      </div>
     </main>
     <Footer />
   </div>

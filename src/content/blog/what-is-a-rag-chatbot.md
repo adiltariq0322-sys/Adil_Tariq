@@ -23,7 +23,7 @@ A RAG chatbot does not need a script for every question. It needs your documents
 
 ## What it can do for your customers
 
-A RAG chatbot can answer questions from your own information around the clock: what a service costs, what is included, how to book, what your return policy says, which branch or location applies. It can work on your website, and it can work on WhatsApp too, so customers get answers where they already message you.
+A RAG chatbot can answer questions from your own information around the clock: what a service costs, what is included, how to book, what your return policy says, which branch or location applies. It can work on your website, and it can work on [WhatsApp](/blog/whatsapp-ai-agent) too, so customers get answers where they already message you.
 
 It can also collect the details you need. If a customer wants a quote or a booking, the chatbot can ask for their name, their requirements and a good time to reach them, then pass that to your team. Your team starts the conversation with the basics already in hand.
 
@@ -39,10 +39,10 @@ The build itself uses standard tools. Hafiz Adil builds RAG chatbots with Python
 
 The practical effect is straightforward. Customers get an answer in seconds instead of waiting for office hours or a reply to a message. Your team stops retyping the same answers. Enquiries that would have gone to a competitor because nobody replied in time get answered while the customer is still interested.
 
-Hafiz's services page puts one benefit plainly: a chatbot answering from your own information can cut support costs by 60%. The exact saving depends on your business, but the direction is clear — the repetitive questions get handled automatically, and your people handle the rest.
+Hafiz's [services page](/#services) puts one benefit plainly: a chatbot answering from your own information can cut support costs by 60%. The exact saving depends on your business, but the direction is clear — the repetitive questions get handled automatically, and your people handle the rest.
 
 ## Getting started
 
 You do not need a large project to start. A useful first version covers your most-asked questions, your prices and your booking or contact details. Once that is running, you can add more documents and more topics over time.
 
-If you would like a RAG chatbot for your business, get in touch with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or visit adil-tariq-ai.vercel.app.
+If you would like a RAG chatbot for your business, get in touch with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for a RAG chatbot](/quote).

@@ -9,11 +9,11 @@ date: 2026-11-19
 
 For most small businesses, WhatsApp is where the customers are. They message to ask a price, check availability, book a table or a slot, or follow up on an order. They expect a fast reply, because WhatsApp is a fast medium. When the reply comes hours later, many of them have already moved on.
 
-A WhatsApp AI agent answers those messages for you. It replies instantly, in the same chat, using your own business information. It is not a separate app your customers have to learn. It is your WhatsApp number, answering when your team cannot.
+A WhatsApp AI agent answers those messages for you. It replies instantly, in the same chat, using your own business information — the same approach as a [RAG chatbot that answers from your own documents](/blog/what-is-a-rag-chatbot). It is not a separate app your customers have to learn. It is your WhatsApp number, answering when your team cannot.
 
 ## What it does
 
-A WhatsApp AI agent answers common questions from your own information: prices, services, hours, location, availability. It can take a booking — asking for the date, time and details, and confirming it back to the customer. It can collect the information you need for a quote or an order, and it can send a reminder before an appointment so fewer bookings are missed.
+A WhatsApp AI agent answers common questions from your own information: prices, services, hours, location, availability. It can take a booking — asking for the date, time and details, and confirming it back to the customer. It can collect the information you need for a quote or an order, and it can send a reminder before an appointment so fewer bookings are missed — reminders and follow-ups are also where [workflow automation with n8n](/blog/automate-with-n8n) earns its keep.
 
 It can also follow up. If someone asked about a service and did not book, the agent can send a polite reminder. If a booking is coming up, it can confirm it. These are the messages that often do not get sent because someone is busy, and they are the messages that turn an enquiry into a booking.
 
@@ -41,4 +41,4 @@ It also means your team stops living in the inbox. Instead of answering the same
 
 A useful first version is simple: answer the common questions, take bookings, and hand over to your team when needed. Once that is running, you can add reminders and follow-ups. You decide what the agent can do on its own and what should always go to a human.
 
-If you would like a WhatsApp AI agent for your business, get in touch with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or visit adil-tariq-ai.vercel.app.
+If you would like a WhatsApp AI agent for your business, [get in touch](/#contact) with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for a WhatsApp AI agent](/quote).

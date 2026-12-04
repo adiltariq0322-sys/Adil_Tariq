@@ -15,6 +15,7 @@ const AllProjects = lazy(() => import("@/components/portfolio/AllProjects"));
 const Skills = lazy(() => import("@/components/portfolio/Skills"));
 const Testimonials = lazy(() => import("@/components/portfolio/Testimonials"));
 const FAQ = lazy(() => import("@/components/portfolio/FAQ"));
+const LatestBlog = lazy(() => import("@/components/portfolio/LatestBlog"));
 const Contact = lazy(() => import("@/components/portfolio/Contact"));
 const Footer = lazy(() => import("@/components/portfolio/Footer"));
 const ParallaxSection = lazy(() => import("@/components/portfolio/ParallaxSection"));
@@ -66,6 +67,11 @@ const Index = () => (
         <SectionDivider />
         <SectionReveal variant="blur">
           <FAQ />
+        </SectionReveal>
+
+        <SectionDivider />
+        <SectionReveal variant="fade-up">
+          <LatestBlog />
         </SectionReveal>
 
         <SectionDivider />

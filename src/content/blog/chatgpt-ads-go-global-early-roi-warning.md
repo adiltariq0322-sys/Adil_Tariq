@@ -27,7 +27,7 @@ Neil Patel, on November 26, advised keeping ChatGPT and Copilot in a small test 
 
 ## What this means for your business
 
-**Start with the free part.** Claiming your Business Hub profile costs nothing, and everything else rests on it. It gives you control of the facts ChatGPT shows about your business and shows how often ChatGPT mentions you and sends people to your site. OpenAI says ads do not influence its answers; the information about your business online does. Keep your facts consistent everywhere AI looks: your website, your Google Business Profile, your listings. One name, one location, one set of prices and hours.
+**Start with the free part.** Claiming your [Business Hub profile](/blog/businesses-in-chatgpt) costs nothing, and everything else rests on it. It gives you control of the facts ChatGPT shows about your business and shows how often ChatGPT mentions you and sends people to your site. OpenAI says ads do not influence its answers; the information about your business online does. Keep your facts consistent everywhere AI looks: your website, your Google Business Profile, your listings. One name, one location, one set of prices and hours.
 
 **If you advertise, treat it as a test.** Put a small, fixed budget on it — money you can afford to learn with — and judge it on Unique CPC versus what a visit is worth to you, not on clicks. Watch Reach and Frequency for fatigue: if Frequency climbs while clicks flatten, the same people are seeing the same ad — change the creative. And a Business Agent only starts the conversation; the sale still closes on your website, because the agent cannot take payments or bookings.
 
@@ -37,6 +37,6 @@ The channel is real and growing fast. But new channels reward businesses that te
 
 ## Getting started
 
-If you would like help with the parts that take real work — a modern website, a chatbot on your site and WhatsApp, an AI voice receptionist, or automation for bookings and follow-ups — get in touch with Hafiz Adil, a Lahore-based AI Engineer working with clients in Dubai and worldwide: adiltariq0327@gmail.com, WhatsApp 03706710778, or adil-tariq-ai.vercel.app.
+If you would like help with the parts that take real work — a modern website, a [chatbot on your site and WhatsApp](/blog/whatsapp-ai-agent), an [AI voice receptionist](/blog/ai-voice-receptionist), or [automation for bookings and follow-ups](/blog/automate-with-n8n) — get in touch with Hafiz Adil, a Lahore-based AI Engineer working with clients in Dubai and worldwide: adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing](/quote) — the full list is on the [services page](/#services).
 
 *Sources: OpenAI advertiser product update, November 25, 2026, as reported by Search Engine Roundtable and summarised by Rudra Kasturi (blog.rudrakasturi.com) and Mojo Dojo (mojodojo.io); Adthena study and Kaiser & Schulze working paper as relayed by Search Engine Journal and Tell It (tellit.me); Neil Patel video on advertising in AI platforms, November 26, 2026; Optisearch Threads summary of the December 9 third-party access change, November 27, 2026.*

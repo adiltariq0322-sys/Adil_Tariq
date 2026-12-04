@@ -127,14 +127,22 @@ const Contact = memo(() => {
               ))}
             </div>
 
-            <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-neon inline-flex items-center gap-2 pulse-glow text-sm sm:text-base"
-            >
-              <MessageCircle size={18} /> Chat on WhatsApp
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-neon inline-flex items-center gap-2 pulse-glow text-sm sm:text-base"
+              >
+                <MessageCircle size={18} /> Chat on WhatsApp
+              </a>
+              <a
+                href="/quote"
+                className="inline-flex items-center rounded-md border border-secondary/40 px-5 py-2.5 text-sm sm:text-base font-heading font-semibold text-secondary hover:bg-secondary/10 transition-colors"
+              >
+                See instant pricing
+              </a>
+            </div>
           </motion.div>
 
           <motion.form

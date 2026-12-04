@@ -87,6 +87,8 @@ export type Project = {
   gradient: string;
   github?: string;
   liveDemo?: string;
+  /** Visible label for the liveDemo link (defaults to "Live Demo") */
+  liveDemoLabel?: string;
   /** Optional inline demo video URL (webm/mp4) shown in the details modal */
   demoVideo?: string;
   /** Show in the Featured strip at the top */
@@ -992,7 +994,8 @@ export const projects: Project[] = [
     accent: "teal",
     gradient: "from-neon-teal/25 via-neon-gold/15 to-transparent",
     github: "https://github.com/adiltariq234/-Noir-Pantry-AI-shopping-agent",
-    liveDemo: "https://noir-pantry.streamlit.app/",
+    liveDemo: "/noir-pantry",
+    liveDemoLabel: "Noir Pantry case study",
     featured: true,
     priority: 92,
   },

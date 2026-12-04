@@ -8,9 +8,10 @@ interface ServiceCardProps {
   title: string;
   desc: string;
   index: number;
+  guide?: { href: string; label: string };
 }
 
-const TiltCard = ({ icon: Icon, title, desc, index }: ServiceCardProps) => {
+const TiltCard = ({ icon: Icon, title, desc, index, guide }: ServiceCardProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const x = useMotionValue(0);
@@ -52,18 +53,26 @@ const TiltCard = ({ icon: Icon, title, desc, index }: ServiceCardProps) => {
       >
         Get a free demo <ArrowRight className="w-3.5 h-3.5" />
       </a>
+      {guide && (
+        <a
+          href={guide.href}
+          className="ml-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-body text-muted-foreground hover:text-secondary transition-colors"
+        >
+          {guide.label} <ArrowRight className="w-3.5 h-3.5" />
+        </a>
+      )}
     </motion.div>
   );
 };
 
 const services = [
   { icon: Brain, title: "Generative AI & LLM Solutions", desc: "Custom AI apps and copilots that automate decisions and open new revenue." },
-  { icon: Bot, title: "Custom RAG Chatbots & AI Agents", desc: "Chatbots trained on your business that answer customers 24/7 on your website and WhatsApp." },
-  { icon: Workflow, title: "Workflow Automation", desc: "Bookings, follow-ups and CRM updates that run themselves — no extra hiring." },
+  { icon: Bot, title: "Custom RAG Chatbots & AI Agents", desc: "Chatbots trained on your business that answer customers 24/7 on your website and WhatsApp.", guide: { href: "/blog/what-is-a-rag-chatbot", label: "What is a RAG chatbot?" } },
+  { icon: Workflow, title: "Workflow Automation", desc: "Bookings, follow-ups and CRM updates that run themselves — no extra hiring.", guide: { href: "/blog/automate-with-n8n", label: "How n8n automation works" } },
   { icon: Code2, title: "Python Development & AI Integration", desc: "Production-grade Python backends and APIs that connect AI to the tools you already use." },
   { icon: Globe, title: "Website Development", desc: "Fast, conversion-focused websites and online stores that turn visitors into enquiries." },
-  { icon: Search, title: "SEO & Local Search", desc: "Rank on Google and in AI answers from ChatGPT and Gemini when customers search near you." },
-  { icon: AudioLines, title: "AI Voice Agents", desc: "AI receptionists that answer calls, qualify leads and book appointments while you work." },
+  { icon: Search, title: "SEO & Local Search", desc: "Rank on Google and in AI answers from ChatGPT and Gemini when customers search near you.", guide: { href: "/blog/google-ai-answers-your-brand-search", label: "Google AI and your brand search" } },
+  { icon: AudioLines, title: "AI Voice Agents", desc: "AI receptionists that answer calls, qualify leads and book appointments while you work.", guide: { href: "/blog/ai-voice-receptionist", label: "AI voice receptionists, explained" } },
   { icon: Clapperboard, title: "UGC Ads & Short-Form Video", desc: "UGC-style video ads that make your product clear, relatable and easy to buy." },
   { icon: Megaphone, title: "AI Marketing & Paid Ads", desc: "AI-assisted campaigns and ad creative for Facebook, Instagram, TikTok and Google — measured on leads and sales." },
   { icon: Smartphone, title: "Mobile App Development (Flutter)", desc: "Flutter apps for Android and iOS from one codebase — fast, native-feel, connected to your website, chatbot and automation." },
@@ -89,6 +98,12 @@ const Services = memo(() => (
           <TiltCard key={s.title} {...s} index={i} />
         ))}
       </div>
+      <p className="text-center mt-10 text-sm text-muted-foreground">
+        Want a price before a call?{" "}
+        <a href="/quote" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
+          See instant pricing
+        </a>
+      </p>
     </div>
   </section>
 ));

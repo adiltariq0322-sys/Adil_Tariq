@@ -35,9 +35,9 @@ The steps are small — and they are the same ones that matter for human callers
 
 ## Where an AI receptionist fits in
 
-This is exactly the problem an AI voice receptionist solves. It answers every call, day and night, in a natural voice — from your own business information, your hours, your prices, your services — books appointments into your calendar, and hands over to a person when the caller needs one. It does not get flustered by an AI caller, it does not put anyone on hold, and it never misses a call because the shop was busy.
+This is exactly the problem an [AI voice receptionist](/blog/ai-voice-receptionist) solves. It answers every call, day and night, in a natural voice — from your own business information, your hours, your prices, your services — books appointments into your calendar, and hands over to a person when the caller needs one. It does not get flustered by an AI caller, it does not put anyone on hold, and it never misses a call because the shop was busy.
 
-A chatbot on your website or WhatsApp does the same job for customers who message instead of calling. Hafiz Adil builds both: RAG chatbots that answer from your own documents, WhatsApp AI agents, and AI voice receptionists, using Python, LangChain, LangGraph, FastAPI, and Qdrant. His services page puts one benefit plainly: a chatbot answering from your own information can cut support costs by 60%.
+A chatbot on your website or WhatsApp does the same job for customers who message instead of calling. Hafiz Adil builds both: [RAG chatbots](/blog/what-is-a-rag-chatbot) that answer from your own documents, [WhatsApp AI agents](/blog/whatsapp-ai-agent), and AI voice receptionists, using Python, LangChain, LangGraph, FastAPI, and Qdrant. His [services page](/#services) puts one benefit plainly: a chatbot answering from your own information can cut support costs by 60%.
 
 Google's AI is already phoning businesses. The customers of 2027 will increasingly send an AI to do their errands — and the businesses that are ready will be the ones that get the booking.
 
@@ -45,6 +45,6 @@ Google's AI is already phoning businesses. The customers of 2027 will increasing
 
 Start with the basics: check that your Google listing, your website, and your prices are accurate, and that someone — or something — answers the phone every time it rings. Then look at the gap: what happens when a customer calls after hours, or while your team is busy? If it goes to voicemail, that is the gap to close first.
 
-If you would like help closing it — an AI voice receptionist, a WhatsApp AI agent, or a chatbot on your website that answers from your own information — get in touch with Hafiz Adil, a Lahore-based AI Engineer working with clients in Dubai and worldwide: email adiltariq0327@gmail.com, WhatsApp 03706710778, or visit adil-tariq-ai.vercel.app.
+If you would like help closing it — an AI voice receptionist, a WhatsApp AI agent, or a chatbot on your website that answers from your own information — get in touch with Hafiz Adil, a Lahore-based AI Engineer working with clients in Dubai and worldwide: email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing](/quote).
 
 *Sources: TechCrunch, "Google expands access to Gemini Tasks," November 17, 2026; TechRepublic, "Gemini Tasks Now Free in 6 Countries," November 19, 2026; Stone Arch Collective, "Business AI Briefing," November 20, 2026.*
