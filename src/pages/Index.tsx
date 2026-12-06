@@ -11,6 +11,7 @@ import TechMarquee from "@/components/portfolio/TechMarquee";
 const AIChatbot = lazy(() => import("@/components/portfolio/AIChatbot"));
 const About = lazy(() => import("@/components/portfolio/About"));
 const Services = lazy(() => import("@/components/portfolio/Services"));
+const Products = lazy(() => import("@/components/portfolio/Products"));
 const AllProjects = lazy(() => import("@/components/portfolio/AllProjects"));
 const Skills = lazy(() => import("@/components/portfolio/Skills"));
 const Testimonials = lazy(() => import("@/components/portfolio/Testimonials"));
@@ -64,6 +65,11 @@ const Index = () => {
         <SectionDivider />
         <SectionReveal variant="scale">
           <Services />
+        </SectionReveal>
+
+        <SectionDivider />
+        <SectionReveal variant="fade-up">
+          <Products />
         </SectionReveal>
 
         <SectionDivider />

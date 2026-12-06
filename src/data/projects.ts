@@ -105,6 +105,44 @@ export type Project = {
 // Redeploy trigger 2026-11-25 — forces Vercel to rebuild so the AI Drone Video project goes live.
 export const projects: Project[] = [
   {
+    id: "smart-school-management-system",
+    title: "Smart School Management System — QR Attendance, Fees & Results",
+    category: "Web Development",
+    secondaryCategories: ["Generative AI"],
+    tagline: "School SaaS · QR-Card Gate Attendance · WhatsApp Fee Slips",
+    shortDescription:
+      "A complete school management system for small and mid-size schools: every student gets a QR card, scanning it at the gate marks attendance with the time automatically — plus fees with WhatsApp slips, online results, admissions, timetable and a principal dashboard, in English and Urdu.",
+    overview:
+      "Built for schools still running on paper registers. On admission each student gets a printable QR card; at the gate, one scan marks attendance with the check-in time and the principal sees arrivals live on the dashboard. Fees generate monthly bills automatically, payments produce a printable slip that also goes to the guardian on WhatsApp, and defaulters are one click away with a ready reminder. Parents check results online with roll number and date of birth, new admissions arrive through an online form and become student records on approval, and the whole system runs on a phone like an app — no install. Role-based logins for principal, clerk, teacher and parent, full English + Urdu, and a subscription system with expiry warnings and automatic lock. Live pilot at Azeem Inspiration Institute, Lahore, with a public demo anyone can open.",
+    problemStatement:
+      "Small schools lose hours every day to paper attendance registers, fee chasing and result-day queues — and the principal never knows today's real numbers until someone counts by hand.",
+    features: [
+      "QR student card — gate scan marks attendance with time, no manual entry",
+      "Fees: auto monthly bills, printable + WhatsApp slips, defaulters list with reminders",
+      "Online results — parents check with roll number + date of birth",
+      "Online admissions — approval creates the student record and card",
+      "Timetable, notices and a principal dashboard (students, attendance, fees, admissions)",
+      "English + Urdu, mobile-first PWA — runs like an app, nothing to install",
+      "Role logins: principal, clerk, teacher, parent",
+    ],
+    tech: ["Next.js", "React", "PostgreSQL (Neon)", "Drizzle", "Tailwind CSS", "Vercel"],
+    result: "Live system with public demo — pilot running at Azeem Inspiration Institute, Lahore",
+    metrics: [
+      { label: "Languages", value: "EN + UR" },
+      { label: "Demo", value: "Public" },
+      { label: "Pricing", value: "From Rs 5,000/mo" },
+    ],
+    keywords: ["school management system", "qr attendance", "school software pakistan", "fee management", "online results", "school admissions", "saas", "education"],
+    icon: GraduationCap,
+    badge: "Web Development · Education SaaS",
+    accent: "emerald",
+    gradient: "from-neon-emerald/25 via-neon-teal/15 to-transparent",
+    liveDemo: "https://azeem-school-system.vercel.app/s/demo",
+    liveDemoLabel: "Open Live Demo",
+    featured: true,
+    priority: 124,
+  },
+  {
     id: "solstice-estates-luxury-homes-los-angeles",
     title: "SOLSTICE ESTATES — Luxury Homes, Los Angeles",
     category: "Web Development",

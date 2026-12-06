@@ -140,8 +140,8 @@ const Hero = memo(() => {
               transition={{ delay: 0.8, duration: 0.55 }}
             >
               {[
-                ["Projects delivered", "19"],
-                ["Services", "9"],
+                ["Projects delivered", "20"],
+                ["Services", "10"],
                 ["Free demo", "In 2 days"],
               ].map(([label, value]) => (
                 <div key={label}>
