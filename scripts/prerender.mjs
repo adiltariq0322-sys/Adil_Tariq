@@ -1,0 +1,150 @@
+// Prerender: generate a static HTML file per route after `vite build`.
+// Each file is dist/index.html with route-specific title/meta/canonical/OG,
+// BlogPosting JSON-LD for posts, and a readable content snapshot inside
+// #root. The app uses createRoot().render(), which replaces #root content
+// on load, so there is no hydration mismatch and chat/forms are untouched.
+// Crawlers and AI answers get real per-route HTML without running JS.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const dist = join(root, "dist");
+const SITE = "https://adil-tariq-ai.vercel.app";
+const template = readFileSync(join(dist, "index.html"), "utf8");
+
+const esc = (s) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// --- parse blog metadata from src/data/blog.ts ---
+const blogTs = readFileSync(join(root, "src/data/blog.ts"), "utf8");
+const posts = [];
+for (const chunk of blogTs.split(/\n  \{\n/).slice(1)) {
+  const get = (k) => chunk.match(new RegExp(`${k}:\\s*\\n?\\s*"([^"]+)"`))?.[1];
+  const slug = get("slug");
+  if (!slug) continue;
+  posts.push({ slug, title: get("title"), excerpt: get("excerpt"), date: get("date"), image: get("image") || "/images/blog/smart-school-website-admissions-automation.webp" });
+}
+if (posts.length === 0) throw new Error("prerender: no blog posts parsed");
+
+// --- tiny markdown -> HTML for the snapshot (headings, lists, links, bold) ---
+function mdToHtml(md) {
+  const body = md.replace(/^---[\s\S]*?---\s*/, "").replace(/^# .*\n+/, "");
+  const inline = (t) =>
+    esc(t)
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+  const out = [];
+  let list = null;
+  for (const raw of body.split("\n")) {
+    const line = raw.trim();
+    const li = line.match(/^[-*] (.*)/) || line.match(/^\d+\. (.*)/);
+    if (li) {
+      if (!list) { list = []; out.push(list); }
+      list.push(`<li>${inline(li[1])}</li>`);
+      continue;
+    }
+    list = null;
+    if (!line) continue;
+    const h = line.match(/^(#{2,4}) (.*)/);
+    if (h) out.push(`<h${h[1].length}>${inline(h[2])}</h${h[1].length}>`);
+    else if (line.startsWith(">")) out.push(`<blockquote>${inline(line.replace(/^>\s*/, ""))}</blockquote>`);
+    else if (line.startsWith("![")) continue;
+    else out.push(`<p>${inline(line)}</p>`);
+  }
+  return out.map((b) => (Array.isArray(b) ? `<ul>${b.join("")}</ul>` : b)).join("\n");
+}
+
+function renderPage({ path, title, description, snapshot, jsonLd, ogType = "website", image }) {
+  let html = template;
+  const url = SITE + path;
+  const img = image ? (image.startsWith("http") ? image : SITE + image) : null;
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
+  const setMeta = (re, tag) => { html = html.replace(re, tag); };
+  setMeta(/<meta name="description"[^>]*>/, `<meta name="description" content="${esc(description)}" />`);
+  setMeta(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
+  setMeta(/<meta property="og:type"[^>]*>/, `<meta property="og:type" content="${ogType}" />`);
+  setMeta(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`);
+  setMeta(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${esc(title)}" />`);
+  setMeta(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${esc(description)}" />`);
+  setMeta(/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${esc(title)}" />`);
+  setMeta(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${esc(description)}" />`);
+  if (img) {
+    setMeta(/<meta property="og:image"[^>]*>/, `<meta property="og:image" content="${img}" />`);
+    setMeta(/<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${img}" />`);
+  }
+  // hreflang alternates point at homepage variants; drop them off-homepage.
+  html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*"[^>]*>/g, "");
+  // FAQ schema belongs to the homepage only.
+  html = html.replace(/\s*<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?"@type":\s*"FAQPage"(?:(?!<\/script>)[\s\S])*?<\/script>/g, "");
+  if (jsonLd) {
+    html = html.replace("</head>", `    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`);
+  }
+  html = html.replace('<div id="root"></div>', `<div id="root"><main style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;line-height:1.7">${snapshot}</main></div>`);
+  const outDir = join(dist, path);
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "index.html"), html);
+  return path;
+}
+
+const written = [];
+
+// Static routes (titles mirror each page's document.title)
+written.push(renderPage({
+  path: "/quote",
+  title: "Grow Your Business — Instant pricing for websites, AI agents & automation | Hafiz Adil",
+  description: "Instant pricing for business websites, AI voice receptionists, chatbots and automation for small businesses in the USA, Canada, Australia and worldwide. Free 15-minute call.",
+  snapshot: `<h1>Grow Your Business — instant pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for small businesses in the USA, Canada, Australia and worldwide. See instant pricing, then book a free 15-minute call.</p><p><a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
+}));
+written.push(renderPage({
+  path: "/blog",
+  title: "Blog — AI, automation & practical guides | Hafiz Adil",
+  description: "Practical guides on AI chatbots, voice receptionists, WhatsApp agents and business automation for small businesses.",
+  snapshot: `<h1>Blog — AI, automation &amp; practical guides</h1><ul>${posts.map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a> — ${esc(p.excerpt)}</li>`).join("")}</ul>`,
+}));
+written.push(renderPage({
+  path: "/adilgpt",
+  title: "AdilGPT — Production-Ready AI Assistant | Hafiz Adil",
+  description: "AdilGPT is a production-ready AI assistant case study by Hafiz Adil — RAG chatbots and AI agents for small businesses.",
+  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>A production-ready AI assistant case study. RAG chatbots and AI agents built for small businesses in the USA, Canada, Australia and worldwide.</p><p><a href="/quote">Grow Your Business</a> · <a href="/blog">Blog</a></p>`,
+}));
+written.push(renderPage({
+  path: "/ai-skin-specialist",
+  title: "AI Skin Specialist — Voice, Image & Video Consultation | Hafiz Adil",
+  description: "AI Skin Specialist case study: voice, image and video skin consultation built by Hafiz Adil.",
+  snapshot: `<h1>AI Skin Specialist — Voice, Image &amp; Video Consultation</h1><p>An AI consultation case study using voice, image and video.</p><p><a href="/quote">Grow Your Business</a> · <a href="/blog">Blog</a></p>`,
+}));
+written.push(renderPage({
+  path: "/noir-pantry",
+  title: "Noir Pantry — AI Shopping Agent Case Study | Hafiz Adil",
+  description: "Noir Pantry case study: an AI shopping agent built by Hafiz Adil for small-business e-commerce.",
+  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for small-business e-commerce.</p><p><a href="/quote">Grow Your Business</a> · <a href="/blog">Blog</a></p>`,
+}));
+
+// Blog posts
+for (const p of posts) {
+  const mdPath = join(root, "src/content/blog", `${p.slug}.md`);
+  const content = existsSync(mdPath) ? mdToHtml(readFileSync(mdPath, "utf8")) : `<p>${esc(p.excerpt)}</p>`;
+  written.push(renderPage({
+    path: `/blog/${p.slug}`,
+    title: `${p.title} | Hafiz Adil`,
+    description: p.excerpt,
+    image: p.image,
+    ogType: "article",
+    snapshot: `<article><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Hafiz Adil</p>${content}<p><a href="/blog">All articles</a> · <a href="/quote">Grow Your Business</a></p></article>`,
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: p.title,
+      description: p.excerpt,
+      datePublished: p.date,
+      image: SITE + p.image,
+      url: `${SITE}/blog/${p.slug}`,
+      author: { "@type": "Person", name: "Hafiz Adil", url: SITE + "/" },
+      publisher: { "@type": "Person", name: "Hafiz Adil" },
+    },
+  }));
+}
+
+console.log(`prerender: wrote ${written.length} routes (${posts.length} blog posts)`);
