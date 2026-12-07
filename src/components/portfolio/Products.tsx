@@ -87,7 +87,7 @@ const products: Product[] = [
         desc: "Total students, today's attendance, this month's fees and pending admissions — the whole school on one screen.",
       },
     ],
-    pricing: "From Rs 5,000/month",
+    pricing: "From Rs 2,999/month",
     pricingNote: "First month free for the first schools · setup includes data import, QR cards & training",
     badges: ["English + Urdu", "Parents need no app", "Live pilot in Lahore"],
     demoUrl: "https://azeem-school-system.vercel.app/s/demo",

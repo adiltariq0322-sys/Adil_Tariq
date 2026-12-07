@@ -44,7 +44,7 @@ Admissions work the same way. A parent fills the online admission form — from 
 
 The whole system is in English and Urdu, because office staff should not need English fluency to record a fee. It runs on a phone like an app — nothing to install — with a big scan button for the gate. Principal, clerk, teacher and parent each get their own login and see only their own data. Timetable, notices and a principal dashboard (total students, today's attendance, this month's fees, pending admissions) are all in the same place. You can also see the full feature list on [our products page](/#products).
 
-Pricing is simple and public: Rs 5,000 a month for schools up to 200 students, Rs 10,000 for 200–500, and Rs 15,000 above that, with a one-time setup that includes importing your student data, QR cards and staff training. The first schools to join get their first month free. If you also want a school website with online admission and result-check buttons wired into the system, that is a Rs 35,000 bundle and the system setup is free.
+Pricing is simple and public: Starter is Rs 2,999 a month for schools up to 150 students, Growth is Rs 5,000 for up to 400, and Pro is Rs 10,000 above that, with a Rs 10,000 one-time setup that includes importing your student data, QR cards and staff training. The first schools to join get their first month free. If you also want a school website with online admission and result-check buttons wired into the system, that is a Rs 35,000 bundle and the system setup is free.
 
 ## See it before you decide
 

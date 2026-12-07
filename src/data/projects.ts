@@ -133,7 +133,7 @@ export const projects: Project[] = [
     metrics: [
       { label: "Languages", value: "EN + UR" },
       { label: "Demo", value: "Public" },
-      { label: "Pricing", value: "From Rs 5,000/mo" },
+      { label: "Pricing", value: "From Rs 2,999/mo" },
     ],
     keywords: ["school management system", "qr attendance", "school software pakistan", "fee management", "online results", "school admissions", "saas", "education"],
     icon: GraduationCap,
