@@ -101,6 +101,7 @@ A: The work that repeats: lead follow-ups, appointment booking and reminders, an
   - [Your CRM just learned to talk — Salesforce and OpenAI's ChatGPTforce](https://adil-tariq-ai.vercel.app/blog/chatgptforce-voice-crm-small-business)
   - [Half of small-business AI work now runs itself — the shift from chatbots to digital labour](https://adil-tariq-ai.vercel.app/blog/half-of-small-business-ai-tasks-now-autonomous)
   - [School management system in Pakistan: QR attendance, WhatsApp fee slips and a parent dashboard with no app](https://adil-tariq-ai.vercel.app/blog/school-management-system-pakistan-parent-dashboard)
+  - [Always-on AI agent for small business: automate lead follow-up before it goes cold](https://adil-tariq-ai.vercel.app/blog/always-on-ai-agent-small-business-lead-follow-up)
 - [Products](https://adil-tariq-ai.vercel.app/#products): Smart School Management System — QR gate attendance, fees with WhatsApp slips, online results and admissions, and a parent dashboard with no app to install. From Rs 5,000/month; live pilot in Lahore with a public demo.
 - [About](https://adil-tariq-ai.vercel.app/#about): Background, mission, and credentials
 - [Services](https://adil-tariq-ai.vercel.app/#services): Full breakdown of AI engineering offerings

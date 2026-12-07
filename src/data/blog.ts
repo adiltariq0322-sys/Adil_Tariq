@@ -17,6 +17,7 @@ import schoolMd from "../content/blog/smart-school-website-admissions-automation
 import chatgptforceMd from "../content/blog/chatgptforce-voice-crm-small-business.md?raw";
 import autonomousMd from "../content/blog/half-of-small-business-ai-tasks-now-autonomous.md?raw";
 import schoolParentMd from "../content/blog/school-management-system-pakistan-parent-dashboard.md?raw";
+import alwaysOnMd from "../content/blog/always-on-ai-agent-small-business-lead-follow-up.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -210,6 +211,19 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(schoolParentMd),
+  },
+  {
+    slug: "always-on-ai-agent-small-business-lead-follow-up",
+    title: "Always-on AI agent for small business: automate lead follow-up before it goes cold",
+    excerpt:
+      "On December 2, 2026, OpenAI brought its Dots always-on agent to ChatGPT Plus. Here is what an agent that keeps working after you close the app means for a small business that keeps losing leads to slow follow-up.",
+    date: "2026-12-07",
+    // Reused cover until a dedicated one is uploaded via GitHub web UI
+    // (push-files cannot carry binaries).
+    image: "/images/blog/two-thirds-of-small-businesses-now-use-ai.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(alwaysOnMd),
   },
 ];
 
