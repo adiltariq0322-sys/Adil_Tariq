@@ -55,7 +55,7 @@ A: Pricing is scope-based — a free consultation and a custom quote are provide
 A: Hafiz Adil has 2 years of experience building RAG and agentic AI systems, with 2 AI internships and 3 certifications and trainings. He is completing a BS in Computer Science, expected in 2027.
 
 **Q: What projects has Hafiz Adil built?**
-A: 19 projects are listed on the site, including AdilGPT, an AI skin specialist, an AI customer support agent, and websites for SOLSTICE ESTATES, EverShine, Azeem Inspiration Institute, NICE Fast Food & Broast, Aurelle Restaurant and Marbrook Estates.
+A: 20 projects are listed on the site, including a smart school management system with QR-card attendance, AdilGPT, an AI skin specialist, an AI customer support agent, and websites for SOLSTICE ESTATES, EverShine, Azeem Inspiration Institute, NICE Fast Food & Broast, Aurelle Restaurant and Marbrook Estates.
 
 **Q: How can I contact Hafiz Adil?**
 A: Email adiltariq0327@gmail.com, call 03706710778, or use the contact form on this page — you will get a reply within 24 hours.
@@ -100,6 +100,8 @@ A: The work that repeats: lead follow-ups, appointment booking and reminders, an
   - [What a smart school website should do — beyond a brochure with your phone number on it](https://adil-tariq-ai.vercel.app/blog/smart-school-website-admissions-automation)
   - [Your CRM just learned to talk — Salesforce and OpenAI's ChatGPTforce](https://adil-tariq-ai.vercel.app/blog/chatgptforce-voice-crm-small-business)
   - [Half of small-business AI work now runs itself — the shift from chatbots to digital labour](https://adil-tariq-ai.vercel.app/blog/half-of-small-business-ai-tasks-now-autonomous)
+  - [School management system in Pakistan: QR attendance, WhatsApp fee slips and a parent dashboard with no app](https://adil-tariq-ai.vercel.app/blog/school-management-system-pakistan-parent-dashboard)
+- [Products](https://adil-tariq-ai.vercel.app/#products): Smart School Management System — QR gate attendance, fees with WhatsApp slips, online results and admissions, and a parent dashboard with no app to install. From Rs 5,000/month; live pilot in Lahore with a public demo.
 - [About](https://adil-tariq-ai.vercel.app/#about): Background, mission, and credentials
 - [Services](https://adil-tariq-ai.vercel.app/#services): Full breakdown of AI engineering offerings
 - [Projects](https://adil-tariq-ai.vercel.app/#projects): Case studies with metrics and outcomes
