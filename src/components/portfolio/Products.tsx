@@ -6,6 +6,10 @@ import {
   Wallet,
   FileCheck2,
   LayoutDashboard,
+  Users,
+  BookOpen,
+  CalendarClock,
+  Megaphone,
   Languages,
   Smartphone,
   ArrowRight,
@@ -38,9 +42,9 @@ const products: Product[] = [
   {
     id: "smart-school-management-system",
     name: "Smart School Management System",
-    tagline: "QR-card gate attendance, fees and results — one system for your whole school",
+    tagline: "QR gate attendance, fees, results and a parent dashboard — no app for parents to install",
     description:
-      "Built for small and mid-size schools still running on paper registers. Every student gets a QR card on admission; one scan at the gate marks attendance with the time, and the principal sees arrivals live. Live pilot at Azeem Inspiration Institute, Lahore — with a public demo anyone can open.",
+      "Built for small and mid-size schools still running on paper registers. Every student gets a QR card on admission; one scan at the gate marks attendance with the time, and the principal sees arrivals live. Parents open one link — no app install — and see their child's attendance, pending fee, result grade and daily homework diary. Live pilot at Azeem Inspiration Institute, Lahore — with a public demo anyone can open.",
     features: [
       {
         icon: QrCode,
@@ -58,6 +62,26 @@ const products: Product[] = [
         desc: "Parents check results with roll number + date of birth. Admission form online — approval creates the student record and card.",
       },
       {
+        icon: Users,
+        title: "Parent Dashboard — No App Install",
+        desc: "Parents open one link and see their child's attendance %, pending fee, latest grade, today's diary and upcoming events. Nothing to download, nothing to update.",
+      },
+      {
+        icon: BookOpen,
+        title: "Daily Diary & Homework",
+        desc: "Teachers post each class's diary — subject and homework — and parents check it from home the same day.",
+      },
+      {
+        icon: CalendarClock,
+        title: "Leave Applications",
+        desc: "Parents apply for leave from their phone; the school approves or rejects with a note, and approved leave marks itself in attendance.",
+      },
+      {
+        icon: Megaphone,
+        title: "Complaints, Events & Date Sheets",
+        desc: "Private complaints and suggestions with school replies, plus sports days, parent meetings and exam date sheets — all in one place.",
+      },
+      {
         icon: LayoutDashboard,
         title: "Principal Dashboard",
         desc: "Total students, today's attendance, this month's fees and pending admissions — the whole school on one screen.",
@@ -65,7 +89,7 @@ const products: Product[] = [
     ],
     pricing: "From Rs 5,000/month",
     pricingNote: "First month free for the first schools · setup includes data import, QR cards & training",
-    badges: ["English + Urdu", "Mobile-first, no app install", "Live pilot in Lahore"],
+    badges: ["English + Urdu", "Parents need no app", "Live pilot in Lahore"],
     demoUrl: "https://azeem-school-system.vercel.app/s/demo",
     demoLabel: "Open Live Demo",
     icon: GraduationCap,
@@ -130,7 +154,7 @@ const Products = memo(() => (
                       >
                         {badge === "English + Urdu" ? (
                           <Languages className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
-                        ) : badge.startsWith("Mobile") ? (
+                        ) : badge.startsWith("Parents") ? (
                           <Smartphone className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
                         ) : (
                           <span className="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true" />
@@ -165,7 +189,7 @@ const Products = memo(() => (
                     </Button>
                   </div>
                   <p className="text-xs text-muted-foreground mt-4">
-                    Demo login: admin@demo.school / Demo1234 — dummy data, click everything.
+                    Demo logins: admin@demo.school / Demo1234 · parent@demo.school / Demo1234 — dummy data, click everything.
                   </p>
                 </div>
 

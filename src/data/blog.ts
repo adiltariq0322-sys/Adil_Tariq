@@ -16,6 +16,7 @@ import gartnerRoiMd from "../content/blog/gartner-only-4-percent-ai-roi-small-bu
 import schoolMd from "../content/blog/smart-school-website-admissions-automation.md?raw";
 import chatgptforceMd from "../content/blog/chatgptforce-voice-crm-small-business.md?raw";
 import autonomousMd from "../content/blog/half-of-small-business-ai-tasks-now-autonomous.md?raw";
+import schoolParentMd from "../content/blog/school-management-system-pakistan-parent-dashboard.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -196,6 +197,19 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(autonomousMd),
+  },
+  {
+    slug: "school-management-system-pakistan-parent-dashboard",
+    title: "School management system in Pakistan: QR attendance, WhatsApp fee slips and a parent dashboard with no app",
+    excerpt:
+      "Paper registers, fee chasing and result-day queues eat a principal's week. Here is what a modern school management system in Pakistan actually does — QR-card gate attendance, fee slips on WhatsApp, and a parent dashboard with daily diary and leave applications. Parents install no app.",
+    date: "2026-12-07",
+    // Reused school cover until a dedicated one is uploaded via GitHub web UI
+    // (push-files cannot carry binaries).
+    image: "/images/blog/smart-school-website-admissions-automation.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(schoolParentMd),
   },
 ];
 

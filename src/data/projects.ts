@@ -106,14 +106,14 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "smart-school-management-system",
-    title: "Smart School Management System — QR Attendance, Fees & Results",
+    title: "Smart School Management System — QR Attendance, Fees, Results & Parent Dashboard",
     category: "Web Development",
     secondaryCategories: ["Generative AI"],
-    tagline: "School SaaS · QR-Card Gate Attendance · WhatsApp Fee Slips",
+    tagline: "School SaaS · QR Gate Attendance · Parent Dashboard, No App Install",
     shortDescription:
-      "A complete school management system for small and mid-size schools: every student gets a QR card, scanning it at the gate marks attendance with the time automatically — plus fees with WhatsApp slips, online results, admissions, timetable and a principal dashboard, in English and Urdu.",
+      "A complete school management system for small and mid-size schools: QR-card gate attendance with check-in time, fees with WhatsApp slips, online results and admissions — plus a parent dashboard with daily diary, leave applications, complaints and exam date sheets, in English and Urdu. Parents install no app.",
     overview:
-      "Built for schools still running on paper registers. On admission each student gets a printable QR card; at the gate, one scan marks attendance with the check-in time and the principal sees arrivals live on the dashboard. Fees generate monthly bills automatically, payments produce a printable slip that also goes to the guardian on WhatsApp, and defaulters are one click away with a ready reminder. Parents check results online with roll number and date of birth, new admissions arrive through an online form and become student records on approval, and the whole system runs on a phone like an app — no install. Role-based logins for principal, clerk, teacher and parent, full English + Urdu, and a subscription system with expiry warnings and automatic lock. Live pilot at Azeem Inspiration Institute, Lahore, with a public demo anyone can open.",
+      "Built for schools still running on paper registers. On admission each student gets a printable QR card; at the gate, one scan marks attendance with the check-in time and the principal sees arrivals live on the dashboard. Fees generate monthly bills automatically, payments produce a printable slip that also goes to the guardian on WhatsApp, and defaulters are one click away with a ready reminder. Parents check results online with roll number and date of birth, and their own dashboard shows attendance percentage, pending fee, latest grade, today's homework diary and upcoming events — one link, no app to install. Leave applications, private complaints, events and exam date sheets are built in. New admissions arrive through an online form and become student records on approval, and the whole system runs on a phone like an app — no install. Role-based logins for principal, clerk, teacher and parent, full English + Urdu, and a subscription system with expiry warnings and automatic lock. Live pilot at Azeem Inspiration Institute, Lahore, with a public demo anyone can open.",
     problemStatement:
       "Small schools lose hours every day to paper attendance registers, fee chasing and result-day queues — and the principal never knows today's real numbers until someone counts by hand.",
     features: [
@@ -121,6 +121,9 @@ export const projects: Project[] = [
       "Fees: auto monthly bills, printable + WhatsApp slips, defaulters list with reminders",
       "Online results — parents check with roll number + date of birth",
       "Online admissions — approval creates the student record and card",
+      "Parent dashboard — attendance %, pending fee, grade and diary on one screen, no app install",
+      "Daily diary/homework, leave applications (approved leave marks attendance itself)",
+      "Private complaints & suggestions, events and exam date sheets",
       "Timetable, notices and a principal dashboard (students, attendance, fees, admissions)",
       "English + Urdu, mobile-first PWA — runs like an app, nothing to install",
       "Role logins: principal, clerk, teacher, parent",
