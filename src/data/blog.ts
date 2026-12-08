@@ -18,6 +18,7 @@ import chatgptforceMd from "../content/blog/chatgptforce-voice-crm-small-busines
 import autonomousMd from "../content/blog/half-of-small-business-ai-tasks-now-autonomous.md?raw";
 import schoolParentMd from "../content/blog/school-management-system-pakistan-parent-dashboard.md?raw";
 import alwaysOnMd from "../content/blog/always-on-ai-agent-small-business-lead-follow-up.md?raw";
+import dentalReceptionistMd from "../content/blog/ai-receptionist-for-dental-clinic.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -224,6 +225,19 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(alwaysOnMd),
+  },
+  {
+    slug: "ai-receptionist-for-dental-clinic",
+    title: "AI receptionist for dental clinic: stop losing new patients to missed calls",
+    excerpt:
+      "An AI receptionist for dental clinic practices answers every patient call, books check-ups and cleanings, flags urgent toothache calls, and hands clinical questions to your team — even after hours.",
+    date: "2026-12-08",
+    // Reused cover until a dedicated one is uploaded via GitHub web UI
+    // (push-files cannot carry binaries).
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(dentalReceptionistMd),
   },
 ];
 

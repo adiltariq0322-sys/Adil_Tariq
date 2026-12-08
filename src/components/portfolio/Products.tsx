@@ -44,7 +44,7 @@ const products: Product[] = [
     name: "Smart School Management System",
     tagline: "QR gate attendance, fees, results and a parent dashboard — no app for parents to install",
     description:
-      "Built for small and mid-size schools still running on paper registers. Every student gets a QR card on admission; one scan at the gate marks attendance with the time, and the principal sees arrivals live. Parents open one link — no app install — and see their child's attendance, pending fee, result grade and daily homework diary. Live pilot at Azeem Inspiration Institute, Lahore — with a public demo anyone can open.",
+      "Built for small and mid-size schools still running on paper registers. Every student gets a QR card on admission; one scan at the gate marks attendance with the time, and the principal sees arrivals live. Parents open one link — no app install — and see their child's attendance, pending fee, result grade and daily homework diary. Live pilot at Azeem Inspiration Institute, Lahore — book a guided demo and see it with your own school's workflow.",
     features: [
       {
         icon: QrCode,
@@ -90,8 +90,8 @@ const products: Product[] = [
     pricing: "From Rs 2,999/month",
     pricingNote: "First month free for the first schools · setup includes data import, QR cards & training",
     badges: ["English + Urdu", "Parents need no app", "Live pilot in Lahore"],
-    demoUrl: "https://azeem-school-system.vercel.app/s/demo",
-    demoLabel: "Open Live Demo",
+    demoUrl: "/quote",
+    demoLabel: "Book a Live Demo",
     icon: GraduationCap,
   },
 ];
@@ -111,7 +111,7 @@ const Products = memo(() => (
           Ready-to-use products, built by InnoVex
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
-          Not just services — finished products your business can start using today, with a live demo before you pay anything.
+          Not just services — finished products your business can start using today — see a guided demo before you pay anything.
         </p>
       </motion.div>
 
@@ -171,7 +171,7 @@ const Products = memo(() => (
 
                   <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                     <Button asChild size="lg" className="group min-h-12 rounded-sm font-heading font-semibold">
-                      <a href={product.demoUrl} target="_blank" rel="noopener noreferrer">
+                      <a href={product.demoUrl} {...(product.demoUrl.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
                         {product.demoLabel}
                         <ExternalLink className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                       </a>
@@ -189,7 +189,7 @@ const Products = memo(() => (
                     </Button>
                   </div>
                   <p className="text-xs text-muted-foreground mt-4">
-                    Demo logins: admin@demo.school / Demo1234 · parent@demo.school / Demo1234 — dummy data, click everything.
+                    Guided demo on a call — principal, parent and QR gate-scan views, with your questions answered live.
                   </p>
                 </div>
 

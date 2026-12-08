@@ -102,6 +102,7 @@ A: The work that repeats: lead follow-ups, appointment booking and reminders, an
   - [Half of small-business AI work now runs itself — the shift from chatbots to digital labour](https://adil-tariq-ai.vercel.app/blog/half-of-small-business-ai-tasks-now-autonomous)
   - [School management system in Pakistan: QR attendance, WhatsApp fee slips and a parent dashboard with no app](https://adil-tariq-ai.vercel.app/blog/school-management-system-pakistan-parent-dashboard)
   - [Always-on AI agent for small business: automate lead follow-up before it goes cold](https://adil-tariq-ai.vercel.app/blog/always-on-ai-agent-small-business-lead-follow-up)
+  - [AI receptionist for dental clinic: stop losing new patients to missed calls](https://adil-tariq-ai.vercel.app/blog/ai-receptionist-for-dental-clinic)
 - [Products](https://adil-tariq-ai.vercel.app/#products): Smart School Management System — QR gate attendance, fees with WhatsApp slips, online results and admissions, and a parent dashboard with no app to install. From Rs 2,999/month (Starter up to 150 students; Growth Rs 5,000 up to 400; Pro Rs 10,000 for 400+); live pilot in Lahore with a public demo.
 - [About](https://adil-tariq-ai.vercel.app/#about): Background, mission, and credentials
 - [Services](https://adil-tariq-ai.vercel.app/#services): Full breakdown of AI engineering offerings
