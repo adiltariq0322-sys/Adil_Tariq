@@ -19,6 +19,7 @@ import autonomousMd from "../content/blog/half-of-small-business-ai-tasks-now-au
 import schoolParentMd from "../content/blog/school-management-system-pakistan-parent-dashboard.md?raw";
 import alwaysOnMd from "../content/blog/always-on-ai-agent-small-business-lead-follow-up.md?raw";
 import dentalReceptionistMd from "../content/blog/ai-receptionist-for-dental-clinic.md?raw";
+import hvacPlumbingMd from "../content/blog/ai-receptionist-for-hvac-plumbing-companies.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -238,6 +239,19 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(dentalReceptionistMd),
+  },
+  {
+    slug: "ai-receptionist-for-hvac-plumbing-companies",
+    title: "AI receptionist for HVAC and plumbing companies: stop losing jobs to missed calls",
+    excerpt:
+      "An AI receptionist for HVAC and plumbing companies answers overflow and after-hours calls, books the job, texts back missed callers, and escalates real emergencies to your on-call tech.",
+    date: "2026-12-09",
+    // Reused cover until a dedicated one is uploaded via GitHub web UI
+    // (push-files cannot carry binaries).
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(hvacPlumbingMd),
   },
 ];
 
