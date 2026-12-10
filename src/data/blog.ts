@@ -20,6 +20,7 @@ import schoolParentMd from "../content/blog/school-management-system-pakistan-pa
 import alwaysOnMd from "../content/blog/always-on-ai-agent-small-business-lead-follow-up.md?raw";
 import dentalReceptionistMd from "../content/blog/ai-receptionist-for-dental-clinic.md?raw";
 import hvacPlumbingMd from "../content/blog/ai-receptionist-for-hvac-plumbing-companies.md?raw";
+import salonReceptionistMd from "../content/blog/ai-receptionist-for-salons.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -252,6 +253,17 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(hvacPlumbingMd),
+  },
+  {
+    slug: "ai-receptionist-for-salons",
+    title: "AI receptionist for salons: automate appointment booking without leaving the chair",
+    excerpt:
+      "An AI receptionist for salons answers calls and messages while your stylists work, books the right service with the right stylist, and sends reminders that cut no-shows.",
+    date: "2026-12-10",
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(salonReceptionistMd),
   },
 ];
 
