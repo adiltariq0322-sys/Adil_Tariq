@@ -21,6 +21,7 @@ import alwaysOnMd from "../content/blog/always-on-ai-agent-small-business-lead-f
 import dentalReceptionistMd from "../content/blog/ai-receptionist-for-dental-clinic.md?raw";
 import hvacPlumbingMd from "../content/blog/ai-receptionist-for-hvac-plumbing-companies.md?raw";
 import salonReceptionistMd from "../content/blog/ai-receptionist-for-salons.md?raw";
+import googleReviewRepliesMd from "../content/blog/automate-google-review-replies.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -264,6 +265,19 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(salonReceptionistMd),
+  },
+  {
+    slug: "automate-google-review-replies",
+    title: "Automate Google review replies with AI — without sounding like a robot",
+    excerpt:
+      "Learn how to automate Google review replies with AI: fast, personal responses to happy customers, human approval for complaints, and no generic templates.",
+    date: "2026-12-11",
+    // Reused cover until a dedicated one is uploaded via GitHub web UI
+    // (push-files cannot carry binaries).
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(googleReviewRepliesMd),
   },
 ];
 
