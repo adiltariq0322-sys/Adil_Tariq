@@ -22,6 +22,7 @@ import dentalReceptionistMd from "../content/blog/ai-receptionist-for-dental-cli
 import hvacPlumbingMd from "../content/blog/ai-receptionist-for-hvac-plumbing-companies.md?raw";
 import salonReceptionistMd from "../content/blog/ai-receptionist-for-salons.md?raw";
 import googleReviewRepliesMd from "../content/blog/automate-google-review-replies.md?raw";
+import missedCallTextBackMd from "../content/blog/missed-call-text-back-for-small-business.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -278,6 +279,17 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(googleReviewRepliesMd),
+  },
+  {
+    slug: "missed-call-text-back-for-small-business",
+    title: "Missed call text back for small business: turn unanswered calls into bookings",
+    excerpt:
+      "Missed call text back for small business sends an automatic text within seconds of an unanswered call, so the caller books with you instead of calling the next business on the list.",
+    date: "2026-12-12",
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(missedCallTextBackMd),
   },
 ];
 
