@@ -23,6 +23,7 @@ import hvacPlumbingMd from "../content/blog/ai-receptionist-for-hvac-plumbing-co
 import salonReceptionistMd from "../content/blog/ai-receptionist-for-salons.md?raw";
 import googleReviewRepliesMd from "../content/blog/automate-google-review-replies.md?raw";
 import missedCallTextBackMd from "../content/blog/missed-call-text-back-for-small-business.md?raw";
+import appointmentRemindersMd from "../content/blog/ai-appointment-reminders-for-small-business.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -290,6 +291,17 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(missedCallTextBackMd),
+  },
+  {
+    slug: "ai-appointment-reminders-for-small-business",
+    title: "AI appointment reminders for small business: cut no-shows without chasing clients",
+    excerpt:
+      "AI appointment reminders for small business confirm bookings, handle reschedule replies, and refill cancelled slots automatically — so an empty chair stops being lost revenue.",
+    date: "2026-12-13",
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(appointmentRemindersMd),
   },
 ];
 
