@@ -52,7 +52,7 @@ A: Through the contact form on https://adil-tariq-ai.vercel.app, WhatsApp, or Li
 A: Pricing is scope-based — a free consultation and a custom quote are provided within 24 hours.
 
 **Q: How much experience does Hafiz Adil have?**
-A: Hafiz Adil has 2 years of experience building RAG and agentic AI systems, with 2 AI internships and 3 certifications and trainings. He is completing a BS in Computer Science, expected in 2027.
+A: Hafiz Adil has 3 years of experience building RAG and agentic AI systems, with 2 AI internships and 3 certifications and trainings. He is completing a BS in Computer Science, expected in 2027.
 
 **Q: What projects has Hafiz Adil built?**
 A: 20 projects are listed on the site, including a smart school management system with QR-card attendance, AdilGPT, an AI skin specialist, an AI customer support agent, and websites for SOLSTICE ESTATES, EverShine, Azeem Inspiration Institute, NICE Fast Food & Broast, Aurelle Restaurant and Marbrook Estates.
@@ -104,6 +104,10 @@ A: The work that repeats: lead follow-ups, appointment booking and reminders, an
   - [Always-on AI agent for small business: automate lead follow-up before it goes cold](https://adil-tariq-ai.vercel.app/blog/always-on-ai-agent-small-business-lead-follow-up)
   - [AI receptionist for dental clinic: stop losing new patients to missed calls](https://adil-tariq-ai.vercel.app/blog/ai-receptionist-for-dental-clinic)
   - [AI receptionist for HVAC and plumbing companies: stop losing jobs to missed calls](https://adil-tariq-ai.vercel.app/blog/ai-receptionist-for-hvac-plumbing-companies)
+  - [AI receptionist for salons: automate appointment booking without leaving the chair](https://adil-tariq-ai.vercel.app/blog/ai-receptionist-for-salons)
+  - [Automate Google review replies with AI — without sounding like a robot](https://adil-tariq-ai.vercel.app/blog/automate-google-review-replies)
+  - [Missed call text back for small business: turn unanswered calls into bookings](https://adil-tariq-ai.vercel.app/blog/missed-call-text-back-for-small-business)
+  - [AI appointment reminders for small business: cut no-shows without chasing clients](https://adil-tariq-ai.vercel.app/blog/ai-appointment-reminders-for-small-business)
 - [Products](https://adil-tariq-ai.vercel.app/#products): Smart School Management System — QR gate attendance, fees with WhatsApp slips, online results and admissions, and a parent dashboard with no app to install. From Rs 2,999/month (Starter up to 150 students; Growth Rs 5,000 up to 400; Pro Rs 10,000 for 400+); live pilot in Lahore with a public demo.
 - [About](https://adil-tariq-ai.vercel.app/#about): Background, mission, and credentials
 - [Services](https://adil-tariq-ai.vercel.app/#services): Full breakdown of AI engineering offerings

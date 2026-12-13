@@ -76,8 +76,13 @@ function renderPage({ path, title, description, snapshot, jsonLd, ogType = "webs
   }
   // hreflang alternates point at homepage variants; drop them off-homepage.
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*"[^>]*>/g, "");
-  // FAQ schema belongs to the homepage only.
-  html = html.replace(/\s*<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?"@type":\s*"FAQPage"(?:(?!<\/script>)[\s\S])*?<\/script>/g, "");
+  // FAQ schema belongs to the homepage only. (The old tempered-greedy regex
+  // silently failed, so blog pages shipped the homepage FAQPage schema —
+  // found by BeyondSEO crawl 2026-12-13.)
+  html = html.replace(/\s*<!-- Structured Data: FAQPage[^>]*-->/g, "");
+  html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (block) =>
+    block.includes('"FAQPage"') ? "" : block
+  );
   if (jsonLd) {
     html = html.replace("</head>", `    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`);
   }
@@ -147,4 +152,22 @@ for (const p of posts) {
   }));
 }
 
-console.log(`prerender: wrote ${written.length} routes (${posts.length} blog posts)`);
+// Sitemap: regenerate from the same post list so new posts can never be
+// missing from sitemap.xml again (4 posts were missing on 2026-12-13).
+const latestPostDate = posts.map((p) => p.date).sort().at(-1);
+const sitemapUrls = [
+  { loc: `${SITE}/`, lastmod: latestPostDate, changefreq: "weekly", priority: "1.0" },
+  { loc: `${SITE}/quote`, lastmod: latestPostDate, changefreq: "monthly", priority: "0.9" },
+  { loc: `${SITE}/blog`, lastmod: latestPostDate, changefreq: "weekly", priority: "0.9" },
+  { loc: `${SITE}/adilgpt`, changefreq: "monthly", priority: "0.7" },
+  { loc: `${SITE}/ai-skin-specialist`, changefreq: "monthly", priority: "0.7" },
+  { loc: `${SITE}/noir-pantry`, changefreq: "monthly", priority: "0.7" },
+  ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date, changefreq: "monthly", priority: "0.7" })),
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
+  .map((u) => `  <url>\n    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ""}\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`)
+  .join("\n")}\n</urlset>\n`;
+writeFileSync(join(dist, "sitemap.xml"), sitemapXml);
+writeFileSync(join(root, "public", "sitemap.xml"), sitemapXml);
+
+console.log(`prerender: wrote ${written.length} routes (${posts.length} blog posts), sitemap ${sitemapUrls.length} urls`);

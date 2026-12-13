@@ -99,6 +99,18 @@ const faqs = [
     a: "It depends on scope — a booking app costs less than a full store with payments. Flutter builds Android and iOS from one codebase, which keeps cost down. See instant pricing on this site, then we confirm the final price on a free 15-minute call.",
   },
   {
+    q: "Do I need a new phone number for an AI receptionist?",
+    a: "Usually not. Most businesses keep their existing number and forward unanswered or after-hours calls to the AI receptionist, so customers dial the number they already know. If you prefer, a separate number can be set up for tracking.",
+  },
+  {
+    q: "Does an AI receptionist sound robotic, and will it replace my team?",
+    a: "Modern voice agents sound natural and follow your booking rules, hours and tone; anything unusual is handed to a human. It does not replace your team — it covers missed and after-hours calls so your team handles the customers in front of them.",
+  },
+  {
+    q: "How do I get my business on ChatGPT?",
+    a: "ChatGPT and Google's AI answers pull from clear, answer-first pages, structured data, consistent business details and mentions on other sites. We set that up for your business, but nobody can guarantee a spot in AI answers.",
+  },
+  {
     q: "Are Facebook ads worth it for a small business?",
     a: "They can be — when the campaign is built for leads and every lead is followed up instantly. Boosted posts bring likes; campaigns with fast follow-up bring customers. We measure on leads and sales, not clicks.",
   },
