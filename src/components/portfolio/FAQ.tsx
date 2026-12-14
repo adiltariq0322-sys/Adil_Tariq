@@ -63,7 +63,7 @@ const faqs = [
     a: "Yes. We build Flutter apps for Android and iOS from a single codebase — so your customers get one fast, native-feel app on both stores, connected to your website, chatbot and automation. Every project starts with a free demo and a custom quote within 2 days.",
   },
   {
-    q: "How much does an AI receptionist cost?",
+    q: "How much does an AI receptionist cost per month?",
     a: "It depends on call volume and what it must do — answer only, or book appointments and qualify leads too. See instant pricing on this site for a starting figure, then we confirm the final price on a free 15-minute call. Every project starts with a free demo.",
   },
   {
@@ -109,6 +109,18 @@ const faqs = [
   {
     q: "How do I get my business on ChatGPT?",
     a: "ChatGPT and Google's AI answers pull from clear, answer-first pages, structured data, consistent business details and mentions on other sites. We set that up for your business, but nobody can guarantee a spot in AI answers.",
+  },
+  {
+    q: "Will an AI chatbot work on my existing website?",
+    a: "Yes. The chatbot is added to your existing website \u2014 no rebuild needed. It is trained on your own prices, policies and FAQs, answers customers 24/7, captures leads, and hands over to a human when a question needs one. You see a free demo on your own business information before you commit.",
+  },
+  {
+    q: "How long does it take to set up an AI agent for my business?",
+    a: "It depends on scope: a chatbot trained on your FAQs is faster than a voice receptionist connected to your calendar and records. Every project starts with a free demo, and the setup timeline is confirmed with your custom quote within 2 days \u2014 see instant pricing at /quote to start.",
+  },
+  {
+    q: "Can AI answer my WhatsApp messages automatically?",
+    a: "Yes. A WhatsApp AI agent replies instantly to customer messages, answers common questions from your own prices and policies, takes bookings and follows up leads \u2014 and hands over to you the moment a customer needs a human. Every project starts with a free demo.",
   },
   {
     q: "Are Facebook ads worth it for a small business?",

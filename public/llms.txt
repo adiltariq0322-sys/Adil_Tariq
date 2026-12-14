@@ -69,7 +69,7 @@ A: Auto-detection plus a manual switcher for English, Urdu, Arabic, Hindi, Spani
 **Q: Does Hafiz Adil work with businesses in the USA, Canada and Australia?**
 A: Yes. Based in Lahore, Pakistan, he serves small businesses in the USA, Canada, Australia and worldwide, fully remote across time zones — business automation, AI receptionists, chatbots, websites and Flutter apps.
 
-**Q: How much does an AI receptionist cost?**
+**Q: How much does an AI receptionist cost per month?**
 A: It depends on call volume and scope (answering only, or booking appointments and qualifying leads too). Instant pricing is on the website's /quote page; the final price is confirmed on a free 15-minute call after a free demo.
 
 **Q: How much does business automation cost?**
@@ -77,6 +77,21 @@ A: Priced by scope — one follow-up flow costs less than connecting bookings, C
 
 **Q: What should a small business automate first?**
 A: The work that repeats: lead follow-ups, appointment booking and reminders, answering the same customer questions, and moving enquiries into your records.
+
+**Q: Will an AI chatbot work on my existing website?**
+A: Yes. The chatbot is added to your existing website — no rebuild needed. It is trained on your own prices, policies and FAQs, answers customers 24/7, captures leads, and hands over to a human when a question needs one. You see a free demo on your own business information before you commit.
+
+**Q: How long does it take to set up an AI agent for my business?**
+A: It depends on scope: a chatbot trained on your FAQs is faster than a voice receptionist connected to your calendar and records. Every project starts with a free demo, and the setup timeline is confirmed with your custom quote within 2 days — see instant pricing at /quote to start.
+
+**Q: Can AI answer my WhatsApp messages automatically?**
+A: Yes. A WhatsApp AI agent replies instantly to customer messages, answers common questions from your own prices and policies, takes bookings and follows up leads — and hands over to you the moment a customer needs a human. Every project starts with a free demo.
+
+**Q: Can an AI receptionist book appointments?**
+A: Yes. The AI receptionist answers every call, checks your availability, books the appointment, logs the enquiry, and hands over to a human the moment a caller needs one.
+
+**Q: Do I need a new phone number for an AI receptionist?**
+A: Usually not. Most businesses keep their existing number and forward unanswered or after-hours calls to the AI receptionist. A separate number can be set up for tracking if preferred.
 
 ## Pages
 
