@@ -47,4 +47,4 @@ It also means fewer mistakes. When a person copies details from one place to ano
 
 The sensible way to start is with one workflow, not ten. Pick the repetitive task that costs the most time or causes the most missed follow-ups — usually new enquiries or appointment reminders — and automate that first. Once it is running and you trust it, add the next one.
 
-If you would like to automate the repetitive work in your business, [get in touch](/#contact) with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for workflow automation](/quote).
+If you would like to automate the repetitive work in your business, see [Hafiz Adil's services](/#services) or [get in touch](/#contact) with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for workflow automation](/quote).

@@ -39,6 +39,6 @@ For a clinic, a workshop, a restaurant or a rental business, that record matters
 
 A useful first version is simple, and it sits naturally alongside [workflow automation](/blog/automate-with-n8n) for bookings and follow-ups: answer calls, answer the common questions, take bookings and messages, and hand over to you when needed. You decide the hours it covers, the questions it can answer, and when it should transfer a call to you. It can be adjusted as you see how callers use it.
 
-If you would like an AI voice receptionist for your business, [get in touch](/#contact) with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for an AI voice receptionist](/quote).
+If you would like an AI voice receptionist for your business, see [Hafiz Adil's services](/#services) or [get in touch](/#contact) with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for an AI voice receptionist](/quote).
 
 Related: [missed call text back for small business](/blog/missed-call-text-back-for-small-business) and [AI appointment reminders that cut no-shows](/blog/ai-appointment-reminders-for-small-business).

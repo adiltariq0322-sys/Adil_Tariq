@@ -46,3 +46,5 @@ Hafiz's [services page](/#services) puts one benefit plainly: a chatbot answerin
 You do not need a large project to start. A useful first version covers your most-asked questions, your prices and your booking or contact details. Once that is running, you can add more documents and more topics over time.
 
 If you would like a RAG chatbot for your business, get in touch with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for a RAG chatbot](/quote).
+
+Related: [how businesses get found inside ChatGPT](/blog/businesses-in-chatgpt) and [automating the boring work with n8n](/blog/automate-with-n8n).

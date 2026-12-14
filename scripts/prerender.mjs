@@ -56,7 +56,14 @@ function mdToHtml(md) {
   return out.map((b) => (Array.isArray(b) ? `<ul>${b.join("")}</ul>` : b)).join("\n");
 }
 
-function renderPage({ path, title, description, snapshot, jsonLd, ogType = "website", image }) {
+// Meta/OG descriptions get truncated by search engines past ~160 chars;
+// blog excerpts run up to 302. Cut at a word boundary for the meta tags
+// only — the excerpt itself (blog listing, BlogPosting schema) is unchanged.
+const metaDescription = (s) =>
+  s.length <= 160 ? s : s.slice(0, 157).replace(/\s+\S*$/, "") + "…";
+
+function renderPage({ path, title, description: rawDescription, snapshot, jsonLd, ogType = "website", image }) {
+  const description = metaDescription(rawDescription);
   let html = template;
   const url = SITE + path;
   const img = image ? (image.startsWith("http") ? image : SITE + image) : null;

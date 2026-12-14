@@ -41,4 +41,4 @@ It also means your team stops living in the inbox. Instead of answering the same
 
 A useful first version is simple: answer the common questions, take bookings, and hand over to your team when needed. Once that is running, you can add reminders and follow-ups. You decide what the agent can do on its own and what should always go to a human.
 
-If you would like a WhatsApp AI agent for your business, [get in touch](/#contact) with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for a WhatsApp AI agent](/quote).
+If you would like a WhatsApp AI agent for your business, see [Hafiz Adil's services](/#services) or [get in touch](/#contact) with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for a WhatsApp AI agent](/quote).
