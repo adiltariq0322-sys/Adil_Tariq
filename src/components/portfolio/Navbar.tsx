@@ -67,7 +67,7 @@ const Navbar = memo(() => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,padding] duration-500 ${
         scrolled ? "bg-background/95 backdrop-blur-md border-b border-border py-2 sm:py-3" : "py-3 sm:py-5"
       }`}
     >
@@ -85,15 +85,15 @@ const Navbar = memo(() => {
               onClick={(e) => handleHashClick(e, link.href)}
               whileHover={{ y: -2 }}
               transition={{ type: "spring", stiffness: 400, damping: 22 }}
-              className="text-xs font-heading font-semibold uppercase text-muted-foreground hover:text-foreground transition-colors duration-300 relative group tracking-normal"
+              className="text-sm font-heading font-semibold text-muted-foreground hover:text-foreground transition-colors duration-300 relative group"
             >
               {link.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-neon-emerald transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-neon-emerald origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100" />
             </motion.a>
           ))}
           <LanguageSwitcher />
           <Button asChild size="sm" className="rounded-sm px-5 font-heading font-semibold">
-            <a href="#contact" onClick={(e) => handleHashClick(e, "#contact")}>Hire Me</a>
+            <a href="#contact" onClick={(e) => handleHashClick(e, "#contact")}>Get a Free Demo</a>
           </Button>
         </div>
 

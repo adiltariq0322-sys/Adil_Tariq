@@ -49,7 +49,7 @@ const Hero = memo(() => {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 pt-20 pb-10 sm:pt-28 sm:pb-14">
         <div className="grid md:grid-cols-[1.15fr_0.85fr] items-center gap-8 md:gap-10 lg:gap-20">
           <motion.div
-            className="text-left order-2 md:order-1"
+            className="text-left order-1"
             initial={{ opacity: 0, y: isMobile ? 14 : 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: isMobile ? 0.45 : 0.75, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -61,8 +61,8 @@ const Hero = memo(() => {
               transition={{ delay: 0.15, duration: 0.5 }}
             >
               <span className="h-px w-8 bg-secondary" />
-              <p className="text-xs sm:text-sm font-heading font-semibold uppercase text-secondary">
-                InnoVex · AI Agency for Small Businesses
+              <p className="text-xs sm:text-sm font-heading font-semibold text-secondary">
+                InnoVex, AI agency for small businesses
               </p>
             </motion.div>
 
@@ -89,7 +89,7 @@ const Hero = memo(() => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.55, duration: 0.5 }}
-              aria-live="polite"
+              aria-hidden="true"
             >
               <span>{displayText}</span>
               <span className="typing-cursor ml-1">&nbsp;</span>
@@ -113,12 +113,6 @@ const Hero = memo(() => {
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="min-h-12 rounded-sm border-secondary/45 bg-background/40 text-foreground hover:bg-secondary/10 hover:text-secondary">
-                <a href="#projects">
-                  Explore Projects
-                  <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-                </a>
-              </Button>
             </motion.div>
 
             <motion.p
@@ -134,15 +128,15 @@ const Hero = memo(() => {
             </motion.p>
 
             <motion.div
-              className="hidden lg:grid grid-cols-3 gap-6 mt-10 pt-6 border-t border-border/70 max-w-2xl"
+              className="grid grid-cols-3 gap-4 sm:gap-6 mt-8 sm:mt-10 pt-6 border-t border-border/70 max-w-2xl"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8, duration: 0.55 }}
             >
               {[
-                ["Projects delivered", "20"],
-                ["Services", "10"],
+                ["Experience", "3 years"],
                 ["Free demo", "In 2 days"],
+                ["Clients", "USA, Canada, Australia"],
               ].map(([label, value]) => (
                 <div key={label}>
                   <p className="text-xs text-muted-foreground">{label}</p>
@@ -153,7 +147,7 @@ const Hero = memo(() => {
           </motion.div>
 
           <motion.div
-            className="relative order-1 md:order-2 mx-auto md:mr-0 w-44 sm:w-64 md:w-full max-w-[390px] flex flex-col items-center sm:block"
+            className="relative order-2 mx-auto md:mr-0 w-44 sm:w-64 md:w-full max-w-[390px] flex flex-col items-center sm:block"
             initial={{ opacity: 0, x: isMobile ? 0 : 24, y: isMobile ? 12 : 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.7 }}
@@ -167,7 +161,7 @@ const Hero = memo(() => {
                 width={800}
                 height={1000}
                 loading="eager"
-                className="w-full h-full object-cover object-top grayscale-[20%] transition-all duration-700 hover:grayscale-0"
+                className="w-full h-full object-cover object-top grayscale-[20%] transition-[filter] duration-700 hover:grayscale-0"
               />
             </div>
             <div className="relative mt-3 sm:mt-0 sm:absolute sm:left-3 sm:bottom-3 border border-border bg-background/95 px-4 py-2.5 shadow-elegant backdrop-blur-sm">

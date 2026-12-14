@@ -52,7 +52,7 @@
   body {
     @apply bg-background text-foreground font-body antialiased;
     -webkit-tap-highlight-color: transparent;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -61,7 +61,7 @@
 
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::-webkit-scrollbar {
@@ -86,7 +86,7 @@
   }
 
   .glass-card-hover {
-    @apply glass-card transition-all duration-500 ease-out;
+    @apply glass-card transition-[transform,box-shadow,border-color] duration-500 ease-out;
   }
 
   .glass-card-hover:hover {
@@ -108,7 +108,7 @@
   }
 
   .btn-neon {
-    @apply relative px-6 sm:px-8 py-2.5 sm:py-3 rounded-md font-heading font-semibold text-primary-foreground overflow-hidden transition-all duration-300 bg-primary border border-primary min-h-[44px];
+    @apply relative px-6 sm:px-8 py-2.5 sm:py-3 rounded-md font-heading font-semibold text-primary-foreground overflow-hidden bg-primary border border-primary min-h-[44px];
   }
 
   .btn-neon:hover {
@@ -121,7 +121,7 @@
   }
 
   .btn-outline-neon {
-    @apply relative px-6 sm:px-8 py-2.5 sm:py-3 rounded-md font-heading font-semibold overflow-hidden transition-all duration-300 border min-h-[44px];
+    @apply relative px-6 sm:px-8 py-2.5 sm:py-3 rounded-md font-heading font-semibold overflow-hidden border min-h-[44px];
     border-color: hsl(var(--neon-gold) / 0.5);
     color: hsl(var(--neon-gold));
   }
@@ -331,7 +331,10 @@
 
   /* Focus-visible ring consistent across interactive elements */
   a:focus-visible,
-  button:focus-visible {
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
     outline: 2px solid hsl(var(--neon-emerald) / 0.7);
     outline-offset: 2px;
     border-radius: 6px;

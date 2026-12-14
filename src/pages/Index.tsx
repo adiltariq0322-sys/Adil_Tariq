@@ -1,5 +1,4 @@
 import { lazy, Suspense, useEffect } from "react";
-import CustomCursor from "@/components/portfolio/CustomCursor";
 import ScrollProgress from "@/components/portfolio/ScrollProgress";
 import Navbar from "@/components/portfolio/Navbar";
 import Hero from "@/components/portfolio/Hero";
@@ -14,7 +13,6 @@ const Services = lazy(() => import("@/components/portfolio/Services"));
 const Products = lazy(() => import("@/components/portfolio/Products"));
 const AllProjects = lazy(() => import("@/components/portfolio/AllProjects"));
 const Skills = lazy(() => import("@/components/portfolio/Skills"));
-const Testimonials = lazy(() => import("@/components/portfolio/Testimonials"));
 const FAQ = lazy(() => import("@/components/portfolio/FAQ"));
 const LatestBlog = lazy(() => import("@/components/portfolio/LatestBlog"));
 const Contact = lazy(() => import("@/components/portfolio/Contact"));
@@ -46,9 +44,8 @@ const Index = () => {
   }, []);
 
   return (
-  <div className="gradient-bg-animated min-h-screen relative md:cursor-none">
+  <div className="gradient-bg-animated min-h-screen relative">
     <ScrollProgress />
-    <CustomCursor />
     <Navbar />
     <main className="relative z-10">
       <Hero />
@@ -84,12 +81,8 @@ const Index = () => {
           <Skills />
         </SectionReveal>
 
-        <SectionDivider />
-        <SectionReveal variant="slide-right">
-          <ParallaxSection speed={0.1}>
-            <Testimonials />
-          </ParallaxSection>
-        </SectionReveal>
+        {/* Testimonials removed 2026-12-15: names/metrics unverified.
+            Restore only with real client proof Adil confirms. */}
 
         <SectionDivider />
         <SectionReveal variant="blur">

@@ -4,9 +4,9 @@ import { Bot, Layers, Globe, Zap } from "lucide-react";
 import portrait from "@/assets/adil-tariq-about.webp";
 
 const highlights = [
-  { icon: Bot, label: "Projects Delivered", value: "20" },
-  { icon: Layers, label: "Services", value: "10" },
-  { icon: Globe, label: "Live Websites", value: "5" },
+  { icon: Bot, label: "Experience", value: "3 Years" },
+  { icon: Layers, label: "Focus", value: "AI Agents" },
+  { icon: Globe, label: "Clients", value: "USA, Canada, Australia" },
   { icon: Zap, label: "Free Demo", value: "2 Days" },
 ];
 
