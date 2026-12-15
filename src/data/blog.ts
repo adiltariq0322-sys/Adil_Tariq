@@ -24,6 +24,7 @@ import salonReceptionistMd from "../content/blog/ai-receptionist-for-salons.md?r
 import googleReviewRepliesMd from "../content/blog/automate-google-review-replies.md?raw";
 import missedCallTextBackMd from "../content/blog/missed-call-text-back-for-small-business.md?raw";
 import appointmentRemindersMd from "../content/blog/ai-appointment-reminders-for-small-business.md?raw";
+import agentSetupMd from "../content/blog/ai-agent-setup-for-small-business.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -302,6 +303,17 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(appointmentRemindersMd),
+  },
+  {
+    slug: "ai-agent-setup-for-small-business",
+    title: "AI agent setup for small business: half of owners have one, most can't set it up",
+    excerpt:
+      "AI agent setup for small business is now the bottleneck: half of owners already use an agent, but most say setup takes more skill than they have in-house. Here is how to get one job working properly.",
+    date: "2026-12-15",
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(agentSetupMd),
   },
 ];
 
