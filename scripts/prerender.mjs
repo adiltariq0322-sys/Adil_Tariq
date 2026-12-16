@@ -135,16 +135,24 @@ written.push(renderPage({
 }));
 
 // Blog posts
-for (const p of posts) {
+posts.forEach((p, i) => {
   const mdPath = join(root, "src/content/blog", `${p.slug}.md`);
   const content = existsSync(mdPath) ? mdToHtml(readFileSync(mdPath, "utf8")) : `<p>${esc(p.excerpt)}</p>`;
+  // Static related-post links in the snapshot: the React page has a
+  // Related section, but a crawler that has not rendered JS yet only saw
+  // "All articles". Neighbour links give every post ~3 inbound static
+  // links from other posts, not just from the blog index (2026-12-16:
+  // 22 URLs "Discovered - currently not indexed", so crawl paths matter).
+  const n = posts.length;
+  const related = [posts[(i + 1) % n], posts[(i + 2) % n], posts[(i - 1 + n) % n]];
+  const relatedHtml = `<h2>Related posts</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}">${esc(r.title)}</a></li>`).join("")}</ul>`;
   written.push(renderPage({
     path: `/blog/${p.slug}`,
     title: `${p.title} | Hafiz Adil`,
     description: p.excerpt,
     image: p.image,
     ogType: "article",
-    snapshot: `<article><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Hafiz Adil</p>${content}<p><a href="/blog">All articles</a> · <a href="/quote">Grow Your Business</a></p></article>`,
+    snapshot: `<article><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Hafiz Adil</p>${content}${relatedHtml}<p><a href="/blog">All articles</a> · <a href="/quote">Grow Your Business</a></p></article>`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -157,7 +165,17 @@ for (const p of posts) {
       publisher: { "@type": "Person", name: "Hafiz Adil" },
     },
   }));
-}
+});
+
+// Homepage: inject a static list of every blog post into the <noscript>
+// fallback of dist/index.html (source index.html is untouched, the React
+// homepage is unchanged). Non-JS crawlers/AI fetchers landing on "/" then
+// have a direct crawl path to each post, not only via /blog.
+const homePath = join(dist, "index.html");
+const homeHtml = readFileSync(homePath, "utf8");
+if (!homeHtml.includes("</noscript>")) throw new Error("prerender: homepage noscript not found");
+const homeBlogLinks = `<p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul>`;
+writeFileSync(homePath, homeHtml.replace("</noscript>", `${homeBlogLinks}</noscript>`));
 
 // Sitemap: regenerate from the same post list so new posts can never be
 // missing from sitemap.xml again (4 posts were missing on 2026-12-13).

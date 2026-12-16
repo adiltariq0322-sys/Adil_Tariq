@@ -20,18 +20,16 @@
     <link rel="preconnect" href="https://dvhauodbutdryohqscul.supabase.co" crossorigin />
     <link rel="dns-prefetch" href="https://dvhauodbutdryohqscul.supabase.co" />
 
-    <!-- Hreflang for multilingual -->
+    <!-- Hreflang: only x-default/en. The ?lang=xx variants serve the same
+         English HTML (translation happens client-side) and canonicalise to
+         "/", so declaring them as hreflang alternates contradicted the
+         canonical, wasted crawl on 9 duplicate URLs and filed them in GSC
+         as "Alternate page with proper canonical tag" (checked 2026-12-16).
+         The language switcher still works via ?lang= for visitors; add
+         hreflang back only if translated pages get their own prerendered
+         HTML + self-canonical. -->
     <link rel="alternate" hreflang="x-default" href="https://adil-tariq-ai.vercel.app/" />
     <link rel="alternate" hreflang="en" href="https://adil-tariq-ai.vercel.app/" />
-    <link rel="alternate" hreflang="ur" href="https://adil-tariq-ai.vercel.app/?lang=ur" />
-    <link rel="alternate" hreflang="ar" href="https://adil-tariq-ai.vercel.app/?lang=ar" />
-    <link rel="alternate" hreflang="hi" href="https://adil-tariq-ai.vercel.app/?lang=hi" />
-    <link rel="alternate" hreflang="es" href="https://adil-tariq-ai.vercel.app/?lang=es" />
-    <link rel="alternate" hreflang="fr" href="https://adil-tariq-ai.vercel.app/?lang=fr" />
-    <link rel="alternate" hreflang="de" href="https://adil-tariq-ai.vercel.app/?lang=de" />
-    <link rel="alternate" hreflang="zh" href="https://adil-tariq-ai.vercel.app/?lang=zh" />
-    <link rel="alternate" hreflang="pt" href="https://adil-tariq-ai.vercel.app/?lang=pt" />
-    <link rel="alternate" hreflang="ru" href="https://adil-tariq-ai.vercel.app/?lang=ru" />
 
     <!-- Crawl directives (search + AI engines) -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
