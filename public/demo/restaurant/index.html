@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Booking Assistant — Sample Demo</title>
+<meta name="description" content="Sample demo of a restaurant booking assistant. Not a real client.">
+<style>
+  :root{--ink:#1d1710;--gold:#b8862f;--cream:#faf6ee;--card:#fff;--muted:#6f6353}
+  *{box-sizing:border-box} body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
+  header{padding:28px 20px 8px;text-align:center}
+  .badge{display:inline-block;background:#8c2f1b;color:#fff;font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;padding:6px 14px;border-radius:999px}
+  h1{margin:14px 0 6px;font-size:clamp(28px,5vw,44px)}
+  .sub{color:var(--muted);max-width:640px;margin:0 auto;font-size:17px;line-height:1.5}
+  main{max-width:860px;margin:22px auto 40px;padding:0 16px;display:grid;gap:18px}
+  @media(min-width:760px){main{grid-template-columns:1fr 1.2fr}}
+  .card{background:var(--card);border:1px solid #e7dcc6;border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(60,40,10,.08)}
+  .card h2{margin:0 0 10px;font-size:20px}
+  .card p,.card li{line-height:1.55;color:#3d3427}
+  ul{padding-left:18px;margin:8px 0}
+  #chat{display:flex;flex-direction:column;height:520px}
+  #log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px}
+  .msg{max-width:85%;padding:10px 14px;border-radius:14px;line-height:1.45;font-size:15.5px;white-space:pre-line}
+  .bot{background:#f3ead7;align-self:flex-start;border-bottom-left-radius:4px}
+  .me{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+  .chips button{font-family:Arial,sans-serif;font-size:13px;border:1px solid var(--gold);color:#7a5a17;background:#fff8ea;border-radius:999px;padding:7px 12px;cursor:pointer}
+  .chips button:hover{background:#f7ead0}
+  form{display:flex;gap:8px}
+  input{flex:1;padding:12px 14px;border:1px solid #d8c9a8;border-radius:12px;font-size:16px}
+  form button{background:var(--gold);color:#fff;border:0;border-radius:12px;padding:0 18px;font-size:15px;cursor:pointer}
+  .cta{display:block;text-align:center;background:var(--ink);color:#fff;text-decoration:none;padding:14px;border-radius:12px;font-family:Arial,sans-serif;font-size:15px;margin-top:14px}
+  footer{text-align:center;color:var(--muted);font-size:13.5px;padding:0 16px 34px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">SAMPLE DEMO — NOT A REAL CLIENT</span>
+  <h1>The Sample Table</h1>
+  <p class="sub">This is a sample restaurant built only to show how a booking assistant answers guests instantly — menu, hours, private dining and booking requests, even at 2am.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Try asking the assistant</h2>
+    <p>Tap a question, or type your own. In a real setup it is trained on <em>your</em> menu, rooms, minimums and policies — and every booking request lands in your inbox with date, guests and contact details.</p>
+    <ul>
+      <li>Private room capacity &amp; minimums</li>
+      <li>Menu, hours, parking, allergies</li>
+      <li>Booking requests taken on the spot</li>
+      <li>Answers at night and on weekends</li>
+    </ul>
+    <a class="cta" href="https://adil-tariq-ai.vercel.app/quote">Want this for your restaurant? Book a call</a>
+  </section>
+  <section class="card" id="chat">
+    <h2>Booking assistant</h2>
+    <div id="log"></div>
+    <div class="chips" id="chips"></div>
+    <form id="form"><input id="input" autocomplete="off" placeholder="Ask about booking, menu, hours…"><button type="submit">Send</button></form>
+  </section>
+</main>
+<footer>Sample demo by Adil Tariq / InnoVex. The Sample Table is not a real restaurant and no real booking is taken here.<br>Your version would use your restaurant's own details.</footer>
+<script>
+const log=document.getElementById('log'),form=document.getElementById('form'),input=document.getElementById('input'),chips=document.getElementById('chips');
+let step=null,booking={};
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function bot(t){setTimeout(()=>add(t,'bot'),350);}
+const QUESTIONS=['Book a table for 20','Private room capacity?','What are your hours?','Menu and prices?','Allergy options?','Parking?'];
+QUESTIONS.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);chips.appendChild(b);});
+add("Hi! I'm the sample booking assistant for The Sample Table. Ask me about private dining, the menu or hours — or tap below to start a booking request.",'bot');
+function reply(q){
+  q=q.toLowerCase();
+  if(step==='date'){booking.date=q;step='guests';return "Thanks. How many guests?";}
+  if(step==='guests'){booking.guests=q;step='name';return "And your name and best phone or email, so the restaurant can confirm?";}
+  if(step==='name'){booking.name=q;step=null;return "Done — booking request taken: "+booking.date+", "+booking.guests+" guests, for "+booking.name+".\n\nIn your restaurant's version, this request would arrive in your inbox instantly, and the guest gets a confirmation message right away. No waiting till Monday.";}
+  if(/book|reserve|table|party|event|private/.test(q)&&!/capacit|how many|room|minimum|price|cost/.test(q)){step='date';return "Happy to help. What date are you thinking?";}
+  if(/capacit|how many|room|guest/.test(q))return "Our sample private room seats 50, the patio holds 80, and a full buyout takes 120. Want me to start a booking request? Just say 'book'.";
+  if(/minimum|price|cost|fee|spend/.test(q))return "Sample minimums: private room $1,500, patio $2,500, full buyout $5,000. Your version would quote your real minimums and menus.";
+  if(/hour|open|close|when/.test(q))return "We're open Tue–Sun, 11am–10pm, kitchen till 9:30pm. The assistant answers here 24/7, even when the restaurant is closed.";
+  if(/menu|food|eat|dish|price/.test(q))return "Sample menu: starters $12–18, mains $24–42, family-style banquet menus $45–75 per guest. I can also send the full menu link in a real setup.";
+  if(/allerg|gluten|vegan|vegetarian|halal/.test(q))return "Yes — vegetarian, vegan and gluten-free options are marked on the menu, and the kitchen can adjust most dishes. Tell me the allergy and I'll note it on the booking.";
+  if(/park/.test(q))return "Free parking behind the restaurant, plus street parking out front.";
+  if(/cater/.test(q))return "We cater groups from 20 to 500. Say 'book' and I'll take the date and headcount for a quote.";
+  if(/hi|hello|hey/.test(q))return "Hello! Ask me about private dining, menu or hours — or say 'book' to start a booking request.";
+  return "Good question — in a real setup I'd answer that from your restaurant's own details. Here in the sample, try asking about capacity, minimums, menu, hours or say 'book'.";
+}
+function ask(q){add(q,'me');bot(reply(q));}
+form.addEventListener('submit',e=>{e.preventDefault();const v=input.value.trim();if(!v)return;input.value='';ask(v);});
+</script>
+</body>
+</html>
