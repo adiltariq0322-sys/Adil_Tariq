@@ -130,6 +130,17 @@ A: Usually not. Most businesses keep their existing number and forward unanswere
 - [Projects](https://xavansolutions.com/#projects): Case studies with metrics and outcomes
 - [Skills](https://xavansolutions.com/#skills): Tech stack and tooling
 - [Contact](https://xavansolutions.com/#contact): Hiring form, WhatsApp, email
+- Service pages (one per buyer need):
+  - [AI receptionist for small business](https://xavansolutions.com/ai-receptionist-for-small-business): Answers every call, books appointments, takes messages 24/7
+  - [How much does an AI receptionist cost?](https://xavansolutions.com/ai-receptionist-cost): DIY software vs done-for-you pricing, from $2,500 setup and $300/month
+  - [Missed call text back](https://xavansolutions.com/missed-call-text-back): Instant text to unanswered callers
+  - [After-hours answering service](https://xavansolutions.com/after-hours-answering-service): Evening and weekend calls answered and booked
+  - [SEO for dentists](https://xavansolutions.com/seo-for-dentists): Local SEO so nearby patients find the clinic first
+  - [Dental answering service](https://xavansolutions.com/dental-answering-service): Patient calls answered and booked, urgent messages flagged
+  - [AI receptionist for plumbers](https://xavansolutions.com/ai-receptionist-for-plumbers): Emergency job calls captured while on the tools
+  - [AI receptionist for HVAC](https://xavansolutions.com/ai-receptionist-for-hvac): Call floods and after-hours emergencies handled
+  - [AI receptionist in Canada](https://xavansolutions.com/ai-receptionist-canada): English and French service for Canadian small businesses
+  - [AI receptionist in Australia](https://xavansolutions.com/ai-receptionist-australia): For tradies and small businesses, enquiry calls answered and booked
 
 ## Citation policy
 

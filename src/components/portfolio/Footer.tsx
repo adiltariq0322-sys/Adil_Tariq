@@ -42,6 +42,24 @@ const Footer = memo(() => (
         © {new Date().getFullYear()} Xavan Solutions. All rights reserved.
       </p>
     </div>
+    <nav aria-label="Services" className="max-w-6xl mx-auto mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2">
+      {[
+        ["AI receptionist for small business", "/ai-receptionist-for-small-business"],
+        ["AI receptionist cost", "/ai-receptionist-cost"],
+        ["Missed call text back", "/missed-call-text-back"],
+        ["After-hours answering", "/after-hours-answering-service"],
+        ["SEO for dentists", "/seo-for-dentists"],
+        ["Dental answering service", "/dental-answering-service"],
+        ["AI receptionist for plumbers", "/ai-receptionist-for-plumbers"],
+        ["AI receptionist for HVAC", "/ai-receptionist-for-hvac"],
+        ["Canada", "/ai-receptionist-canada"],
+        ["Australia", "/ai-receptionist-australia"],
+      ].map(([label, href]) => (
+        <a key={href} href={href} className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
+          {label}
+        </a>
+      ))}
+    </nav>
   </footer>
 ));
 

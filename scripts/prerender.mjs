@@ -134,6 +134,54 @@ written.push(renderPage({
   snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for small-business e-commerce.</p><p><a href="/quote">Grow Your Business</a> · <a href="/blog">Blog</a></p>`,
 }));
 
+// Service landing pages (2026-12-17 keyword research). Content comes
+// from the same JSON the React page renders, so static snapshot, meta
+// and schema can never drift from the live page.
+const servicePages = JSON.parse(readFileSync(join(root, "src/data/services.json"), "utf8"));
+const serviceBySlug = Object.fromEntries(servicePages.map((p) => [p.slug, p]));
+for (const p of servicePages) {
+  const relatedLinks = [
+    ...p.related.map((s) => `<li><a href="/${s}">${esc(serviceBySlug[s].h1)}</a></li>`),
+    ...p.blogLinks.map((b) => `<li><a href="/blog/${b.slug}">${esc(b.label)}</a></li>`),
+  ].join("");
+  written.push(renderPage({
+    path: `/${p.slug}`,
+    title: p.title,
+    description: p.description,
+    snapshot:
+      `<h1>${esc(p.h1)}</h1>` +
+      p.intro.map((t) => `<p>${esc(t)}</p>`).join("") +
+      `<h2>Sound familiar?</h2><ul>${p.painPoints.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
+      `<h2>What you get</h2><ul>${p.included.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
+      `<h2>How it works</h2><ol>${p.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` +
+      `<h2>Pricing, plainly</h2><p>${esc(p.pricing)}</p>` +
+      `<h2>Common questions</h2>` +
+      p.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("") +
+      `<h2>Related</h2><ul>${relatedLinks}</ul>` +
+      `<p><a href="/quote">Get a free demo — instant pricing</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: p.h1,
+        description: p.description,
+        url: `${SITE}/${p.slug}`,
+        provider: { "@type": "ProfessionalService", name: "Xavan Solutions", url: SITE + "/" },
+        areaServed: ["US", "CA", "AU"],
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: p.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  }));
+}
+
 // Blog posts
 posts.forEach((p, i) => {
   const mdPath = join(root, "src/content/blog", `${p.slug}.md`);
@@ -174,7 +222,7 @@ posts.forEach((p, i) => {
 const homePath = join(dist, "index.html");
 const homeHtml = readFileSync(homePath, "utf8");
 if (!homeHtml.includes("</noscript>")) throw new Error("prerender: homepage noscript not found");
-const homeBlogLinks = `<p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul>`;
+const homeBlogLinks = `<p>Services:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul>`;
 writeFileSync(homePath, homeHtml.replace("</noscript>", `${homeBlogLinks}</noscript>`));
 
 // Sitemap: regenerate from the same post list so new posts can never be
@@ -187,6 +235,7 @@ const sitemapUrls = [
   { loc: `${SITE}/adilgpt`, changefreq: "monthly", priority: "0.7" },
   { loc: `${SITE}/ai-skin-specialist`, changefreq: "monthly", priority: "0.7" },
   { loc: `${SITE}/noir-pantry`, changefreq: "monthly", priority: "0.7" },
+  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: "2026-12-17", changefreq: "monthly", priority: "0.8" })),
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date, changefreq: "monthly", priority: "0.7" })),
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
