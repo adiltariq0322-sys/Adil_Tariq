@@ -54,6 +54,9 @@ const Footer = memo(() => (
         ["AI receptionist for HVAC", "/ai-receptionist-for-hvac"],
         ["Canada", "/ai-receptionist-canada"],
         ["Australia", "/ai-receptionist-australia"],
+        ["Restaurant website design", "/restaurant-website-design"],
+        ["Dental website design", "/dental-website-design"],
+        ["AI UGC video ads", "/ai-ugc-video-ads"],
       ].map(([label, href]) => (
         <a key={href} href={href} className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
           {label}

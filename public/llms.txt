@@ -95,7 +95,7 @@ A: Usually not. Most businesses keep their existing number and forward unanswere
 
 ## Pages
 
-- [Home](https://xavansolutions.com/): Hero, About, Services, Projects, Skills, Testimonials, Contact, AI Assistant
+- [Home](https://xavansolutions.com/): Hero, About, Services, Projects, Skills, FAQ, Contact, AI Assistant
 - [AdilGPT](https://xavansolutions.com/adilgpt): Production-ready AI assistant — FastAPI, LangGraph, LangChain, Gemini, Groq, Mistral AI, RAG, JWT auth, long-term memory, streaming responses
 - [AI Skin Specialist](https://xavansolutions.com/ai-skin-specialist): Voice, image and video skin consultation assistant with confidence scores and recommendations
 - [Noir Pantry](https://xavansolutions.com/noir-pantry): AI shopping agent case study — filtered product search, memory and session handling for an organic grocery store
@@ -141,6 +141,9 @@ A: Usually not. Most businesses keep their existing number and forward unanswere
   - [AI receptionist for HVAC](https://xavansolutions.com/ai-receptionist-for-hvac): Call floods and after-hours emergencies handled
   - [AI receptionist in Canada](https://xavansolutions.com/ai-receptionist-canada): English and French service for Canadian small businesses
   - [AI receptionist in Australia](https://xavansolutions.com/ai-receptionist-australia): For tradies and small businesses, enquiry calls answered and booked
+  - [Restaurant website design](https://xavansolutions.com/restaurant-website-design): Mobile menu pages, direct online ordering and table reservations; sample booking demo on the page (SAMPLE DEMO, not a real client)
+  - [Dental website design](https://xavansolutions.com/dental-website-design): Online appointment booking, a page for every treatment, new-patient page and Google reviews on site
+  - [AI UGC video ads](https://xavansolutions.com/ai-ugc-video-ads): Done-for-you short-form ad creative — hooks, script, AI presenter, captions — for TikTok, Reels and Meta; sample demo first, presenters never passed off as real customers
 
 ## Citation policy
 

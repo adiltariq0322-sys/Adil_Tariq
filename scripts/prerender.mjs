@@ -158,6 +158,7 @@ for (const p of servicePages) {
       `<h2>Common questions</h2>` +
       p.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("") +
       `<h2>Related</h2><ul>${relatedLinks}</ul>` +
+      (p.demoLink ? `<p><a href="${p.demoLink.href}">${esc(p.demoLink.label)}</a></p>` : "") +
       `<p><a href="/quote">Get a free demo — instant pricing</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
     jsonLd: [
       {

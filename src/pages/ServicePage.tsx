@@ -25,6 +25,7 @@ export interface ServicePageData {
   faqs: { q: string; a: string }[];
   related: string[];
   blogLinks: { slug: string; label: string }[];
+  demoLink?: { href: string; label: string };
 }
 
 export const servicePages = servicesData as ServicePageData[];
@@ -75,6 +76,14 @@ const ServicePage = ({ slug }: { slug: string }) => {
             >
               See instant pricing
             </Link>
+            {page.demoLink && (
+              <a
+                href={page.demoLink.href}
+                className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors"
+              >
+                {page.demoLink.label}
+              </a>
+            )}
           </div>
         </motion.div>
 
