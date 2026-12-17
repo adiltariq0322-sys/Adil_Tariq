@@ -29,7 +29,7 @@ const About = memo(() => (
         transition={{ duration: 0.6 }}
         className="text-center mb-12 sm:mb-16"
       >
-        <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald mb-3 font-body">About InnoVex</p>
+        <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald mb-3 font-body">About Xavan Solutions</p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold neon-text shimmer-text">
           The AI agency for small businesses
         </h2>
@@ -55,7 +55,7 @@ const About = memo(() => (
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/70 to-transparent p-4">
               <p className="font-heading font-semibold text-foreground text-sm sm:text-base">Hafiz Adil</p>
-              <p className="text-xs text-neon-emerald">Founder, InnoVex</p>
+              <p className="text-xs text-neon-emerald">Founder, Xavan Solutions</p>
             </div>
           </div>
         </motion.div>
@@ -68,7 +68,7 @@ const About = memo(() => (
           className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed space-y-4"
         >
           <p>
-            <span className="text-foreground font-semibold">InnoVex</span> is an AI agency based in Lahore, Pakistan. We build AI agents,
+            <span className="text-foreground font-semibold">Xavan Solutions</span> is an AI agency based in Lahore, Pakistan. We build AI agents,
             business websites and automation for small businesses — clinics, restaurants, real estate agencies and auto businesses in Lahore,
             Dubai and worldwide.
           </p>

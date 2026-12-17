@@ -114,7 +114,7 @@ const BlogPost = () => {
       },
       publisher: {
         "@type": "Organization",
-        name: "InnoVex",
+        name: "Xavan Solutions",
         url: "https://adil-tariq-ai.vercel.app/",
       },
     });

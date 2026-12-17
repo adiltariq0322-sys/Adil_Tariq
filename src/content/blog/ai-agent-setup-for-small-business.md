@@ -33,6 +33,6 @@ If you have technical staff and time, start with the tools you already pay for a
 
 Half the market now has an agent, so having one is no longer the advantage. Having one that is set up properly — one job, your real data, written rules, tested repeatedly, with your approval where it counts — is. Start there, prove it on one task, then expand.
 
-I am Hafiz Adil, a Lahore-based AI Engineer and founder of InnoVex, with 3 years of experience, working remotely with small businesses in the USA, Canada, Australia, Dubai, and worldwide. I build AI voice receptionists, WhatsApp and chat agents, RAG chatbots, and business automation with Python, LangChain, LangGraph, FastAPI, and n8n. You can see the full range on my [services page](/#services).
+I am Hafiz Adil, a Lahore-based AI Engineer and founder of Xavan Solutions, with 3 years of experience, working remotely with small businesses in the USA, Canada, Australia, Dubai, and worldwide. I build AI voice receptionists, WhatsApp and chat agents, RAG chatbots, and business automation with Python, LangChain, LangGraph, FastAPI, and n8n. You can see the full range on my [services page](/#services).
 
 If you have an agent sitting half-configured, or you are choosing your first one, [tell me about your business and request a quote](/quote) — I will reply with what a proper AI agent setup would look like for your first job, your tools, and your team.

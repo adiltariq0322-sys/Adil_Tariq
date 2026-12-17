@@ -3,11 +3,11 @@ import { memo } from "react";
 
 const faqs = [
   {
-    q: "What is InnoVex?",
-    a: "InnoVex is an AI agency based in Lahore, Pakistan, serving small businesses in the USA, Canada, Australia and worldwide (remote). We build AI agents, business websites and business automation.",
+    q: "What is Xavan Solutions?",
+    a: "Xavan Solutions is an AI agency based in Lahore, Pakistan, serving small businesses in the USA, Canada, Australia and worldwide (remote). We build AI agents, business websites and business automation.",
   },
   {
-    q: "What services does InnoVex offer?",
+    q: "What services does Xavan Solutions offer?",
     a: "AI voice receptionists, RAG chatbots and WhatsApp agents, business websites and online stores, Flutter mobile apps, workflow automation, SEO and UGC video ads.",
   },
   {
@@ -35,15 +35,15 @@ const faqs = [
     a: "Yes. AI voice agents and chatbots are core services: voice assistants answer calls, handle common questions and qualify leads, and chatbots work across your website and WhatsApp, 24/7.",
   },
   {
-    q: "What technologies does InnoVex use?",
+    q: "What technologies does Xavan Solutions use?",
     a: "Python, LangChain, LangGraph, FastAPI, MCP, Groq, Qdrant and Flutter/Dart, among others — the stack behind our RAG chatbots, AI agents, automation and mobile apps.",
   },
   {
-    q: "What projects has InnoVex built?",
+    q: "What projects has Xavan Solutions built?",
     a: "20 projects are listed on the site, including a smart school management system with QR-card attendance, AdilGPT, an AI skin specialist, an AI customer support agent, and websites for SOLSTICE ESTATES, EverShine, Azeem Inspiration Institute, NICE Fast Food & Broast, Aurelle Restaurant and Marbrook Estates.",
   },
   {
-    q: "How can I contact InnoVex?",
+    q: "How can I contact Xavan Solutions?",
     a: "Email adiltariq0327@gmail.com, WhatsApp 0370 6710778, or use the contact form on this page — you'll get a reply within 24 hours.",
   },
   {
@@ -140,7 +140,7 @@ const FAQ = memo(() => (
       >
         <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">FAQ</p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">Frequently Asked Questions</h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">Answers about InnoVex, our AI services, and how to work with us.</p>
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">Answers about Xavan Solutions, our AI services, and how to work with us.</p>
       </motion.div>
 
       <div className="grid md:grid-cols-2 gap-4 sm:gap-6">

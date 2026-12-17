@@ -28,7 +28,7 @@ const Index = () => {
   // e.g. the /blog canonical. Reset to the homepage values on mount.
   useEffect(() => {
     document.title =
-      "Hafiz Adil — Generative AI Engineer & RAG Chatbot Expert";
+      "Xavan Solutions — AI Agents, Business Websites & Automation";
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical)
       canonical.setAttribute("href", "https://adil-tariq-ai.vercel.app/");

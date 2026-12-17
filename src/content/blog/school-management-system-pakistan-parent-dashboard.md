@@ -48,8 +48,8 @@ Pricing is simple and public: Starter is Rs 2,999 a month for schools up to 150 
 
 ## See it before you decide
 
-You do not have to take my word for any of this. Open the [live demo](https://azeem-school-system.vercel.app/s/demo) and log in as the school with admin@demo.school / Demo1234 — then log in as a parent with parent@demo.school / Demo1234 and see the dashboard, diary and leave applications from a parent's side. It is dummy data, so click everything.
+You do not have to take my word for any of this. [Book a guided live demo](/quote) and I will walk you through the principal dashboard, the parent view, the diary and leave applications, and a QR gate scan — with your own school's workflow in mind.
 
 If it looks like the register your school has been waiting for, [get a quote](/quote) or message me and I will walk you through a ten-minute live demo for your school.
 
-— Adil Tariq, InnoVex, Lahore (working with schools and small businesses remotely)
+— Adil Tariq, Xavan Solutions, Lahore (working with schools and small businesses remotely)

@@ -62,7 +62,7 @@ const Hero = memo(() => {
             >
               <span className="h-px w-8 bg-secondary" />
               <p className="text-xs sm:text-sm font-heading font-semibold text-secondary">
-                InnoVex, AI agency for small businesses
+                Xavan Solutions, AI agency for small businesses
               </p>
             </motion.div>
 
@@ -81,7 +81,7 @@ const Hero = memo(() => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.45, duration: 0.55 }}
             >
-              InnoVex is an AI agency in Lahore. We build AI agents, business websites and automation for clinics, restaurants, real estate and auto businesses — in Lahore, Dubai and worldwide. Every project starts with a free demo: you see the result before you pay anything.
+              Xavan Solutions is an AI agency in Lahore. We build AI agents, business websites and automation for clinics, restaurants, real estate and auto businesses — in Lahore, Dubai and worldwide. Every project starts with a free demo: you see the result before you pay anything.
             </motion.p>
 
             <motion.div
@@ -157,7 +157,7 @@ const Hero = memo(() => {
             <div className="relative aspect-[4/5] overflow-hidden border border-border bg-card shadow-elegant">
               <img
                 src={portrait}
-                alt="Hafiz Adil — Founder, InnoVex"
+                alt="Hafiz Adil — Founder, Xavan Solutions"
                 width={800}
                 height={1000}
                 loading="eager"

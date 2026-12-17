@@ -41,7 +41,7 @@ Start narrow: after-hours and overflow cover first — the calls now going to vo
 
 If your clinic is in the USA, Canada, or Australia, your competitors are already testing this — the search demand and the number of dental-specific vendors say so. You do not need the biggest platform. You need an agent scoped to your booking rules, your calendar, your escalation path, and your tone, with a human always one step away for anything clinical.
 
-I am Hafiz Adil, a Lahore-based AI engineer with three years in AI, working remotely with clients in the USA, Canada, Australia, Dubai, and worldwide under my brand InnoVex. I build AI voice receptionists, WhatsApp AI agents, RAG chatbots, LLM agents, and business automation with Python, LangChain, LangGraph, FastAPI, MCP, Groq, and Qdrant — and a chatbot trained on your own business information can cut support costs by up to 60%.
+I am Hafiz Adil, a Lahore-based AI engineer with three years in AI, working remotely with clients in the USA, Canada, Australia, Dubai, and worldwide under my brand Xavan Solutions. I build AI voice receptionists, WhatsApp AI agents, RAG chatbots, LLM agents, and business automation with Python, LangChain, LangGraph, FastAPI, MCP, Groq, and Qdrant — and a chatbot trained on your own business information can cut support costs by up to 60%.
 
 If missed calls are costing your practice new patients, look at [the AI services I offer clinics and small businesses](/#services), then [request a quote for an AI receptionist for your dental clinic](/quote) — tell me when your calls go unanswered, and I will tell you honestly whether an agent is the right fix.
 

@@ -19,7 +19,7 @@ import {
 import { Button } from "@/components/ui/button";
 
 /**
- * Products — InnoVex's own ready-to-use products (not client projects).
+ * Products — Xavan Solutions's own ready-to-use products (not client projects).
  * Add the next product to this array and the section grows with it.
  */
 type ProductFeature = { icon: LucideIcon; title: string; desc: string };
@@ -108,7 +108,7 @@ const Products = memo(() => (
       >
         <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">Our Products</p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">
-          Ready-to-use products, built by InnoVex
+          Ready-to-use products, built by Xavan Solutions
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
           Not just services — finished products your business can start using today — see a guided demo before you pay anything.

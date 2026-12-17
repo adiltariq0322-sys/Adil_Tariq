@@ -43,6 +43,6 @@ Third, ownership. A general-purpose agent inside someone else's app is convenien
 
 Start narrow. Pick the one follow-up that most often slips — new-lead replies, quote chasers, or appointment reminders — and write down exactly what should happen, step by step, as if training a new hire. If you can describe it clearly, an agent can run it.
 
-I am Hafiz Adil, a Lahore-based AI engineer with three years in AI, working remotely with clients in the USA, Canada, Australia, Dubai and worldwide under my brand InnoVex. I build LLM agents, WhatsApp AI agents, AI voice receptionists and business automation with Python, LangChain, LangGraph, FastAPI, MCP, Groq and Qdrant — and a chatbot trained on your own business information can cut support costs by up to 60%.
+I am Hafiz Adil, a Lahore-based AI engineer with three years in AI, working remotely with clients in the USA, Canada, Australia, Dubai and worldwide under my brand Xavan Solutions. I build LLM agents, WhatsApp AI agents, AI voice receptionists and business automation with Python, LangChain, LangGraph, FastAPI, MCP, Groq and Qdrant — and a chatbot trained on your own business information can cut support costs by up to 60%.
 
 If leads are going cold while you serve the customers in front of you, start by seeing [the AI services I offer small businesses](/#services), then [request a quote for an AI agent that follows up for you](/quote) — tell me where follow-up slips in your business, and I will tell you honestly whether an always-on agent is the right fix.
