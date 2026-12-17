@@ -53,15 +53,15 @@ const AiSkinSpecialist = () => {
     const pageTitle = "AI Skin Specialist — Voice, Image & Video Consultation | Hafiz Adil";
     setMetaBy("property", "og:title", pageTitle);
     setMetaBy("property", "og:description", content);
-    setMetaBy("property", "og:url", "https://adil-tariq-ai.vercel.app/ai-skin-specialist");
+    setMetaBy("property", "og:url", "https://xavansolutions.com/ai-skin-specialist");
     setMetaBy("name", "twitter:title", pageTitle);
     setMetaBy("name", "twitter:description", content);
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", "https://adil-tariq-ai.vercel.app/ai-skin-specialist");
+    if (canonical) canonical.setAttribute("href", "https://xavansolutions.com/ai-skin-specialist");
     else {
       const link = document.createElement("link");
       link.setAttribute("rel", "canonical");
-      link.setAttribute("href", "https://adil-tariq-ai.vercel.app/ai-skin-specialist");
+      link.setAttribute("href", "https://xavansolutions.com/ai-skin-specialist");
       document.head.appendChild(link);
     }
   }, []);

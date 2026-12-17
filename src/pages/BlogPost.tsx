@@ -54,7 +54,7 @@ const BlogPost = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
     if (!post) return;
-    const url = `https://adil-tariq-ai.vercel.app/blog/${post.slug}`;
+    const url = `https://xavansolutions.com/blog/${post.slug}`;
     document.title = `${post.title} | Hafiz Adil`;
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector(`meta[name="${name}"]`);
@@ -78,7 +78,7 @@ const BlogPost = () => {
     setOg("og:title", `${post.title} | Hafiz Adil`);
     setOg("og:description", post.excerpt);
     setOg("og:url", url);
-    setOg("og:image", `https://adil-tariq-ai.vercel.app${post.image}`);
+    setOg("og:image", `https://xavansolutions.com${post.image}`);
     setMeta("twitter:title", `${post.title} | Hafiz Adil`);
     setMeta("twitter:description", post.excerpt);
     // GSC 2026-11-19: blog posts served the homepage canonical
@@ -105,17 +105,17 @@ const BlogPost = () => {
       description: post.excerpt,
       datePublished: post.date,
       dateModified: post.date,
-      image: `https://adil-tariq-ai.vercel.app${post.image}`,
+      image: `https://xavansolutions.com${post.image}`,
       mainEntityOfPage: url,
       author: {
         "@type": "Person",
         name: "Hafiz Adil",
-        url: "https://adil-tariq-ai.vercel.app/",
+        url: "https://xavansolutions.com/",
       },
       publisher: {
         "@type": "Organization",
         name: "Xavan Solutions",
-        url: "https://adil-tariq-ai.vercel.app/",
+        url: "https://xavansolutions.com/",
       },
     });
     document.head.appendChild(ld);

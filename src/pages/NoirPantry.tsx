@@ -304,15 +304,15 @@ const NoirPantry = () => {
     };
     setMetaBy("property", "og:title", pageTitle);
     setMetaBy("property", "og:description", pageDesc);
-    setMetaBy("property", "og:url", "https://adil-tariq-ai.vercel.app/noir-pantry");
+    setMetaBy("property", "og:url", "https://xavansolutions.com/noir-pantry");
     setMetaBy("name", "twitter:title", pageTitle);
     setMetaBy("name", "twitter:description", pageDesc);
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", "https://adil-tariq-ai.vercel.app/noir-pantry");
+    if (canonical) canonical.setAttribute("href", "https://xavansolutions.com/noir-pantry");
     else {
       const link = document.createElement("link");
       link.setAttribute("rel", "canonical");
-      link.setAttribute("href", "https://adil-tariq-ai.vercel.app/noir-pantry");
+      link.setAttribute("href", "https://xavansolutions.com/noir-pantry");
       document.head.appendChild(link);
     }
     window.scrollTo(0, 0);

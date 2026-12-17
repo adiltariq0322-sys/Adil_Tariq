@@ -69,18 +69,18 @@ const Quote = () => {
       "og:description",
       "Pick a service and see a starting price right away — websites, AI chatbots, AI voice receptionists, automation and SEO."
     );
-    setOg("og:url", "https://adil-tariq-ai.vercel.app/quote");
+    setOg("og:url", "https://xavansolutions.com/quote");
     setMeta("twitter:title", "Grow Your Business — Instant pricing | Hafiz Adil");
     setMeta(
       "twitter:description",
       "Pick a service and see a starting price right away — websites, AI chatbots, AI voice receptionists, automation and SEO."
     );
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", "https://adil-tariq-ai.vercel.app/quote");
+    if (canonical) canonical.setAttribute("href", "https://xavansolutions.com/quote");
     else {
       const link = document.createElement("link");
       link.setAttribute("rel", "canonical");
-      link.setAttribute("href", "https://adil-tariq-ai.vercel.app/quote");
+      link.setAttribute("href", "https://xavansolutions.com/quote");
       document.head.appendChild(link);
     }
   }, []);

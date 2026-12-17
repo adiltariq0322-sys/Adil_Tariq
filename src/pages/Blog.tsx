@@ -44,17 +44,17 @@ const Blog = () => {
       "og:description",
       "Plain-English notes on RAG chatbots, AI voice receptionists, WhatsApp agents and business automation — written for small-business owners."
     );
-    setOg("og:url", "https://adil-tariq-ai.vercel.app/blog");
+    setOg("og:url", "https://xavansolutions.com/blog");
     setMeta("twitter:title", "Blog — AI, automation & practical guides | Hafiz Adil");
     // GSC 2026-11-19: /blog served the homepage canonical (index.html), so
     // Google filed it as "Alternate page with proper canonical tag" and
     // would not index it. Point the canonical at /blog itself.
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", "https://adil-tariq-ai.vercel.app/blog");
+    if (canonical) canonical.setAttribute("href", "https://xavansolutions.com/blog");
     else {
       const link = document.createElement("link");
       link.setAttribute("rel", "canonical");
-      link.setAttribute("href", "https://adil-tariq-ai.vercel.app/blog");
+      link.setAttribute("href", "https://xavansolutions.com/blog");
       document.head.appendChild(link);
     }
   }, []);

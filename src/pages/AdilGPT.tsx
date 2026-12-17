@@ -268,18 +268,18 @@ const AdilGPT = () => {
       "og:description",
       "AdilGPT — production-ready AI assistant built with FastAPI, LangGraph, LangChain, Gemini, Groq, Mistral AI, RAG, JWT auth and long-term memory."
     );
-    setOg("og:url", "https://adil-tariq-ai.vercel.app/adilgpt");
+    setOg("og:url", "https://xavansolutions.com/adilgpt");
     setMeta("twitter:title", "AdilGPT — Production-Ready AI Assistant | Hafiz Adil");
     setMeta(
       "twitter:description",
       "AdilGPT — production-ready AI assistant built with FastAPI, LangGraph, LangChain, Gemini, Groq, Mistral AI, RAG, JWT auth and long-term memory."
     );
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.setAttribute("href", "https://adil-tariq-ai.vercel.app/adilgpt");
+    if (canonical) canonical.setAttribute("href", "https://xavansolutions.com/adilgpt");
     else {
       const link = document.createElement("link");
       link.setAttribute("rel", "canonical");
-      link.setAttribute("href", "https://adil-tariq-ai.vercel.app/adilgpt");
+      link.setAttribute("href", "https://xavansolutions.com/adilgpt");
       document.head.appendChild(link);
     }
   }, []);

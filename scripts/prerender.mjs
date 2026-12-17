@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
-const SITE = "https://adil-tariq-ai.vercel.app";
+const SITE = "https://xavansolutions.com";
 const template = readFileSync(join(dist, "index.html"), "utf8");
 
 const esc = (s) =>

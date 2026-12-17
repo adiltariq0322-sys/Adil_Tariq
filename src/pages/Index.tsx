@@ -31,7 +31,7 @@ const Index = () => {
       "Xavan Solutions — AI Agents, Business Websites & Automation";
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical)
-      canonical.setAttribute("href", "https://adil-tariq-ai.vercel.app/");
+      canonical.setAttribute("href", "https://xavansolutions.com/");
     const desc = document.querySelector('meta[name="description"]');
     if (desc)
       desc.setAttribute(
@@ -40,7 +40,7 @@ const Index = () => {
       );
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl)
-      ogUrl.setAttribute("content", "https://adil-tariq-ai.vercel.app/");
+      ogUrl.setAttribute("content", "https://xavansolutions.com/");
   }, []);
 
   return (

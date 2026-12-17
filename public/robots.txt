@@ -73,4 +73,4 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-Sitemap: https://adil-tariq-ai.vercel.app/sitemap.xml
+Sitemap: https://xavansolutions.com/sitemap.xml
