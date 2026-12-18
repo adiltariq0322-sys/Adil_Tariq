@@ -134,6 +134,32 @@ written.push(renderPage({
   snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for small-business e-commerce.</p><p><a href="/quote">Grow Your Business</a> · <a href="/blog">Blog</a></p>`,
 }));
 
+
+// Pricing page (approved 2026-12-18): prices in readable HTML text, not
+// only inside the JS quote tool. Keep in sync with src/pages/Pricing.tsx
+// and src/data/quote.ts.
+written.push(renderPage({
+  path: "/pricing",
+  title: "Pricing — AI Receptionist, Websites, SEO | Xavan Solutions",
+  description: "Published pricing: AI receptionist from $497 setup + $199/month, websites from $1,200, local SEO from $497/month. No hidden numbers.",
+  snapshot:
+    `<h1>Pricing, published plainly</h1>` +
+    `<p>Real starting prices, in writing. Your final price is confirmed on a free 15-minute call and sent to you in writing afterwards — no obligation. Email <a href="mailto:adil@xavansolutions.com">adil@xavansolutions.com</a>.</p>` +
+    `<h2>AI Receptionist</h2><ul>` +
+    `<li><strong>Starter — $497 setup + $199/month:</strong> answers calls, takes messages, minutes capped, works after hours.</li>` +
+    `<li><strong>Standard — $997 setup + $349/month:</strong> everything in Starter plus calendar booking.</li>` +
+    `<li><strong>Pro — $1,500 setup + $549/month:</strong> multi-location answering with CRM updates.</li></ul>` +
+    `<h2>Business Website</h2><ul>` +
+    `<li><strong>5 pages — $1,200</strong></li>` +
+    `<li><strong>10 pages + booking — $2,500</strong></li>` +
+    `<li><strong>Custom or store — $4,500</strong></li></ul>` +
+    `<h2>Chatbot / WhatsApp Agent</h2><p>$750 setup + $99/month.</p>` +
+    `<h2>Missed-Call Text-Back</h2><p>$99–$149/month.</p>` +
+    `<h2>Local SEO</h2><ul><li><strong>Starter — $497/month</strong></li><li><strong>Growth — $897/month</strong></li></ul>` +
+    `<h2>AI Visibility (AI SEO)</h2><ul><li><strong>Add-on — $297/month</strong></li><li><strong>Audit — $350 one-time</strong></li></ul>` +
+    `<p><a href="/quote">Get instant pricing</a> · <a href="/ai-receptionist-vs-answering-service">AI receptionist vs answering service</a> · <a href="/">Home</a></p>`,
+}));
+
 // Service landing pages (2026-12-17 keyword research). Content comes
 // from the same JSON the React page renders, so static snapshot, meta
 // and schema can never drift from the live page.
@@ -223,7 +249,7 @@ posts.forEach((p, i) => {
 const homePath = join(dist, "index.html");
 const homeHtml = readFileSync(homePath, "utf8");
 if (!homeHtml.includes("</noscript>")) throw new Error("prerender: homepage noscript not found");
-const homeBlogLinks = `<p>Services:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul>`;
+const homeBlogLinks = `<p><a href="/pricing">Pricing</a> · <a href="/local-seo">Local SEO</a> · <a href="/ai-seo">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service">AI receptionist vs answering service</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul>`;
 writeFileSync(homePath, homeHtml.replace("</noscript>", `${homeBlogLinks}</noscript>`));
 
 // Sitemap: regenerate from the same post list so new posts can never be
@@ -232,11 +258,9 @@ const latestPostDate = posts.map((p) => p.date).sort().at(-1);
 const sitemapUrls = [
   { loc: `${SITE}/`, lastmod: latestPostDate, changefreq: "weekly", priority: "1.0" },
   { loc: `${SITE}/quote`, lastmod: latestPostDate, changefreq: "monthly", priority: "0.9" },
+  { loc: `${SITE}/pricing`, lastmod: "2026-12-18", changefreq: "monthly", priority: "0.9" },
   { loc: `${SITE}/blog`, lastmod: latestPostDate, changefreq: "weekly", priority: "0.9" },
-  { loc: `${SITE}/adilgpt`, changefreq: "monthly", priority: "0.7" },
-  { loc: `${SITE}/ai-skin-specialist`, changefreq: "monthly", priority: "0.7" },
-  { loc: `${SITE}/noir-pantry`, changefreq: "monthly", priority: "0.7" },
-  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: "2026-12-17", changefreq: "monthly", priority: "0.8" })),
+  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: "2026-12-18", changefreq: "monthly", priority: "0.8" })),
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date, changefreq: "monthly", priority: "0.7" })),
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls

@@ -4,7 +4,7 @@
 // Intuz/Stacktie, LeadsGrower, BrightLocal). Full table + sources:
 // ~/workspace/hormozi/innovex-quote-prices-2026-11-29.md
 // All prices are USD "from" prices. The final price is confirmed live on a
-// free 15-minute call, never fixed by email (Hormozi rule).
+// free 15-minute call, confirmed in writing after the call.
 // NOTE: the AI voice receptionist numbers are judgement calls benchmarked
 // against published custom-build floors — no source prices a small custom
 // voice build directly. Adil to confirm or change them.
@@ -36,7 +36,7 @@ export const QUOTE_SERVICES: QuoteService[] = [
         id: "basic",
         name: "Basic — 5-page site",
         blurb: "Home, about, services, gallery, contact. Clean, fast, mobile-first.",
-        setupFrom: 1000,
+        setupFrom: 1200,
         monthlyFrom: 0,
         range: "$500–$3,000 (freelancer); agency $4,000–$8,000",
         includes: ["5 pages", "Mobile-first design", "Contact form + WhatsApp button", "Basic on-page SEO"],
@@ -52,9 +52,9 @@ export const QUOTE_SERVICES: QuoteService[] = [
       },
       {
         id: "premium",
-        name: "Premium — custom + animations",
+        name: "Premium — custom site or store",
         blurb: "A distinctive site with motion, video and a cinematic feel.",
-        setupFrom: 5000,
+        setupFrom: 4500,
         monthlyFrom: 0,
         range: "$5,000–$15,000+",
         includes: ["Custom design, no template", "Motion + video sections", "Advanced on-page SEO", "Speed optimisation"],
@@ -79,9 +79,9 @@ export const QUOTE_SERVICES: QuoteService[] = [
         id: "faq",
         name: "Website FAQ bot",
         blurb: "Answers common questions from your own website content.",
-        setupFrom: 500,
-        monthlyFrom: 150,
-        range: "Setup $500–$1,500; $150–$400/mo",
+        setupFrom: 750,
+        monthlyFrom: 99,
+        range: "SaaS plans $20–$150/mo; done-for-you setup extra",
         includes: ["Trained on your website", "Answers FAQs instantly", "Hands off to you when stuck"],
       },
       {
@@ -119,13 +119,31 @@ export const QUOTE_SERVICES: QuoteService[] = [
     tagline: "Never miss a call again — an AI that answers like your team.",
     tiers: [
       {
-        id: "voice-custom",
-        name: "Custom voice receptionist",
-        blurb: "Answers calls, books appointments and takes messages in your voice.",
-        setupFrom: 2500,
-        monthlyFrom: 300,
-        range: "SaaS plans $19–$449/mo; managed done-for-you from $1,500/mo",
-        includes: ["Answers every call", "Books appointments", "Takes messages + forwards them", "Works after hours"],
+        id: "voice-starter",
+        name: "Starter",
+        blurb: "Answers calls and takes messages, minutes capped.",
+        setupFrom: 497,
+        monthlyFrom: 199,
+        range: "AI-only plans $25–$300/mo; managed answering $175–$900/mo",
+        includes: ["Answers every call", "Takes messages + forwards them", "Works after hours", "Minutes capped"],
+      },
+      {
+        id: "voice-standard",
+        name: "Standard",
+        blurb: "Everything in Starter, plus calendar booking.",
+        setupFrom: 997,
+        monthlyFrom: 349,
+        range: "AI-only plans $25–$300/mo; managed answering $175–$900/mo",
+        includes: ["Answers every call", "Books appointments into your calendar", "Takes messages + forwards them", "Works after hours"],
+      },
+      {
+        id: "voice-pro",
+        name: "Pro",
+        blurb: "Multi-location answering with CRM updates.",
+        setupFrom: 1500,
+        monthlyFrom: 549,
+        range: "Managed answering $175–$900/mo; $1,500+/mo fully managed",
+        includes: ["Multi-location answering", "Calendar booking", "CRM updates", "Works after hours"],
       },
     ],
   },
@@ -170,11 +188,11 @@ export const QUOTE_SERVICES: QuoteService[] = [
     tiers: [
       {
         id: "local-seo",
-        name: "Local SEO retainer",
+        name: "Local SEO Starter",
         blurb: "Monthly work to rank your business for local searches.",
         setupFrom: 0,
-        monthlyFrom: 500,
-        range: "$500–$1,500/mo typical; local SEO average $1,557/mo",
+        monthlyFrom: 497,
+        range: "$500–$2,000/mo typical for a single location",
         includes: ["Google Business Profile", "Local keywords + pages", "Reviews + citations", "Monthly report"],
       },
     ],

@@ -274,7 +274,7 @@ const Quote = () => {
             </div>
             <p className="text-xs text-muted-foreground mt-4">
               Starting price only. The final price is confirmed live on the
-              call, after we understand your business. No proposal by email.
+              call, after we understand your business. You get the price in writing after the call — no obligation.
             </p>
           </motion.section>
 

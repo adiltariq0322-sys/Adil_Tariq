@@ -18,6 +18,7 @@ const Blog = lazy(() => import("./pages/Blog.tsx"));
 const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
 const Quote = lazy(() => import("./pages/Quote.tsx"));
 const ServicePage = lazy(() => import("./pages/ServicePage.tsx"));
+const Pricing = lazy(() => import("./pages/Pricing.tsx"));
 // Service landing pages from the 2026-12-17 keyword research — one page
 // per buyer pain (seo-for-dentists, missed-call-text-back, ...).
 import servicePagesData from "./data/services.json";
@@ -79,6 +80,7 @@ const App = () => (
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/quote" element={<Quote />} />
+              <Route path="/pricing" element={<Pricing />} />
               {(servicePagesData as { slug: string }[]).map((p) => (
                 <Route key={p.slug} path={`/${p.slug}`} element={<ServicePage slug={p.slug} />} />
               ))}

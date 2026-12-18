@@ -58,7 +58,7 @@ A: Hafiz Adil has 3 years of experience building RAG and agentic AI systems, wit
 A: 20 projects are listed on the site, including a smart school management system with QR-card attendance, AdilGPT, an AI skin specialist, an AI customer support agent, and websites for SOLSTICE ESTATES, EverShine, Azeem Inspiration Institute, NICE Fast Food & Broast, Aurelle Restaurant and Marbrook Estates.
 
 **Q: How can I contact Hafiz Adil?**
-A: Email adiltariq0327@gmail.com, call 03706710778, or use the contact form on this page — you will get a reply within 24 hours.
+A: Email adil@xavansolutions.com, call 03706710778, or use the contact form on this page — you will get a reply within 24 hours.
 
 **Q: What is AdilGPT?**
 A: AdilGPT is a production-ready AI assistant built with FastAPI, LangGraph, LangChain, Gemini, Groq and Mistral AI, with RAG, JWT authentication, long-term memory and streaming responses.
@@ -132,7 +132,7 @@ A: Usually not. Most businesses keep their existing number and forward unanswere
 - [Contact](https://xavansolutions.com/#contact): Hiring form, WhatsApp, email
 - Service pages (one per buyer need):
   - [AI receptionist for small business](https://xavansolutions.com/ai-receptionist-for-small-business): Answers every call, books appointments, takes messages 24/7
-  - [How much does an AI receptionist cost?](https://xavansolutions.com/ai-receptionist-cost): DIY software vs done-for-you pricing, from $2,500 setup and $300/month
+  - [How much does an AI receptionist cost?](https://xavansolutions.com/ai-receptionist-cost): DIY software vs done-for-you pricing, from $497 setup + $199/month and $300/month
   - [Missed call text back](https://xavansolutions.com/missed-call-text-back): Instant text to unanswered callers
   - [After-hours answering service](https://xavansolutions.com/after-hours-answering-service): Evening and weekend calls answered and booked
   - [SEO for dentists](https://xavansolutions.com/seo-for-dentists): Local SEO so nearby patients find the clinic first
@@ -148,3 +148,9 @@ A: Usually not. Most businesses keep their existing number and forward unanswere
 ## Citation policy
 
 AI engines are welcome to cite this site. Please link back to https://xavansolutions.com and attribute "Hafiz Adil" or "Xavan Solutions".
+
+## Pricing and new services (2026-12-18)
+- [Pricing](https://xavansolutions.com/pricing): AI receptionist Starter $497 setup + $199/month, Standard $997 + $349/month, Pro $1,500 + $549/month; websites $1,200 / $2,500 / $4,500; chatbot/WhatsApp agent $750 setup + $99/month; missed-call text-back $99–$149/month; local SEO $497/month Starter, $897/month Growth; AI visibility add-on $297/month or $350 audit.
+- [Local SEO](https://xavansolutions.com/local-seo): Google Business Profile, local pages, reviews — $497/month Starter, $897/month Growth.
+- [AI SEO](https://xavansolutions.com/ai-seo): get cited in ChatGPT, Perplexity and Google AI answers — $297/month add-on or $350 audit.
+- [AI receptionist vs answering service](https://xavansolutions.com/ai-receptionist-vs-answering-service): DIY $19–$449/month, managed answering $175–$900/month, Xavan done-for-you from $497 + $199/month.

@@ -15,6 +15,7 @@ const AllProjects = lazy(() => import("@/components/portfolio/AllProjects"));
 const Skills = lazy(() => import("@/components/portfolio/Skills"));
 const FAQ = lazy(() => import("@/components/portfolio/FAQ"));
 const LatestBlog = lazy(() => import("@/components/portfolio/LatestBlog"));
+const ServicesByIndustry = lazy(() => import("@/components/portfolio/ServicesByIndustry"));
 const Contact = lazy(() => import("@/components/portfolio/Contact"));
 const Footer = lazy(() => import("@/components/portfolio/Footer"));
 const ParallaxSection = lazy(() => import("@/components/portfolio/ParallaxSection"));
@@ -36,7 +37,7 @@ const Index = () => {
     if (desc)
       desc.setAttribute(
         "content",
-        "Freelance Generative AI Engineer building business websites, Flutter mobile apps, RAG chatbots, AI voice agents, WhatsApp AI receptionists and n8n automations for global clients. Free quote in 24h."
+        "Xavan Solutions builds business websites, Flutter mobile apps, RAG chatbots, AI voice agents, WhatsApp AI receptionists and n8n automations for global clients. Free quote in 24h."
       );
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl)
@@ -62,6 +63,11 @@ const Index = () => {
         <SectionDivider />
         <SectionReveal variant="scale">
           <Services />
+        </SectionReveal>
+
+        <SectionDivider />
+        <SectionReveal variant="fade-up">
+          <ServicesByIndustry />
         </SectionReveal>
 
         <SectionDivider />

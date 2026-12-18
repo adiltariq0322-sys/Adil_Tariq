@@ -16,6 +16,10 @@ import {
   type Project,
 } from "@/data/projects";
 
+// Off-target ML notebook projects hidden from the homepage (2026-12-18
+// audit): small-business buyers need client-style work, not predictors.
+const HIDDEN_FROM_HOMEPAGE = new Set(["heart-disease-prediction", "cancer-prediction-model", "wine-clustering-kmeans"]);
+
 const accentBadge = {
   emerald: "border-neon-emerald/40 text-neon-emerald",
   gold: "border-neon-gold/40 text-neon-gold",
@@ -32,7 +36,7 @@ const AllProjects = memo(() => {
   const [selected, setSelected] = useState<Project | null>(null);
 
   const featured = useMemo(
-    () => projects.filter((p) => p.featured).sort(sortByPriority),
+    () => projects.filter((p) => p.featured && !HIDDEN_FROM_HOMEPAGE.has(p.id)).sort(sortByPriority),
     [],
   );
 
@@ -45,7 +49,7 @@ const AllProjects = memo(() => {
   );
 
   const visible = useMemo(() => {
-    const list = filterProjects(projects, active, query).sort(sortByPriority);
+    const list = filterProjects(projects.filter((p) => !HIDDEN_FROM_HOMEPAGE.has(p.id)), active, query).sort(sortByPriority);
     const isDefaultView = active === "All Projects" && query.trim() === "";
     return isDefaultView
       ? list.filter((p) => !featuredStripIds.has(p.id))
@@ -53,7 +57,7 @@ const AllProjects = memo(() => {
   }, [active, query, featuredStripIds]);
 
   const counts = useMemo(() => {
-    const map: Record<string, number> = { "All Projects": projects.length };
+    const map: Record<string, number> = { "All Projects": projects.filter((p) => !HIDDEN_FROM_HOMEPAGE.has(p.id)).length };
     for (const cat of PROJECT_CATEGORIES) {
       if (cat === "All Projects") continue;
       map[cat] = projects.filter(

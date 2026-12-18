@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: "How can I contact Xavan Solutions?",
-    a: "Email adiltariq0327@gmail.com, WhatsApp 0370 6710778, or use the contact form on this page — you'll get a reply within 24 hours.",
+    a: "Email adil@xavansolutions.com, WhatsApp 0370 6710778, or use the contact form on this page — you'll get a reply within 24 hours.",
   },
   {
     q: "What is AdilGPT?",
@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     q: "How much does a business website cost?",
-    a: "Business websites start from $1,000 for a 5-page site. Every project starts with a free demo and a custom quote within 2 days — no obligation.",
+    a: "Business websites are $1,200 for a 5-page site, $2,500 for 10 pages with booking, $4,500 custom or store. Every project starts with a free demo and a custom quote within 2 days — no obligation.",
   },
   {
     q: "Do you build mobile apps?",

@@ -106,7 +106,7 @@ const Contact = memo(() => {
 
             <div className="space-y-3 sm:space-y-4">
               {[
-                { icon: Mail, label: "adiltariq0327@gmail.com", href: "mailto:adiltariq0327@gmail.com" },
+                { icon: Mail, label: "adil@xavansolutions.com", href: "mailto:adil@xavansolutions.com" },
                 { icon: Phone, label: "+92 370 6710778", href: "tel:+923706710778" },
                 { icon: Linkedin, label: "LinkedIn Profile", href: "https://www.linkedin.com/in/adil-tariq-ai/" },
                 { icon: MessageCircle, label: "WhatsApp Available", href: `https://wa.me/${WHATSAPP_NUMBER}` },

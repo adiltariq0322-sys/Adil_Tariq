@@ -18,6 +18,9 @@ const Footer = memo(() => (
         <a href="/quote" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
           Grow Your Business
         </a>
+        <a href="/pricing" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
+          Pricing
+        </a>
         <a href="/blog" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
           Blog
         </a>
@@ -57,6 +60,10 @@ const Footer = memo(() => (
         ["Restaurant website design", "/restaurant-website-design"],
         ["Dental website design", "/dental-website-design"],
         ["AI UGC video ads", "/ai-ugc-video-ads"],
+        ["Local SEO", "/local-seo"],
+        ["AI SEO", "/ai-seo"],
+        ["AI receptionist vs answering service", "/ai-receptionist-vs-answering-service"],
+        ["Pricing", "/pricing"],
       ].map(([label, href]) => (
         <a key={href} href={href} className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
           {label}
