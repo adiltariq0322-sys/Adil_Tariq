@@ -157,7 +157,7 @@ const Hero = memo(() => {
             <div className="relative aspect-[4/5] overflow-hidden border border-border bg-card shadow-elegant">
               <img
                 src={portrait}
-                alt="Hafiz Adil — Founder, Xavan Solutions"
+                alt="Adil Tariq — Founder, Xavan Solutions"
                 width={800}
                 height={1000}
                 loading="eager"

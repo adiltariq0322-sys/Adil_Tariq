@@ -55,7 +55,7 @@ const BlogPost = () => {
     window.scrollTo(0, 0);
     if (!post) return;
     const url = `https://xavansolutions.com/blog/${post.slug}`;
-    document.title = `${post.title} | Hafiz Adil`;
+    document.title = `${post.title} | Xavan Solutions`;
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector(`meta[name="${name}"]`);
       if (!el) {
@@ -75,11 +75,11 @@ const BlogPost = () => {
       }
       el.setAttribute("content", content);
     };
-    setOg("og:title", `${post.title} | Hafiz Adil`);
+    setOg("og:title", `${post.title} | Xavan Solutions`);
     setOg("og:description", post.excerpt);
     setOg("og:url", url);
     setOg("og:image", `https://xavansolutions.com${post.image}`);
-    setMeta("twitter:title", `${post.title} | Hafiz Adil`);
+    setMeta("twitter:title", `${post.title} | Xavan Solutions`);
     setMeta("twitter:description", post.excerpt);
     // GSC 2026-11-19: blog posts served the homepage canonical
     // (index.html), so Google filed them as "Alternate page with proper
@@ -109,7 +109,7 @@ const BlogPost = () => {
       mainEntityOfPage: url,
       author: {
         "@type": "Person",
-        name: "Hafiz Adil",
+        name: "Adil Tariq",
         url: "https://xavansolutions.com/",
       },
       publisher: {
@@ -161,7 +161,7 @@ const BlogPost = () => {
             {post.title}
           </h1>
           <p className="flex items-center gap-2 text-sm text-muted-foreground mt-4">
-            <CalendarDays size={15} /> {formatDate(post.date)} · Hafiz Adil
+            <CalendarDays size={15} /> {formatDate(post.date)} · Adil Tariq
           </p>
           <p className="text-lg text-muted-foreground leading-relaxed mt-6 border-l-2 border-secondary pl-4">
             {post.excerpt}

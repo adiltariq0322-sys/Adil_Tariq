@@ -39,7 +39,7 @@ Also ask how the system connects to the tools you already run — your calendar,
 
 If you run an HVAC, plumbing, electrical, or roofing company in the USA, Canada, or Australia, your competitors are already testing this — the trade-specific guides and vendor pages appearing this season say so. You do not need the biggest platform. You need an agent scoped to your services, your service area, your dispatch rules, and your escalation path, with a human always one step away for a real emergency.
 
-I am Hafiz Adil, a Lahore-based AI engineer with three years in AI, working remotely with clients in the USA, Canada, Australia, Dubai, and worldwide under my brand Xavan Solutions. I build AI voice receptionists, WhatsApp AI agents, RAG chatbots, LLM agents, and business automation with Python, LangChain, LangGraph, FastAPI, MCP, Groq, and Qdrant — and a chatbot trained on your own business information can cut support costs by up to 60%.
+I am Adil Tariq, a Lahore-based AI engineer with three years in AI, working remotely with clients in the USA, Canada, Australia, Dubai, and worldwide under my brand Xavan Solutions. I build AI voice receptionists, WhatsApp AI agents, RAG chatbots, LLM agents, and business automation with Python, LangChain, LangGraph, FastAPI, MCP, Groq, and Qdrant — and a chatbot trained on your own business information can cut support costs by up to 60%.
 
 If missed calls are costing your company jobs, look at [the AI services I offer home-service and small businesses](/#services), then [request a quote for an AI receptionist for your HVAC or plumbing company](/quote) — tell me when your calls go unanswered, and I will tell you honestly whether an agent is the right fix.
 

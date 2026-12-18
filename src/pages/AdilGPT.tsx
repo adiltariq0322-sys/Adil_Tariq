@@ -240,7 +240,7 @@ const methodBadge = (m: string) => {
 
 const AdilGPT = () => {
   useEffect(() => {
-    document.title = "AdilGPT — Production-Ready AI Assistant | Hafiz Adil";
+    document.title = "AdilGPT — Production-Ready AI Assistant | Xavan Solutions";
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector(`meta[name="${name}"]`);
       if (!el) {
@@ -263,13 +263,13 @@ const AdilGPT = () => {
       }
       el.setAttribute("content", content);
     };
-    setOg("og:title", "AdilGPT — Production-Ready AI Assistant | Hafiz Adil");
+    setOg("og:title", "AdilGPT — Production-Ready AI Assistant | Xavan Solutions");
     setOg(
       "og:description",
       "AdilGPT — production-ready AI assistant built with FastAPI, LangGraph, LangChain, Gemini, Groq, Mistral AI, RAG, JWT auth and long-term memory."
     );
     setOg("og:url", "https://xavansolutions.com/adilgpt");
-    setMeta("twitter:title", "AdilGPT — Production-Ready AI Assistant | Hafiz Adil");
+    setMeta("twitter:title", "AdilGPT — Production-Ready AI Assistant | Xavan Solutions");
     setMeta(
       "twitter:description",
       "AdilGPT — production-ready AI assistant built with FastAPI, LangGraph, LangChain, Gemini, Groq, Mistral AI, RAG, JWT auth and long-term memory."

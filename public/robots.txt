@@ -1,4 +1,4 @@
-# robots.txt — Hafiz Adil Portfolio
+# robots.txt — Xavan Solutions
 # Allows all major search and AI engines for maximum visibility (SEO + AEO).
 
 User-agent: *

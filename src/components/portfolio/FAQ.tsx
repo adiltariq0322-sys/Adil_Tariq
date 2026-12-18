@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { memo } from "react";
 
-const faqs = [
+export const faqs = [
   {
     q: "What is Xavan Solutions?",
     a: "Xavan Solutions is an AI agency based in Lahore, Pakistan, serving small businesses in the USA, Canada, Australia and worldwide (remote). We build AI agents, business websites and business automation.",

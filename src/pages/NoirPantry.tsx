@@ -287,9 +287,9 @@ const stack = [
 
 const NoirPantry = () => {
   useEffect(() => {
-    const pageTitle = "Noir Pantry AI Shopping Agent — Case Study | Hafiz Adil";
+    const pageTitle = "Noir Pantry AI Shopping Agent — Case Study | Xavan Solutions";
     const pageDesc =
-      "Engineering case study: Noir Pantry, an AI shopping agent built with LangChain, Mistral AI (text + vision), SQLite and Streamlit by Hafiz Adil.";
+      "Engineering case study: Noir Pantry, an AI shopping agent built with LangChain, Mistral AI (text + vision), SQLite and Streamlit by Adil Tariq.";
     document.title = pageTitle;
     const meta = document.querySelector('meta[name="description"]');
     meta?.setAttribute("content", pageDesc);

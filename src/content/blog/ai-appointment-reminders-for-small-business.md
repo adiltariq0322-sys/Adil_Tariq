@@ -35,6 +35,6 @@ Before buying anything, count last month's appointments, no-shows, and late canc
 
 You do not need a bigger front desk to stop losing booked slots. AI appointment reminders turn a silent no-show into an early cancellation you can refill, and a reschedule request into a new booking instead of a lost client. Start with confirmation, one reminder that asks for a reply, and reply handling that updates your calendar — then add waitlist refill where your cancellation volume justifies it.
 
-I am Hafiz Adil, a Lahore-based AI Engineer and founder of Xavan Solutions, working remotely with small businesses in the USA, Canada, Australia, Dubai, and worldwide. I build AI voice receptionists, WhatsApp and chat agents, and business automation with Python, LangChain, LangGraph, FastAPI, and n8n. You can see the full range on my [services page](/#services).
+I am Adil Tariq, a Lahore-based AI Engineer and founder of Xavan Solutions, working remotely with small businesses in the USA, Canada, Australia, Dubai, and worldwide. I build AI voice receptionists, WhatsApp and chat agents, and business automation with Python, LangChain, LangGraph, FastAPI, and n8n. You can see the full range on my [services page](/#services).
 
 If no-shows are quietly eating your calendar, [tell me about your business and request a quote](/quote) — I will reply with what an AI appointment reminder setup would look like for your bookings, your hours, and your team.

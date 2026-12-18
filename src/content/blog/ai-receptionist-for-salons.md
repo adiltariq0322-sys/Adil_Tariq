@@ -29,7 +29,7 @@ The technology underneath is the same shift behind [AI voice receptionists for s
 
 If your salon already runs on a booking platform that offers AI reception, switching that add-on on is the fastest first step — it books directly into the calendar you use. The limits show up when you need something the platform does not offer: a particular phone setup, custom questions before booking (patch-test history, bridal-party details), messages answered on channels the platform does not cover, or automations that connect bookings to reminders, reviews, and rebooking campaigns in your own way.
 
-That is where a custom build earns its place. I am Hafiz Adil, a Lahore-based AI Engineer and founder of Xavan Solutions, working remotely with small businesses in the USA, Canada, Australia, Dubai, and worldwide. I build AI voice receptionists, WhatsApp AI agents, and business automation using Python, LangChain, LangGraph, FastAPI, and n8n — set up around your service menu, your stylists, and your policies, with a human handoff whenever a client needs a person. You can see the full range on my [services page](/#services).
+That is where a custom build earns its place. I am Adil Tariq, a Lahore-based AI Engineer and founder of Xavan Solutions, working remotely with small businesses in the USA, Canada, Australia, Dubai, and worldwide. I build AI voice receptionists, WhatsApp AI agents, and business automation using Python, LangChain, LangGraph, FastAPI, and n8n — set up around your service menu, your stylists, and your policies, with a human handoff whenever a client needs a person. You can see the full range on my [services page](/#services).
 
 ## What this means for your salon
 

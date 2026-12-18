@@ -22,6 +22,7 @@ const Pricing = lazy(() => import("./pages/Pricing.tsx"));
 // Service landing pages from the 2026-12-17 keyword research — one page
 // per buyer pain (seo-for-dentists, missed-call-text-back, ...).
 import servicePagesData from "./data/services.json";
+import { faqs as homepageFaqs } from "./components/portfolio/FAQ.tsx";
 
 const queryClient = new QueryClient();
 
@@ -55,6 +56,60 @@ function ScrollToHash() {
   return null;
 }
 
+
+// FAQPage schema must match the visible FAQ on the current route.
+// index.html ships the homepage FAQPage (31 Q&A, matching FAQ.tsx);
+// prerendered service pages ship their own. On SPA navigation the old
+// page's schema used to stay in <head>, so e.g. /pricing carried the
+// homepage FAQ with no visible FAQ. This guard removes every FAQPage
+// block on route change and re-adds only the current route's own:
+// homepage -> the index.html block, service page -> its services.json
+// faqs (same source ServicePage renders), anything else -> none.
+function FaqSchemaGuard() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const blocks = document.querySelectorAll('script[type="application/ld+json"]');
+    blocks.forEach((el) => {
+      if (el.textContent?.includes('"FAQPage"')) el.remove();
+    });
+    let content: string | null = null;
+    if (pathname === "/") {
+      content = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: homepageFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      });
+    } else {
+      const page = (servicePagesData as { slug: string; faqs?: { q: string; a: string }[] }[]).find(
+        (s) => `/${s.slug}` === pathname
+      );
+      if (page?.faqs?.length) {
+        content = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: page.faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        });
+      }
+    }
+    if (content) {
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.id = "route-faq-ld";
+      script.textContent = content;
+      document.head.appendChild(script);
+    }
+  }, [pathname]);
+  return null;
+}
+
 const isMobile =
   typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
 
@@ -71,6 +126,7 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToHash />
+          <FaqSchemaGuard />
           <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-muted-foreground text-sm">Loading…</div>}>
             <Routes>
               <Route path="/" element={<Index />} />

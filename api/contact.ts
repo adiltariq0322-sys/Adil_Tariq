@@ -61,7 +61,7 @@ export default async function handler(req: any, res: any) {
             </div>
           </div>
           <div style="background:#f9fafb;padding:18px 32px;text-align:center;color:#9ca3af;font-size:12px;">
-            Hafiz Adil · AI Engineer &amp; Automation Expert
+            Adil Tariq · AI Engineer &amp; Automation Expert
           </div>
         </div>
       </div>`;

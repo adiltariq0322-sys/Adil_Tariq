@@ -33,7 +33,7 @@ It is not a replacement for your people. When a question is complicated, sensiti
 
 A RAG chatbot is only as good as the information you give it. That is the honest part, and it is also the manageable part. To build one, you need the documents your customers already ask about: a price list, a short FAQ, your policies, a description of your services. Most businesses already have these, even if they are scattered across a website, a PDF and a few old messages.
 
-The build itself uses standard tools. Hafiz Adil builds RAG chatbots with Python, LangChain, LangGraph and FastAPI, with vector storage such as Qdrant, and the chatbot runs on your website or WhatsApp. You do not need to understand any of that to use it. You need to know what your customers ask, and what the right answers are.
+The build itself uses standard tools. Adil Tariq builds RAG chatbots with Python, LangChain, LangGraph and FastAPI, with vector storage such as Qdrant, and the chatbot runs on your website or WhatsApp. You do not need to understand any of that to use it. You need to know what your customers ask, and what the right answers are.
 
 ## What this means for your business
 
@@ -45,6 +45,6 @@ Hafiz's [services page](/#services) puts one benefit plainly: a chatbot answerin
 
 You do not need a large project to start. A useful first version covers your most-asked questions, your prices and your booking or contact details. Once that is running, you can add more documents and more topics over time.
 
-If you would like a RAG chatbot for your business, get in touch with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for a RAG chatbot](/quote).
+If you would like a RAG chatbot for your business, get in touch with Adil Tariq — email adil@xavansolutions.com, WhatsApp 03706710778, or [see instant pricing for a RAG chatbot](/quote).
 
 Related: [how businesses get found inside ChatGPT](/blog/businesses-in-chatgpt) and [automating the boring work with n8n](/blog/automate-with-n8n).

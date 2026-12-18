@@ -29,7 +29,7 @@ That is also why a slow reply hurts more on WhatsApp than on email. On email, a 
 
 A WhatsApp AI agent needs three things from you. Your information — what you sell, what it costs, your hours, your location, your policies. Your rules — how bookings work, what needs a deposit, when a human should take over. And your tone — how you want the agent to sound when it talks to your customers.
 
-None of that is complicated, but it has to be right. The agent will repeat what you tell it, so the information you give it should be the same information you would give a new member of staff. Hafiz Adil builds these agents with Python, LangChain and LangGraph, and they connect to WhatsApp so your customers use the number they already know.
+None of that is complicated, but it has to be right. The agent will repeat what you tell it, so the information you give it should be the same information you would give a new member of staff. Adil Tariq builds these agents with Python, LangChain and LangGraph, and they connect to WhatsApp so your customers use the number they already know.
 
 ## What this means for your business
 
@@ -41,4 +41,4 @@ It also means your team stops living in the inbox. Instead of answering the same
 
 A useful first version is simple: answer the common questions, take bookings, and hand over to your team when needed. Once that is running, you can add reminders and follow-ups. You decide what the agent can do on its own and what should always go to a human.
 
-If you would like a WhatsApp AI agent for your business, see [Hafiz Adil's services](/#services) or [get in touch](/#contact) with Hafiz Adil — email adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing for a WhatsApp AI agent](/quote).
+If you would like a WhatsApp AI agent for your business, see [Xavan Solutions services](/#services) or [get in touch](/#contact) with Adil Tariq — email adil@xavansolutions.com, WhatsApp 03706710778, or [see instant pricing for a WhatsApp AI agent](/quote).

@@ -37,6 +37,6 @@ The channel is real and growing fast. But new channels reward businesses that te
 
 ## Getting started
 
-If you would like help with the parts that take real work — a modern website, a [chatbot on your site and WhatsApp](/blog/whatsapp-ai-agent), an [AI voice receptionist](/blog/ai-voice-receptionist), or [automation for bookings and follow-ups](/blog/automate-with-n8n) — get in touch with Hafiz Adil, a Lahore-based AI Engineer working with clients in Dubai and worldwide: adiltariq0327@gmail.com, WhatsApp 03706710778, or [see instant pricing](/quote) — the full list is on the [services page](/#services).
+If you would like help with the parts that take real work — a modern website, a [chatbot on your site and WhatsApp](/blog/whatsapp-ai-agent), an [AI voice receptionist](/blog/ai-voice-receptionist), or [automation for bookings and follow-ups](/blog/automate-with-n8n) — get in touch with Adil Tariq, a Lahore-based AI Engineer working with clients in Dubai and worldwide: adil@xavansolutions.com, WhatsApp 03706710778, or [see instant pricing](/quote) — the full list is on the [services page](/#services).
 
 *Sources: OpenAI advertiser product update, November 25, 2026, as reported by Search Engine Roundtable and summarised by Rudra Kasturi (blog.rudrakasturi.com) and Mojo Dojo (mojodojo.io); Adthena study and Kaiser & Schulze working paper as relayed by Search Engine Journal and Tell It (tellit.me); Neil Patel video on advertising in AI platforms, November 26, 2026; Optisearch Threads summary of the December 9 third-party access change, November 27, 2026.*

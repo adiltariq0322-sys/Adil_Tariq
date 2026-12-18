@@ -16,7 +16,7 @@ const formatDate = (iso: string) =>
 
 const Blog = () => {
   useEffect(() => {
-    document.title = "Blog — AI, automation & practical guides | Hafiz Adil";
+    document.title = "Blog — AI, automation & practical guides | Xavan Solutions";
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector(`meta[name="${name}"]`);
       if (!el) {
@@ -39,13 +39,13 @@ const Blog = () => {
       }
       el.setAttribute("content", content);
     };
-    setOg("og:title", "Blog — AI, automation & practical guides | Hafiz Adil");
+    setOg("og:title", "Blog — AI, automation & practical guides | Xavan Solutions");
     setOg(
       "og:description",
       "Plain-English notes on RAG chatbots, AI voice receptionists, WhatsApp agents and business automation — written for small-business owners."
     );
     setOg("og:url", "https://xavansolutions.com/blog");
-    setMeta("twitter:title", "Blog — AI, automation & practical guides | Hafiz Adil");
+    setMeta("twitter:title", "Blog — AI, automation & practical guides | Xavan Solutions");
     // GSC 2026-11-19: /blog served the homepage canonical (index.html), so
     // Google filed it as "Alternate page with proper canonical tag" and
     // would not index it. Point the canonical at /blog itself.

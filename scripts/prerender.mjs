@@ -105,33 +105,33 @@ const written = [];
 // Static routes (titles mirror each page's document.title)
 written.push(renderPage({
   path: "/quote",
-  title: "Grow Your Business — Instant pricing for websites, AI agents & automation | Hafiz Adil",
+  title: "Get Instant Pricing — Websites, AI Agents & Automation | Xavan Solutions",
   description: "Instant pricing for business websites, AI voice receptionists, chatbots and automation for small businesses in the USA, Canada, Australia and worldwide. Free 15-minute call.",
-  snapshot: `<h1>Grow Your Business — instant pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for small businesses in the USA, Canada, Australia and worldwide. See instant pricing, then book a free 15-minute call.</p><p><a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
+  snapshot: `<h1>Get Instant Pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for small businesses in the USA, Canada, Australia and worldwide. See instant pricing, then book a free 15-minute call.</p><p><a href="/pricing">See all prices</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/blog",
-  title: "Blog — AI, automation & practical guides | Hafiz Adil",
+  title: "Blog — AI, automation & practical guides | Xavan Solutions",
   description: "Practical guides on AI chatbots, voice receptionists, WhatsApp agents and business automation for small businesses.",
   snapshot: `<h1>Blog — AI, automation &amp; practical guides</h1><ul>${posts.map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a> — ${esc(p.excerpt)}</li>`).join("")}</ul>`,
 }));
 written.push(renderPage({
   path: "/adilgpt",
-  title: "AdilGPT — Production-Ready AI Assistant | Hafiz Adil",
-  description: "AdilGPT is a production-ready AI assistant case study by Hafiz Adil — RAG chatbots and AI agents for small businesses.",
-  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>A production-ready AI assistant case study. RAG chatbots and AI agents built for small businesses in the USA, Canada, Australia and worldwide.</p><p><a href="/quote">Grow Your Business</a> · <a href="/blog">Blog</a></p>`,
+  title: "AdilGPT — Production-Ready AI Assistant | Xavan Solutions",
+  description: "AdilGPT is a production-ready AI assistant case study by Adil Tariq (Xavan Solutions) — RAG chatbots and AI agents for small businesses.",
+  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>A production-ready AI assistant case study. RAG chatbots and AI agents built for small businesses in the USA, Canada, Australia and worldwide.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/ai-skin-specialist",
-  title: "AI Skin Specialist — Voice, Image & Video Consultation | Hafiz Adil",
-  description: "AI Skin Specialist case study: voice, image and video skin consultation built by Hafiz Adil.",
-  snapshot: `<h1>AI Skin Specialist — Voice, Image &amp; Video Consultation</h1><p>An AI consultation case study using voice, image and video.</p><p><a href="/quote">Grow Your Business</a> · <a href="/blog">Blog</a></p>`,
+  title: "AI Skin Specialist — Voice, Image & Video Consultation | Xavan Solutions",
+  description: "AI Skin Specialist case study: voice, image and video skin consultation built by Adil Tariq (Xavan Solutions).",
+  snapshot: `<h1>AI Skin Specialist — Voice, Image &amp; Video Consultation</h1><p>An AI consultation case study using voice, image and video.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/noir-pantry",
-  title: "Noir Pantry — AI Shopping Agent Case Study | Hafiz Adil",
-  description: "Noir Pantry case study: an AI shopping agent built by Hafiz Adil for small-business e-commerce.",
-  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for small-business e-commerce.</p><p><a href="/quote">Grow Your Business</a> · <a href="/blog">Blog</a></p>`,
+  title: "Noir Pantry — AI Shopping Agent Case Study | Xavan Solutions",
+  description: "Noir Pantry case study: an AI shopping agent built by Adil Tariq (Xavan Solutions) for small-business e-commerce.",
+  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for small-business e-commerce.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
 }));
 
 
@@ -223,11 +223,11 @@ posts.forEach((p, i) => {
   const relatedHtml = `<h2>Related posts</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}">${esc(r.title)}</a></li>`).join("")}</ul>`;
   written.push(renderPage({
     path: `/blog/${p.slug}`,
-    title: `${p.title} | Hafiz Adil`,
+    title: `${p.title} | Xavan Solutions`,
     description: p.excerpt,
     image: p.image,
     ogType: "article",
-    snapshot: `<article><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Hafiz Adil</p>${content}${relatedHtml}<p><a href="/blog">All articles</a> · <a href="/quote">Grow Your Business</a></p></article>`,
+    snapshot: `<article><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Adil Tariq</p>${content}${relatedHtml}<p><a href="/blog">All articles</a> · <a href="/quote">Get Instant Pricing</a></p></article>`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -236,8 +236,8 @@ posts.forEach((p, i) => {
       datePublished: p.date,
       image: SITE + p.image,
       url: `${SITE}/blog/${p.slug}`,
-      author: { "@type": "Person", name: "Hafiz Adil", url: SITE + "/" },
-      publisher: { "@type": "Person", name: "Hafiz Adil" },
+      author: { "@type": "Person", name: "Adil Tariq", url: SITE + "/" },
+      publisher: { "@type": "Organization", name: "Xavan Solutions" },
     },
   }));
 });

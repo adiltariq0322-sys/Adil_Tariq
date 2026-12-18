@@ -30,7 +30,7 @@ const AiSkinSpecialist = () => {
   const consultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = "AI Skin Specialist — Voice, Image & Video Consultation | Hafiz Adil";
+    document.title = "AI Skin Specialist — Voice, Image & Video Consultation | Xavan Solutions";
     const desc = document.querySelector('meta[name="description"]');
     const content =
       "AI-powered skin consultation assistant. Upload an image, record voice, or submit video for skin condition analysis with confidence scores.";
@@ -50,7 +50,7 @@ const AiSkinSpecialist = () => {
       }
       el.setAttribute("content", value);
     };
-    const pageTitle = "AI Skin Specialist — Voice, Image & Video Consultation | Hafiz Adil";
+    const pageTitle = "AI Skin Specialist — Voice, Image & Video Consultation | Xavan Solutions";
     setMetaBy("property", "og:title", pageTitle);
     setMetaBy("property", "og:description", content);
     setMetaBy("property", "og:url", "https://xavansolutions.com/ai-skin-specialist");

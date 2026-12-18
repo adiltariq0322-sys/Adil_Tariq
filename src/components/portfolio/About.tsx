@@ -47,14 +47,14 @@ const About = memo(() => (
           <div className="relative glass-card overflow-hidden hover-lift">
             <img
               src={portrait}
-              alt="Portrait of Hafiz Adil, AI Engineer"
+              alt="Portrait of Adil Tariq, AI Engineer"
               width={640}
               height={800}
               loading="lazy"
               className="w-full aspect-[4/5] object-cover object-top"
             />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/70 to-transparent p-4">
-              <p className="font-heading font-semibold text-foreground text-sm sm:text-base">Hafiz Adil</p>
+              <p className="font-heading font-semibold text-foreground text-sm sm:text-base">Adil Tariq</p>
               <p className="text-xs text-neon-emerald">Founder, Xavan Solutions</p>
             </div>
           </div>

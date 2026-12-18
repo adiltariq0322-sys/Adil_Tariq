@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -140,6 +141,11 @@ const Quote = () => {
               away. No made-up numbers: every price is a researched market
               starting point, and the final price is confirmed on a free
               15-minute call, never fixed by email.
+            </p>
+            <p className="mt-3 text-sm">
+              <Link to="/pricing" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
+                See all prices
+              </Link>
             </p>
           </motion.div>
 
