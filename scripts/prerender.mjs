@@ -96,7 +96,7 @@ function renderPage({ path, title, description: rawDescription, snapshot, jsonLd
   if (jsonLd) {
     html = html.replace("</head>", `    <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`);
   }
-  html = html.replace('<div id="root"></div>', `<div id="root"><main style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;line-height:1.7">${snapshot}</main></div>`);
+  html = html.replace('<div id="root"></div>', `<div id="root"><main data-prerender>${snapshot}</main></div>`);
   const outDir = join(dist, path);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "index.html"), html);
@@ -160,6 +160,13 @@ written.push(renderPage({
     `<h2>Missed-Call Text-Back</h2><p>$99–$149/month.</p>` +
     `<h2>Local SEO</h2><ul><li><strong>Starter — $497/month</strong></li><li><strong>Growth — $897/month</strong></li></ul>` +
     `<h2>AI Visibility (AI SEO)</h2><ul><li><strong>Add-on — $297/month</strong></li><li><strong>Audit — $350 one-time</strong></li></ul>` +
+    // Real testimonials (2026-12-18, permission confirmed). Mirror of
+    // src/data/testimonials.ts — change both. 360 ArkiDesign: video work
+    // only, no website link.
+    `<h2>In our clients' words</h2>` +
+    `<blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote>` +
+    `<blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote>` +
+    `<blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote>` +
     `<p><a href="/quote" target="_blank" rel="noopener noreferrer">Get instant pricing</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a> · <a href="/" target="_blank" rel="noopener noreferrer">Home</a></p>`,
 }));
 
@@ -256,7 +263,9 @@ const homeBlogLinks = `<p><a href="/pricing" target="_blank" rel="noopener noref
 // Homepage static snapshot inside #root (same pattern as other routes):
 // crawlers get a real single h1 + intro + internal links without JS;
 // React replaces it on load.
-const homeSnapshot = `<main style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;line-height:1.7"><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions — a bespoke growth studio for distinguished brands. AI receptionists, business websites, chatbots, automation and local SEO for businesses in the USA, Canada and Australia.</p><p><a href="/pricing" target="_blank" rel="noopener noreferrer">See all prices</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p></main>`;
+// Testimonials mirror src/data/testimonials.ts (2026-12-18, permission
+// confirmed; 360 ArkiDesign video work only, no website link).
+const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions — a bespoke growth studio for distinguished brands. AI receptionists, business websites, chatbots, automation and local SEO for businesses in the USA, Canada and Australia.</p><h2>Trusted by the businesses we build for</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><p><a href="/pricing" target="_blank" rel="noopener noreferrer">See all prices</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p></main>`;
 writeFileSync(homePath, homeHtml
   .replace('<div id="root"></div>', `<div id="root">${homeSnapshot}</div>`)
   .replace("</noscript>", `${homeBlogLinks}</noscript>`));

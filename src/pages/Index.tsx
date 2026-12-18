@@ -7,6 +7,7 @@ import SectionDivider from "@/components/portfolio/SectionDivider";
 import TechMarquee from "@/components/portfolio/TechMarquee";
 import About from "@/components/portfolio/About";
 import Services from "@/components/portfolio/Services";
+import Testimonials from "@/components/portfolio/Testimonials";
 import HowItWorks from "@/components/portfolio/HowItWorks";
 import CtaBand from "@/components/portfolio/CtaBand";
 import Products from "@/components/portfolio/Products";
@@ -77,6 +78,11 @@ const Index = () => {
 
         <SectionDivider />
         <SectionReveal variant="fade-up">
+          <Testimonials />
+        </SectionReveal>
+
+        <SectionDivider />
+        <SectionReveal variant="fade-up">
           <HowItWorks />
         </SectionReveal>
 
@@ -103,9 +109,6 @@ const Index = () => {
         <SectionReveal variant="slide-left">
           <Skills />
         </SectionReveal>
-
-        {/* Testimonials removed 2026-12-15: names/metrics unverified.
-            Restore only with real client proof Adil confirms. */}
 
         <CtaBand headline="Ready to be seen as the leader in your market?" sub="Begin with a private consultation and a bespoke demo crafted for your brand. You judge the result before any commitment." />
 

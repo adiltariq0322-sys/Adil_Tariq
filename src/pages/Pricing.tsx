@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink, Quote } from "lucide-react";
+import { TESTIMONIALS } from "@/data/testimonials";
 import Navbar from "@/components/portfolio/Navbar";
 import Footer from "@/components/portfolio/Footer";
 import ParticleField from "@/components/portfolio/ParticleField";
@@ -104,6 +105,36 @@ const Pricing = () => {
             </div>
           </section>
         ))}
+        <section className="mt-14" aria-label="Client testimonials">
+          <h2 className="font-heading font-bold text-2xl sm:text-3xl">In our clients&rsquo; words</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+            {TESTIMONIALS.map((t) => (
+              <figure key={t.business} className="glass-card rounded-2xl p-5 flex flex-col">
+                <Quote className="w-5 h-5 text-secondary/40 mb-3" />
+                <blockquote className="text-sm text-foreground/90 leading-relaxed flex-1">
+                  &ldquo;{t.quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-4">
+                  <p className="font-heading font-semibold text-sm">{t.name}</p>
+                  <p className="text-xs text-muted-foreground mb-1.5">{t.business}</p>
+                  {t.href ? (
+                    <a
+                      href={t.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${t.business} website (opens in a new tab)`}
+                      className="inline-flex items-center gap-1.5 text-xs font-body text-secondary hover:underline underline-offset-4"
+                    >
+                      {t.linkLabel} <ExternalLink className="w-3 h-3" />
+                    </a>
+                  ) : (
+                    t.note && <p className="text-xs font-body text-secondary">{t.note}</p>
+                  )}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
         <section className="glass-card rounded-2xl p-6 sm:p-8 mt-14">
           <h2 className="font-heading font-bold text-2xl">Not sure which fits?</h2>
           <p className="text-muted-foreground mt-3 leading-relaxed">
