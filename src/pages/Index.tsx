@@ -5,25 +5,28 @@ import Hero from "@/components/portfolio/Hero";
 import WhatsAppButton from "@/components/portfolio/WhatsAppButton";
 import SectionDivider from "@/components/portfolio/SectionDivider";
 import TechMarquee from "@/components/portfolio/TechMarquee";
+import About from "@/components/portfolio/About";
+import Services from "@/components/portfolio/Services";
+import HowItWorks from "@/components/portfolio/HowItWorks";
+import CtaBand from "@/components/portfolio/CtaBand";
+import Products from "@/components/portfolio/Products";
+import AllProjects from "@/components/portfolio/AllProjects";
+import Skills from "@/components/portfolio/Skills";
+import FAQ from "@/components/portfolio/FAQ";
+import LatestBlog from "@/components/portfolio/LatestBlog";
+import ServicesByIndustry from "@/components/portfolio/ServicesByIndustry";
+import Contact from "@/components/portfolio/Contact";
+import Footer from "@/components/portfolio/Footer";
+import ParallaxSection from "@/components/portfolio/ParallaxSection";
+import SectionReveal from "@/components/portfolio/SectionReveal";
 
-// Lazy load below-the-fold sections
+// Homepage sections are imported eagerly, NOT lazy: with lazy sections the
+// first paint is only hero-height, so on refresh the browser's scroll
+// restoration clamps to that short page and throws the visitor back to the
+// hero photo instead of where they were (Adil reported exactly this).
+// Full height on first render = restoration lands correctly. Only the
+// chatbot (heavy, fixed-position, no layout impact) stays lazy.
 const AIChatbot = lazy(() => import("@/components/portfolio/AIChatbot"));
-const About = lazy(() => import("@/components/portfolio/About"));
-const Services = lazy(() => import("@/components/portfolio/Services"));
-const HowItWorks = lazy(() => import("@/components/portfolio/HowItWorks"));
-const CtaBand = lazy(() => import("@/components/portfolio/CtaBand"));
-const Products = lazy(() => import("@/components/portfolio/Products"));
-const AllProjects = lazy(() => import("@/components/portfolio/AllProjects"));
-const Skills = lazy(() => import("@/components/portfolio/Skills"));
-const FAQ = lazy(() => import("@/components/portfolio/FAQ"));
-const LatestBlog = lazy(() => import("@/components/portfolio/LatestBlog"));
-const ServicesByIndustry = lazy(() => import("@/components/portfolio/ServicesByIndustry"));
-const Contact = lazy(() => import("@/components/portfolio/Contact"));
-const Footer = lazy(() => import("@/components/portfolio/Footer"));
-const ParallaxSection = lazy(() => import("@/components/portfolio/ParallaxSection"));
-const SectionReveal = lazy(() => import("@/components/portfolio/SectionReveal"));
-
-const SectionFallback = () => <div className="min-h-[200px]" />;
 
 const Index = () => {
   // BeyondSEO 2026-12-04: sub-pages rewrite title/canonical/meta in
@@ -54,7 +57,7 @@ const Index = () => {
       <Hero />
       <TechMarquee />
 
-      <Suspense fallback={<SectionFallback />}>
+      <>
         <SectionDivider />
         <SectionReveal variant="blur">
           <ParallaxSection speed={0.15}>
@@ -117,7 +120,7 @@ const Index = () => {
         </SectionReveal>
 
         <Footer />
-      </Suspense>
+      </>
     </main>
     <div className="fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-border bg-background/95 backdrop-blur px-4 py-3 flex gap-3">
       <a href="/quote" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm bg-primary text-primary-foreground font-heading font-semibold text-sm">Get Instant Pricing</a>

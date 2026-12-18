@@ -2,7 +2,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -26,32 +26,67 @@ import { faqs as homepageFaqs } from "./components/portfolio/FAQ.tsx";
 
 const queryClient = new QueryClient();
 
-// Scroll to the element matching the URL hash after a route change (e.g.
-// navbar link from /blog to /#services), or to the top when the new route
-// has no hash. Without this, a hash link from another route lands on the
-// homepage but never scrolls to the section. The homepage sections are
-// lazy-loaded, so retry briefly until the target is mounted.
+// Scroll handling on navigation — written so the page never fights the
+// visitor (Adil reported: scrolling up, the page pulled back down, and a
+// refresh threw him back to the hero photo):
+//
+// - First load / refresh: do nothing without a hash, so the browser's own
+//   scroll restoration puts the visitor back where they were. The old code
+//   ran window.scrollTo(0, 0) on mount, and the global CSS
+//   `scroll-behavior: smooth` turned that into a slow animated ride to the
+//   hero that also landed a few hundred px off as lazy sections mounted.
+// - Route change (e.g. /blog -> /): jump to the top instantly, or to the
+//   hash section when there is one (navbar link to /#services).
+// - Hash jumps are instant, never smooth: a smooth scrollIntoView to a
+//   section near the footer travels for seconds, and any wheel/touch
+//   during that ride fights the animation and the page keeps pulling down.
+// - Same-page hash clicks (navbar anchors) are left to the browser's own
+//   smooth anchor scrolling; we only step in when the route changed or on
+//   first load, where the lazy sections may not be mounted yet. Retries
+//   stop the moment the visitor scrolls or touches, so we never yank the
+//   page away from them.
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
+  const prevPathname = useRef<string | null>(null);
   useEffect(() => {
+    const isFirstLoad = prevPathname.current === null;
+    const routeChanged = !isFirstLoad && prevPathname.current !== pathname;
+    prevPathname.current = pathname;
+
     if (!hash) {
-      window.scrollTo(0, 0);
+      if (routeChanged) window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
+    if (!isFirstLoad && !routeChanged) return; // same-page anchor: browser handles it
+
     const id = hash.slice(1);
     let attempts = 0;
     let timer: number | undefined;
+    let cancelled = false;
+    const cancel = () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
     const attempt = () => {
+      if (cancelled) return;
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.scrollIntoView({ behavior: "instant", block: "start" });
         return;
       }
       attempts += 1;
       if (attempts < 12) timer = window.setTimeout(attempt, 200);
     };
     timer = window.setTimeout(attempt, 100);
-    return () => window.clearTimeout(timer);
+    window.addEventListener("wheel", cancel, { passive: true, once: true });
+    window.addEventListener("touchstart", cancel, { passive: true, once: true });
+    window.addEventListener("keydown", cancel, { once: true });
+    return () => {
+      cancel();
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+      window.removeEventListener("keydown", cancel);
+    };
   }, [pathname, hash]);
   return null;
 }
