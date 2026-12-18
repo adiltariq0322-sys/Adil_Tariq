@@ -13,7 +13,7 @@ const links = [
   { label: "Skills", href: "#skills" },
   { label: "Blog", href: "/blog" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Grow", href: "/quote" },
+  { label: "Get Instant Pricing", href: "/quote" },
   { label: "Contact", href: "#contact" },
 ];
 

@@ -109,7 +109,7 @@ const Hero = memo(() => {
               </Button>
               <Button asChild size="lg" variant="outline" className="min-h-12 rounded-sm border-secondary/45 bg-background/40 text-foreground hover:bg-secondary/10 hover:text-secondary">
                 <a href="/quote">
-                  Grow Your Business
+                  Get Instant Pricing
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               </Button>

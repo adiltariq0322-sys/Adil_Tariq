@@ -125,7 +125,7 @@ const Blog = () => {
 
       <div className="glass-card rounded-2xl p-6 sm:p-8 mt-12 flex flex-col sm:flex-row sm:items-center gap-5">
         <div className="flex-1">
-          <h2 className="font-heading font-bold text-xl">Grow your business — instant pricing</h2>
+          <h2 className="font-heading font-bold text-xl">Get instant pricing for your business</h2>
           <p className="text-muted-foreground mt-2 leading-relaxed">
             Websites, AI agents and automation, priced up front. Answer a few questions and
             get your plan — no obligation.

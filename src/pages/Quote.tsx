@@ -39,7 +39,7 @@ const Quote = () => {
   const [tierId, setTierId] = useState("basic");
 
   useEffect(() => {
-    document.title = "Grow Your Business — Instant pricing for websites, AI agents & automation | Hafiz Adil";
+    document.title = "Get Instant Pricing — Websites, AI Agents & Automation | Xavan Solutions";
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector(`meta[name="${name}"]`);
       if (!el) {
@@ -64,13 +64,13 @@ const Quote = () => {
       }
       el.setAttribute("content", content);
     };
-    setOg("og:title", "Grow Your Business — Instant pricing | Hafiz Adil");
+    setOg("og:title", "Get Instant Pricing | Xavan Solutions");
     setOg(
       "og:description",
       "Pick a service and see a starting price right away — websites, AI chatbots, AI voice receptionists, automation and SEO."
     );
     setOg("og:url", "https://xavansolutions.com/quote");
-    setMeta("twitter:title", "Grow Your Business — Instant pricing | Hafiz Adil");
+    setMeta("twitter:title", "Get Instant Pricing | Xavan Solutions");
     setMeta(
       "twitter:description",
       "Pick a service and see a starting price right away — websites, AI chatbots, AI voice receptionists, automation and SEO."
@@ -130,7 +130,7 @@ const Quote = () => {
             className="text-center mb-10 sm:mb-14"
           >
             <p className="flex items-center justify-center gap-2 text-xs sm:text-sm text-secondary mb-3">
-              <TrendingUp className="h-4 w-4" aria-hidden="true" /> Grow your business
+              <TrendingUp className="h-4 w-4" aria-hidden="true" /> Get instant pricing
             </p>
             <h1 className="font-heading font-bold text-3xl sm:text-5xl leading-tight">
               What will it <span className="text-secondary">cost?</span>
