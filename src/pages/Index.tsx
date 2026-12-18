@@ -10,6 +10,8 @@ import TechMarquee from "@/components/portfolio/TechMarquee";
 const AIChatbot = lazy(() => import("@/components/portfolio/AIChatbot"));
 const About = lazy(() => import("@/components/portfolio/About"));
 const Services = lazy(() => import("@/components/portfolio/Services"));
+const HowItWorks = lazy(() => import("@/components/portfolio/HowItWorks"));
+const CtaBand = lazy(() => import("@/components/portfolio/CtaBand"));
 const Products = lazy(() => import("@/components/portfolio/Products"));
 const AllProjects = lazy(() => import("@/components/portfolio/AllProjects"));
 const Skills = lazy(() => import("@/components/portfolio/Skills"));
@@ -67,6 +69,13 @@ const Index = () => {
 
         <SectionDivider />
         <SectionReveal variant="fade-up">
+          <HowItWorks />
+        </SectionReveal>
+
+        <CtaBand headline="Your competitors are already answering every call. Are you?" sub="See exactly what it costs to fix that — published prices, no sales call required." />
+
+        <SectionDivider />
+        <SectionReveal variant="fade-up">
           <ServicesByIndustry />
         </SectionReveal>
 
@@ -90,6 +99,8 @@ const Index = () => {
         {/* Testimonials removed 2026-12-15: names/metrics unverified.
             Restore only with real client proof Adil confirms. */}
 
+        <CtaBand headline="Ready to be seen as the leader in your market?" sub="Begin with a private consultation and a bespoke demo crafted for your brand. You judge the result before any commitment." />
+
         <SectionDivider />
         <SectionReveal variant="blur">
           <FAQ />
@@ -108,6 +119,10 @@ const Index = () => {
         <Footer />
       </Suspense>
     </main>
+    <div className="fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-border bg-background/95 backdrop-blur px-4 py-3 flex gap-3">
+      <a href="/quote" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm bg-primary text-primary-foreground font-heading font-semibold text-sm">Get Instant Pricing</a>
+      <a href="#contact" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm border border-secondary/50 font-heading font-semibold text-sm text-foreground">Private Demo</a>
+    </div>
     <WhatsAppButton />
     <Suspense fallback={null}>
       <AIChatbot />

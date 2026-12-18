@@ -7,7 +7,7 @@ const highlights = [
   { icon: Bot, label: "Experience", value: "3 Years" },
   { icon: Layers, label: "Focus", value: "AI Agents" },
   { icon: Globe, label: "Clients", value: "USA, Canada, Australia" },
-  { icon: Zap, label: "Free Demo", value: "2 Days" },
+  { icon: Zap, label: "Private Demo", value: "2 Days" },
 ];
 
 const focusAreas = [
@@ -31,7 +31,7 @@ const About = memo(() => (
       >
         <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald mb-3 font-body">About Xavan Solutions</p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold neon-text shimmer-text">
-          The AI agency for small businesses
+          The bespoke growth studio distinguished brands choose
         </h2>
       </motion.div>
 
@@ -69,7 +69,7 @@ const About = memo(() => (
         >
           <p>
             <span className="text-foreground font-semibold">Xavan Solutions</span> is an AI agency based in Lahore, Pakistan. We build AI agents,
-            business websites and automation for small businesses — clinics, restaurants, real estate agencies and auto businesses in Lahore,
+            business websites and automation for distinguished brands — clinics, restaurants, real estate agencies and auto businesses in Lahore,
             Dubai and worldwide.
           </p>
           <p>

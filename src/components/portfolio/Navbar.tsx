@@ -195,7 +195,7 @@ const Navbar = memo(() => {
                 onClick={(e) => handleHashClick(e, "#contact")}
                 className="flex h-12 items-center justify-center rounded-full border border-border font-heading text-[15px] font-semibold text-foreground outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring"
               >
-                Get a Free Demo
+                Book a Private Consultation
               </a>
             </div>
           </motion.div>

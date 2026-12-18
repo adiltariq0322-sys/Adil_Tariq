@@ -48,10 +48,10 @@ const TiltCard = ({ icon: Icon, title, desc, index, guide }: ServiceCardProps) =
       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">{desc}</p>
       <a
         href="#contact"
-        aria-label={`Get a free demo for ${title}`}
+        aria-label={`Request a private demo for ${title}`}
         className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-body text-primary hover:text-secondary transition-colors"
       >
-        Get a free demo <ArrowRight className="w-3.5 h-3.5" />
+        Request a private demo <ArrowRight className="w-3.5 h-3.5" />
       </a>
       {guide && (
         <a
@@ -66,16 +66,16 @@ const TiltCard = ({ icon: Icon, title, desc, index, guide }: ServiceCardProps) =
 };
 
 const services = [
-  { icon: Brain, title: "Generative AI & LLM Solutions", desc: "Custom AI agents that answer, book and follow up — automating decisions and opening new revenue." },
-  { icon: Bot, title: "AI Chatbots & Agents for Your Website and WhatsApp", desc: "Chatbots trained on your business — your prices, policies and FAQs — that answer customers 24/7 on your website and WhatsApp.", guide: { href: "/blog/what-is-a-rag-chatbot", label: "What is a RAG chatbot?" } },
-  { icon: Workflow, title: "Workflow & Business Automation", desc: "Business automation for bookings, follow-ups and CRM updates — follow-ups that send themselves, so no enquiry is missed.", guide: { href: "/blog/automate-with-n8n", label: "How n8n automation works" } },
-  { icon: Code2, title: "Python Development & AI Integration", desc: "Add AI to the tools you already use — production-grade Python backends and APIs that connect AI to your existing software." },
-  { icon: Globe, title: "Website Development", desc: "Fast websites and online stores that turn visitors into enquiries and bookings." },
-  { icon: Search, title: "SEO & Local Search", desc: "Rank on Google and in AI answers from ChatGPT and Gemini when customers search near you.", guide: { href: "/blog/google-ai-answers-your-brand-search", label: "Google AI and your brand search" } },
-  { icon: AudioLines, title: "AI Receptionist & Voice Agents", desc: "An AI receptionist that answers every call, books appointments and qualifies leads 24/7 — so you never miss a customer call.", guide: { href: "/blog/ai-voice-receptionist", label: "AI receptionists, explained" } },
-  { icon: Clapperboard, title: "UGC Ads & Short-Form Video", desc: "UGC-style video ads for TikTok, Reels and Facebook that make your product clear, relatable and easy to buy." },
-  { icon: Megaphone, title: "AI Marketing & Paid Ads", desc: "AI-assisted campaigns and ad creative for Facebook, Instagram, TikTok and Google — measured on leads and sales, with instant follow-up so ad leads don't go cold." },
-  { icon: Smartphone, title: "Mobile App Development (Flutter)", desc: "Flutter apps for Android and iOS from one codebase — fast, native-feel, connected to your website, chatbot and automation." },
+  { icon: Brain, title: "AI Agents That Do the Follow-Up", desc: "Custom AI agents that answer, book and follow up — automating decisions and opening new revenue." },
+  { icon: Bot, title: "Chatbots That Answer Customers 24/7", desc: "Chatbots trained on your business — your prices, policies and FAQs — that answer customers 24/7 on your website and WhatsApp.", guide: { href: "/blog/what-is-a-rag-chatbot", label: "What is a RAG chatbot?" } },
+  { icon: Workflow, title: "Automation So No Enquiry Is Missed", desc: "Business automation for bookings, follow-ups and CRM updates — follow-ups that send themselves, so no enquiry is missed.", guide: { href: "/blog/automate-with-n8n", label: "How n8n automation works" } },
+  { icon: Code2, title: "AI Connected to Your Existing Tools", desc: "Add AI to the tools you already use — production-grade Python backends and APIs that connect AI to your existing software." },
+  { icon: Globe, title: "Websites That Turn Visitors Into Calls", desc: "Fast websites and online stores that turn visitors into enquiries and bookings." },
+  { icon: Search, title: "Get Found on Google and in AI Answers", desc: "Rank on Google and in AI answers from ChatGPT and Gemini when customers search near you.", guide: { href: "/blog/google-ai-answers-your-brand-search", label: "Google AI and your brand search" } },
+  { icon: AudioLines, title: "Never Miss a Customer Call Again", desc: "An AI receptionist that answers every call, books appointments and qualifies leads 24/7 — so you never miss a customer call.", guide: { href: "/blog/ai-voice-receptionist", label: "AI receptionists, explained" } },
+  { icon: Clapperboard, title: "Video Ads That Make Buying Easy", desc: "UGC-style video ads for TikTok, Reels and Facebook that make your product clear, relatable and easy to buy." },
+  { icon: Megaphone, title: "Ads Measured on Leads and Sales", desc: "AI-assisted campaigns and ad creative for Facebook, Instagram, TikTok and Google — measured on leads and sales, with instant follow-up so ad leads don't go cold." },
+  { icon: Smartphone, title: "Apps Your Customers Keep on Their Phone", desc: "Flutter apps for Android and iOS from one codebase — fast, native-feel, connected to your website, chatbot and automation." },
 ];
 
 const Services = memo(() => (
@@ -90,7 +90,7 @@ const Services = memo(() => (
       >
         <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">What We Do</p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">Everything your business needs to grow</h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">AI agents, websites, mobile apps, business automation and SEO for small businesses in the USA, Canada, Australia and worldwide — delivered live, fully remote.</p>
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">AI agents, websites, mobile apps, business automation and SEO for distinguished businesses in the USA, Canada, Australia and worldwide — delivered live, fully remote.</p>
       </motion.div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" style={{ perspective: 1000 }}>

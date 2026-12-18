@@ -4,7 +4,7 @@ import { memo } from "react";
 export const faqs = [
   {
     q: "What is Xavan Solutions?",
-    a: "Xavan Solutions is an AI agency based in Lahore, Pakistan, serving small businesses in the USA, Canada, Australia and worldwide (remote). We build AI agents, business websites and business automation.",
+    a: "Xavan Solutions is an AI agency based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide (remote). We build AI agents, business websites and business automation.",
   },
   {
     q: "What services does Xavan Solutions offer?",
@@ -28,7 +28,7 @@ export const faqs = [
   },
   {
     q: "Do you work with clients outside Pakistan?",
-    a: "Yes. We're based in Lahore, Pakistan, and serve small businesses in the USA, Canada, Australia, Dubai and worldwide — fully remote across time zones.",
+    a: "Yes. We're based in Lahore, Pakistan, and serve distinguished businesses in the USA, Canada, Australia, Dubai and worldwide — fully remote across time zones.",
   },
   {
     q: "Can you build an AI voice agent or WhatsApp chatbot for my business?",
@@ -75,7 +75,7 @@ export const faqs = [
     a: "Automation is priced by scope — one follow-up flow costs less than connecting bookings, CRM and invoicing end to end. See instant pricing on this site for a starting figure; the final price is confirmed on a free 15-minute call, after a free demo.",
   },
   {
-    q: "What should a small business automate first?",
+    q: "What should a growing business automate first?",
     a: "Start with the work that repeats: lead follow-ups, appointment booking and reminders, answering the same customer questions, and moving enquiries into your records. Those four usually pay for themselves first.",
   },
   {
@@ -83,7 +83,7 @@ export const faqs = [
     a: "We train the chatbot on your own prices, policies and FAQs, then add it to your website and WhatsApp so it answers customers 24/7 and captures leads while you sleep. You see a free demo on your own business information before you commit.",
   },
   {
-    q: "What can an AI agent actually do for a small business?",
+    q: "What can an AI agent actually do for your business?",
     a: "Answer customers, book appointments, follow up leads until they book, and update your records — the repetitive jobs that eat an owner's week. A custom AI agent is built around your business, not a generic script.",
   },
   {
@@ -91,7 +91,7 @@ export const faqs = [
     a: "AI answers pull from clear, answer-first content, structured data (schema), consistent business details and mentions on other sites. We set all of that up — but nobody can guarantee a spot in ChatGPT or Google's AI answers, and anyone who promises one is guessing.",
   },
   {
-    q: "What should a small business website include to get enquiries?",
+    q: "What should a business website include to get enquiries?",
     a: "A booking or contact button on every page, clear services with prices, reviews, fast mobile loading, and WhatsApp enquiries. A website that gets enquiries is built around the next step, not just looking good.",
   },
   {
@@ -123,7 +123,7 @@ export const faqs = [
     a: "Yes. A WhatsApp AI agent replies instantly to customer messages, answers common questions from your own prices and policies, takes bookings and follows up leads \u2014 and hands over to you the moment a customer needs a human. Every project starts with a free demo.",
   },
   {
-    q: "Are Facebook ads worth it for a small business?",
+    q: "Are Facebook ads worth it for your business?",
     a: "They can be — when the campaign is built for leads and every lead is followed up instantly. Boosted posts bring likes; campaigns with fast follow-up bring customers. We measure on leads and sales, not clicks.",
   },
 ];

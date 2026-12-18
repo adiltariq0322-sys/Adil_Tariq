@@ -6,8 +6,11 @@ import { Bot, Send, Minimize2 } from "lucide-react";
 type Msg = { role: "user" | "assistant"; content: string };
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
 const CHAT_URL = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/chat` : "";
-const chatAvailable = Boolean(CHAT_URL);
+// Chat is only really available when BOTH settings exist — the URL alone
+// still fails every message (401), so never show "Online" on half a setup.
+const chatAvailable = Boolean(SUPABASE_URL && SUPABASE_KEY);
 
 const quickReplies = [
   { label: "💼 What services do you offer?", message: "What services do you offer?" },
@@ -46,7 +49,7 @@ async function streamChat({
   onError: (err: string) => void;
 }) {
   try {
-    if (!CHAT_URL) {
+    if (!chatAvailable) {
       onError("Chat is unavailable right now. Please email or WhatsApp me instead.");
       return;
     }
@@ -128,7 +131,7 @@ async function streamChat({
   }
 }
 
-const WELCOME = "Hello! I'm **Hafiz Adil's AI Assistant**. I help with **Generative AI, RAG systems, intelligent automation, and Python solutions**.\n\nHow can I assist you today?";
+const WELCOME = "Hello! I'm the **Xavan Solutions AI Assistant**. We build **business websites, AI voice/chat agents, automation, and Flutter apps** for distinguished, growing brands.\n\nWhat is your business struggling with right now?";
 
 const AIChatbot = memo(() => {
   const [open, setOpen] = useState(false);
@@ -238,7 +241,7 @@ const AIChatbot = memo(() => {
                     <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-secondary rounded-full border-2 border-card" />
                   </div>
                   <div className="leading-tight">
-                    <div className="text-[15px] font-bold text-foreground">Hafiz Adil — AI Assistant</div>
+                    <div className="text-[15px] font-bold text-foreground">Xavan Solutions — AI Assistant</div>
                     <div className="text-[11px] text-muted-foreground flex items-center gap-1.5 mt-0.5">
                       <span className={`w-1.5 h-1.5 rounded-full ${chatAvailable ? "bg-secondary" : "bg-muted-foreground"}`} />
                       AI Assistant · {isStreaming ? "Typing…" : chatAvailable ? "Online" : "Offline"}

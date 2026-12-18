@@ -47,7 +47,7 @@ const Footer = memo(() => (
     </div>
     <nav aria-label="Services" className="max-w-6xl mx-auto mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2">
       {[
-        ["AI receptionist for small business", "/ai-receptionist-for-small-business"],
+        ["AI receptionist for growing brands", "/ai-receptionist-for-small-business"],
         ["AI receptionist cost", "/ai-receptionist-cost"],
         ["Missed call text back", "/missed-call-text-back"],
         ["After-hours answering", "/after-hours-answering-service"],

@@ -1,4 +1,4 @@
-import { useEffect, useState, memo } from "react";
+import { memo } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -6,38 +6,10 @@ import { Button } from "@/components/ui/button";
 import portrait from "@/assets/adil-tariq-portrait.webp";
 
 
-const titles = ["AI Voice Receptionists", "RAG Chatbots", "WhatsApp AI Agents", "Business Websites & Stores", "Workflow Automation", "SEO & Local Search"];
 
 const Hero = memo(() => {
-  const [displayText, setDisplayText] = useState("");
-  const [titleIndex, setTitleIndex] = useState(0);
-  const [charIndex, setCharIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
   const isMobile = useIsMobile();
 
-  useEffect(() => {
-    const current = titles[titleIndex];
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          setDisplayText(current.slice(0, charIndex + 1));
-          setCharIndex((i) => i + 1);
-          if (charIndex + 1 === current.length) {
-            setTimeout(() => setIsDeleting(true), 2000);
-          }
-        } else {
-          setDisplayText(current.slice(0, charIndex - 1));
-          setCharIndex((i) => i - 1);
-          if (charIndex - 1 === 0) {
-            setIsDeleting(false);
-            setTitleIndex((i) => (i + 1) % titles.length);
-          }
-        }
-      },
-      isDeleting ? 40 : 80
-    );
-    return () => clearTimeout(timeout);
-  }, [charIndex, isDeleting, titleIndex]);
 
   return (
     <section className="relative min-h-[92svh] flex items-center overflow-hidden border-b border-border/70">
@@ -62,7 +34,7 @@ const Hero = memo(() => {
             >
               <span className="h-px w-8 bg-secondary" />
               <p className="text-xs sm:text-sm font-heading font-semibold text-secondary">
-                Xavan Solutions, AI agency for small businesses
+                Xavan Solutions — a bespoke growth studio for distinguished brands
               </p>
             </motion.div>
 
@@ -72,7 +44,7 @@ const Hero = memo(() => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.65 }}
             >
-              We build AI that brings small businesses <span className="text-primary">more customers</span>.
+              We help distinguished businesses get found, get calls and <span className="text-primary">grow</span>.
             </motion.h1>
 
             <motion.p
@@ -81,19 +53,8 @@ const Hero = memo(() => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.45, duration: 0.55 }}
             >
-              Xavan Solutions is an AI agency in Lahore. We build AI agents, business websites and automation for clinics, restaurants, real estate and auto businesses — in Lahore, Dubai and worldwide. Every project starts with a free demo: you see the result before you pay anything.
+              Xavan Solutions is a bespoke growth studio based in Lahore, serving select clients across the USA, Canada and Australia. We craft the signature website, AI receptionist and follow-up system that turn searches into calls and calls into bookings — for clinics, restaurants, real estate and auto brands. Pricing is published with complete transparency, and every engagement begins with a private consultation and a tailored demo.
             </motion.p>
-
-            <motion.div
-              className="mt-4 sm:mt-5 h-6 text-xs sm:text-sm font-heading font-medium text-secondary"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.55, duration: 0.5 }}
-              aria-hidden="true"
-            >
-              <span>{displayText}</span>
-              <span className="typing-cursor ml-1">&nbsp;</span>
-            </motion.div>
 
             <motion.div
               className="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
@@ -102,14 +63,14 @@ const Hero = memo(() => {
               transition={{ delay: 0.65, duration: 0.55 }}
             >
               <Button asChild size="lg" className="group min-h-12 rounded-sm font-heading font-semibold">
-                <a href="#contact">
-                  Get a Free Demo
+                <a href="/quote">
+                  Get Instant Pricing
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="min-h-12 rounded-sm border-secondary/45 bg-background/40 text-foreground hover:bg-secondary/10 hover:text-secondary">
-                <a href="/quote">
-                  Get Instant Pricing
+                <a href="#contact">
+                  Book a Private Consultation
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               </Button>
@@ -121,9 +82,9 @@ const Hero = memo(() => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.75, duration: 0.5 }}
             >
-              Prefer a number first?{" "}
-              <a href="/quote" className="text-secondary underline underline-offset-4 hover:opacity-80">
-                See instant pricing
+              Want every price in writing?{" "}
+              <a href="/pricing" className="text-secondary underline underline-offset-4 hover:opacity-80">
+                See all published prices
               </a>
             </motion.p>
 
@@ -134,9 +95,9 @@ const Hero = memo(() => {
               transition={{ delay: 0.8, duration: 0.55 }}
             >
               {[
-                ["Experience", "3 years"],
-                ["Free demo", "In 2 days"],
-                ["Clients", "USA, Canada, Australia"],
+                ["Published pricing", "No hidden numbers"],
+                ["Tailored demo", "Crafted for your brand"],
+                ["Based in Lahore", "Serving US, CA, AU"],
               ].map(([label, value]) => (
                 <div key={label}>
                   <p className="text-xs text-muted-foreground">{label}</p>

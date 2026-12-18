@@ -12,7 +12,7 @@ const LABELS: Record<string, string> = {
   "ai-receptionist-for-hvac": "AI receptionist for HVAC",
   "ai-receptionist-for-plumbers": "AI receptionist for plumbers",
   "restaurant-website-design": "Restaurant website design",
-  "ai-receptionist-for-small-business": "AI receptionist for small business",
+  "ai-receptionist-for-small-business": "AI receptionist for growing brands",
   "ai-receptionist-canada": "AI receptionist in Canada",
   "ai-receptionist-australia": "AI receptionist in Australia",
   "missed-call-text-back": "Missed-call text-back",
