@@ -11,7 +11,7 @@ const CtaBand = memo(({ headline, sub }: { headline: string; sub: string }) => (
       </div>
       <div className="flex flex-col sm:flex-row gap-3 shrink-0">
         <Button asChild size="lg" className="group min-h-12 rounded-sm font-heading font-semibold">
-          <a href="/quote">Get Instant Pricing <ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
+          <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing <ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
         </Button>
         <Button asChild size="lg" variant="outline" className="min-h-12 rounded-sm border-secondary/45 bg-background/40 text-foreground hover:bg-secondary/10 hover:text-secondary">
           <a href="#contact">Book a Private Consultation</a>

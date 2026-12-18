@@ -148,7 +148,7 @@ const AiSkinSpecialist = () => {
         </p>
         <div className="flex flex-wrap justify-center gap-3 mt-6">
           <a
-            href="/quote"
+            href="/quote" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center rounded-full bg-gradient-to-r from-sky-500 to-teal-500 px-6 py-2.5 text-sm font-semibold text-white hover:opacity-90 transition"
           >
             See instant pricing

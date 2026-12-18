@@ -63,7 +63,7 @@ const Hero = memo(() => {
               transition={{ delay: 0.65, duration: 0.55 }}
             >
               <Button asChild size="lg" className="group min-h-12 rounded-sm font-heading font-semibold">
-                <a href="/quote">
+                <a href="/quote" target="_blank" rel="noopener noreferrer">
                   Get Instant Pricing
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
@@ -83,7 +83,7 @@ const Hero = memo(() => {
               transition={{ delay: 0.75, duration: 0.5 }}
             >
               Want every price in writing?{" "}
-              <a href="/pricing" className="text-secondary underline underline-offset-4 hover:opacity-80">
+              <a href="/pricing" target="_blank" rel="noopener noreferrer" className="text-secondary underline underline-offset-4 hover:opacity-80">
                 See all published prices
               </a>
             </motion.p>

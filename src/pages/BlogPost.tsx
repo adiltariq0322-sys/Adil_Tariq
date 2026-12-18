@@ -32,11 +32,18 @@ const markdownComponents = {
     <ol className="list-decimal pl-6 my-4 space-y-2 text-muted-foreground leading-relaxed">{children}</ol>
   ),
   li: ({ children }: { children?: React.ReactNode }) => <li>{children}</li>,
-  a: ({ href, children }: { href?: string; children?: React.ReactNode }) => (
-    <a href={href} className="text-secondary underline underline-offset-4 hover:opacity-80">
-      {children}
-    </a>
-  ),
+  a: ({ href, children }: { href?: string; children?: React.ReactNode }) => {
+    const sameTab = !href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:");
+    return (
+      <a
+        href={href}
+        {...(sameTab ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+        className="text-secondary underline underline-offset-4 hover:opacity-80"
+      >
+        {children}
+      </a>
+    );
+  },
   strong: ({ children }: { children?: React.ReactNode }) => (
     <strong className="text-foreground font-semibold">{children}</strong>
   ),
@@ -132,7 +139,7 @@ const BlogPost = () => {
         <main className="relative z-10 max-w-3xl mx-auto px-4 md:px-8 pt-32 pb-20 text-center">
           <h1 className="font-heading font-bold text-3xl">Post not found</h1>
           <p className="text-muted-foreground mt-3">This blog post does not exist (yet).</p>
-          <Link to="/blog" className="inline-flex items-center gap-2 mt-6 text-secondary font-heading font-semibold">
+          <Link to="/blog" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-6 text-secondary font-heading font-semibold">
             <ArrowLeft size={16} /> Back to the blog
           </Link>
         </main>
@@ -152,7 +159,7 @@ const BlogPost = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
           <Link
-            to="/blog"
+            to="/blog" target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-sm font-heading font-semibold text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft size={16} /> Back to the blog
@@ -201,7 +208,7 @@ const BlogPost = () => {
               Get in touch
             </Link>
             <Link
-              to="/quote"
+              to="/quote" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center rounded-md border border-secondary/40 px-5 py-2.5 text-sm font-heading font-semibold text-secondary hover:bg-secondary/10 transition-colors"
             >
               See instant pricing
@@ -219,7 +226,7 @@ const BlogPost = () => {
               .map((p) => (
                 <li key={p.slug} className="border-t border-border pt-4">
                   <Link
-                    to={`/blog/${p.slug}`}
+                    to={`/blog/${p.slug}`} target="_blank" rel="noopener noreferrer"
                     className="font-heading font-semibold leading-snug hover:text-secondary transition-colors"
                   >
                     {p.title}

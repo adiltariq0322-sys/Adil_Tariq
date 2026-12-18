@@ -92,7 +92,7 @@ const Blog = () => {
             className="glass-card rounded-2xl p-6 sm:p-8 flex flex-col"
           >
             <Link
-              to={`/blog/${post.slug}`}
+              to={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer"
               className="block mb-6 overflow-hidden rounded-xl"
             >
               <img
@@ -108,13 +108,13 @@ const Blog = () => {
               <CalendarDays size={14} /> {formatDate(post.date)}
             </p>
             <h2 className="font-heading font-bold text-xl sm:text-2xl mt-3 leading-snug">
-              <Link to={`/blog/${post.slug}`} className="hover:text-secondary transition-colors">
+              <Link to={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer" className="hover:text-secondary transition-colors">
                 {post.title}
               </Link>
             </h2>
             <p className="text-muted-foreground mt-3 leading-relaxed flex-1">{post.excerpt}</p>
             <Link
-              to={`/blog/${post.slug}`}
+              to={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 mt-6 text-sm font-heading font-semibold text-secondary hover:gap-3 transition-all"
             >
               Read the post <ArrowRight size={16} />
@@ -132,7 +132,7 @@ const Blog = () => {
           </p>
         </div>
         <Link
-          to="/quote"
+          to="/quote" target="_blank" rel="noopener noreferrer"
           className="btn-neon inline-flex items-center justify-center gap-2 text-sm font-heading font-semibold shrink-0"
         >
           See instant pricing <ArrowRight size={16} />

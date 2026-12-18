@@ -111,10 +111,10 @@ const Pricing = () => {
             then confirm the exact price in writing.
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <Link to="/quote" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
+            <Link to="/quote" target="_blank" rel="noopener noreferrer" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
               Get instant pricing <ArrowRight size={16} />
             </Link>
-            <Link to="/ai-receptionist-vs-answering-service" className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors">
+            <Link to="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors">
               AI receptionist vs answering service
             </Link>
           </div>

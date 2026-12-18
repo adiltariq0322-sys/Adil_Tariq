@@ -137,7 +137,7 @@ const Contact = memo(() => {
                 <MessageCircle size={18} /> Chat on WhatsApp
               </a>
               <a
-                href="/quote"
+                href="/quote" target="_blank" rel="noopener noreferrer"
                 className="inline-flex items-center rounded-md border border-secondary/40 px-5 py-2.5 text-sm sm:text-base font-heading font-semibold text-secondary hover:bg-secondary/10 transition-colors"
               >
                 See instant pricing

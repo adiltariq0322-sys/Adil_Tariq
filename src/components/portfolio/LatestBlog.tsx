@@ -53,7 +53,7 @@ const LatestBlog = memo(() => (
               <CalendarDays size={14} /> {formatDate(post.date)}
             </p>
             <h3 className="font-heading font-semibold text-base sm:text-lg text-foreground mt-3 mb-2 leading-snug">
-              <Link to={`/blog/${post.slug}`} className="hover:text-secondary transition-colors">
+              <Link to={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer" className="hover:text-secondary transition-colors">
                 {post.title}
               </Link>
             </h3>
@@ -61,7 +61,7 @@ const LatestBlog = memo(() => (
               {post.excerpt}
             </p>
             <Link
-              to={`/blog/${post.slug}`}
+              to={`/blog/${post.slug}`} target="_blank" rel="noopener noreferrer"
               aria-label={`Read: ${post.title}`}
               className="inline-flex items-center gap-1.5 mt-5 text-xs sm:text-sm font-body text-primary hover:text-secondary transition-colors"
             >
@@ -73,7 +73,7 @@ const LatestBlog = memo(() => (
 
       <p className="text-center mt-10">
         <Link
-          to="/blog"
+          to="/blog" target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-sm font-heading font-semibold text-secondary hover:underline underline-offset-4"
         >
           Read the blog <ArrowRight className="w-4 h-4" />

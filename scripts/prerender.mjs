@@ -32,7 +32,10 @@ function mdToHtml(md) {
   const body = md.replace(/^---[\s\S]*?---\s*/, "").replace(/^# .*\n+/, "");
   const inline = (t) =>
     esc(t)
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, text, href) =>
+        href.startsWith("#") || href.startsWith("mailto:")
+          ? `<a href="${href}">${text}</a>`
+          : `<a href="${href}" target="_blank" rel="noopener noreferrer">${text}</a>`)
       .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
       .replace(/`([^`]+)`/g, "<code>$1</code>");
   const out = [];
@@ -107,31 +110,31 @@ written.push(renderPage({
   path: "/quote",
   title: "Get Instant Pricing — Websites, AI Agents & Automation | Xavan Solutions",
   description: "Instant pricing for business websites, AI voice receptionists, chatbots and automation for small businesses in the USA, Canada, Australia and worldwide. Free 15-minute call.",
-  snapshot: `<h1>Get Instant Pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for small businesses in the USA, Canada, Australia and worldwide. See instant pricing, then book a free 15-minute call.</p><p><a href="/pricing">See all prices</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
+  snapshot: `<h1>Get Instant Pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for small businesses in the USA, Canada, Australia and worldwide. See instant pricing, then book a free 15-minute call.</p><p><a href="/pricing" target="_blank" rel="noopener noreferrer">See all prices</a> · <a href="/" target="_blank" rel="noopener noreferrer">Home</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/blog",
   title: "Blog — AI, automation & practical guides | Xavan Solutions",
   description: "Practical guides on AI chatbots, voice receptionists, WhatsApp agents and business automation for small businesses.",
-  snapshot: `<h1>Blog — AI, automation &amp; practical guides</h1><ul>${posts.map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a> — ${esc(p.excerpt)}</li>`).join("")}</ul>`,
+  snapshot: `<h1>Blog — AI, automation &amp; practical guides</h1><ul>${posts.map((p) => `<li><a href="/blog/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a> — ${esc(p.excerpt)}</li>`).join("")}</ul>`,
 }));
 written.push(renderPage({
   path: "/adilgpt",
   title: "AdilGPT — Production-Ready AI Assistant | Xavan Solutions",
   description: "AdilGPT is a production-ready AI assistant case study by Adil Tariq (Xavan Solutions) — RAG chatbots and AI agents for small businesses.",
-  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>A production-ready AI assistant case study. RAG chatbots and AI agents built for small businesses in the USA, Canada, Australia and worldwide.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
+  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>A production-ready AI assistant case study. RAG chatbots and AI agents built for small businesses in the USA, Canada, Australia and worldwide.</p><p><a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/ai-skin-specialist",
   title: "AI Skin Specialist — Voice, Image & Video Consultation | Xavan Solutions",
   description: "AI Skin Specialist case study: voice, image and video skin consultation built by Adil Tariq (Xavan Solutions).",
-  snapshot: `<h1>AI Skin Specialist — Voice, Image &amp; Video Consultation</h1><p>An AI consultation case study using voice, image and video.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
+  snapshot: `<h1>AI Skin Specialist — Voice, Image &amp; Video Consultation</h1><p>An AI consultation case study using voice, image and video.</p><p><a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/noir-pantry",
   title: "Noir Pantry — AI Shopping Agent Case Study | Xavan Solutions",
   description: "Noir Pantry case study: an AI shopping agent built by Adil Tariq (Xavan Solutions) for small-business e-commerce.",
-  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for small-business e-commerce.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
+  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for small-business e-commerce.</p><p><a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p>`,
 }));
 
 
@@ -157,7 +160,7 @@ written.push(renderPage({
     `<h2>Missed-Call Text-Back</h2><p>$99–$149/month.</p>` +
     `<h2>Local SEO</h2><ul><li><strong>Starter — $497/month</strong></li><li><strong>Growth — $897/month</strong></li></ul>` +
     `<h2>AI Visibility (AI SEO)</h2><ul><li><strong>Add-on — $297/month</strong></li><li><strong>Audit — $350 one-time</strong></li></ul>` +
-    `<p><a href="/quote">Get instant pricing</a> · <a href="/ai-receptionist-vs-answering-service">AI receptionist vs answering service</a> · <a href="/">Home</a></p>`,
+    `<p><a href="/quote" target="_blank" rel="noopener noreferrer">Get instant pricing</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a> · <a href="/" target="_blank" rel="noopener noreferrer">Home</a></p>`,
 }));
 
 // Service landing pages (2026-12-17 keyword research). Content comes
@@ -167,8 +170,8 @@ const servicePages = JSON.parse(readFileSync(join(root, "src/data/services.json"
 const serviceBySlug = Object.fromEntries(servicePages.map((p) => [p.slug, p]));
 for (const p of servicePages) {
   const relatedLinks = [
-    ...p.related.map((s) => `<li><a href="/${s}">${esc(serviceBySlug[s].h1)}</a></li>`),
-    ...p.blogLinks.map((b) => `<li><a href="/blog/${b.slug}">${esc(b.label)}</a></li>`),
+    ...p.related.map((s) => `<li><a href="/${s}" target="_blank" rel="noopener noreferrer">${esc(serviceBySlug[s].h1)}</a></li>`),
+    ...p.blogLinks.map((b) => `<li><a href="/blog/${b.slug}" target="_blank" rel="noopener noreferrer">${esc(b.label)}</a></li>`),
   ].join("");
   written.push(renderPage({
     path: `/${p.slug}`,
@@ -184,8 +187,8 @@ for (const p of servicePages) {
       `<h2>Common questions</h2>` +
       p.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("") +
       `<h2>Related</h2><ul>${relatedLinks}</ul>` +
-      (p.demoLink ? `<p><a href="${p.demoLink.href}">${esc(p.demoLink.label)}</a></p>` : "") +
-      `<p><a href="/quote">Get a free demo — instant pricing</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
+      (p.demoLink ? `<p><a href="${p.demoLink.href}" target="_blank" rel="noopener noreferrer">${esc(p.demoLink.label)}</a></p>` : "") +
+      `<p><a href="/quote" target="_blank" rel="noopener noreferrer">Get a free demo — instant pricing</a> · <a href="/" target="_blank" rel="noopener noreferrer">Home</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p>`,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -220,14 +223,14 @@ posts.forEach((p, i) => {
   // 22 URLs "Discovered - currently not indexed", so crawl paths matter).
   const n = posts.length;
   const related = [posts[(i + 1) % n], posts[(i + 2) % n], posts[(i - 1 + n) % n]];
-  const relatedHtml = `<h2>Related posts</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}">${esc(r.title)}</a></li>`).join("")}</ul>`;
+  const relatedHtml = `<h2>Related posts</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a></li>`).join("")}</ul>`;
   written.push(renderPage({
     path: `/blog/${p.slug}`,
     title: `${p.title} | Xavan Solutions`,
     description: p.excerpt,
     image: p.image,
     ogType: "article",
-    snapshot: `<article><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Adil Tariq</p>${content}${relatedHtml}<p><a href="/blog">All articles</a> · <a href="/quote">Get Instant Pricing</a></p></article>`,
+    snapshot: `<article><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Adil Tariq</p>${content}${relatedHtml}<p><a href="/blog" target="_blank" rel="noopener noreferrer">All articles</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a></p></article>`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -249,11 +252,11 @@ posts.forEach((p, i) => {
 const homePath = join(dist, "index.html");
 const homeHtml = readFileSync(homePath, "utf8");
 if (!homeHtml.includes("</noscript>")) throw new Error("prerender: homepage noscript not found");
-const homeBlogLinks = `<p><a href="/pricing">Pricing</a> · <a href="/local-seo">Local SEO</a> · <a href="/ai-seo">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service">AI receptionist vs answering service</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul>`;
+const homeBlogLinks = `<p><a href="/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="/local-seo" target="_blank" rel="noopener noreferrer">Local SEO</a> · <a href="/ai-seo" target="_blank" rel="noopener noreferrer">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></li>`).join("")}</ul>`;
 // Homepage static snapshot inside #root (same pattern as other routes):
 // crawlers get a real single h1 + intro + internal links without JS;
 // React replaces it on load.
-const homeSnapshot = `<main style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;line-height:1.7"><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions — a bespoke growth studio for distinguished brands. AI receptionists, business websites, chatbots, automation and local SEO for businesses in the USA, Canada and Australia.</p><p><a href="/pricing">See all prices</a> · <a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p></main>`;
+const homeSnapshot = `<main style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;line-height:1.7"><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions — a bespoke growth studio for distinguished brands. AI receptionists, business websites, chatbots, automation and local SEO for businesses in the USA, Canada and Australia.</p><p><a href="/pricing" target="_blank" rel="noopener noreferrer">See all prices</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p></main>`;
 writeFileSync(homePath, homeHtml
   .replace('<div id="root"></div>', `<div id="root">${homeSnapshot}</div>`)
   .replace("</noscript>", `${homeBlogLinks}</noscript>`));

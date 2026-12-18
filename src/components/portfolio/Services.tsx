@@ -56,6 +56,8 @@ const TiltCard = ({ icon: Icon, title, desc, index, guide }: ServiceCardProps) =
       {guide && (
         <a
           href={guide.href}
+          target="_blank"
+          rel="noopener noreferrer"
           className="ml-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-body text-muted-foreground hover:text-secondary transition-colors"
         >
           {guide.label} <ArrowRight className="w-3.5 h-3.5" />
@@ -100,7 +102,7 @@ const Services = memo(() => (
       </div>
       <p className="text-center mt-10 text-sm text-muted-foreground">
         Want a price before a call?{" "}
-        <a href="/quote" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
+        <a href="/quote" target="_blank" rel="noopener noreferrer" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
           See instant pricing
         </a>
       </p>

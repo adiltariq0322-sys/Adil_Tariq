@@ -161,7 +161,7 @@ const FAQ = memo(() => (
       </div>
       <p className="text-center mt-10 text-sm text-muted-foreground">
         Want a price first?{" "}
-        <a href="/quote" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
+        <a href="/quote" target="_blank" rel="noopener noreferrer" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
           See instant pricing
         </a>
       </p>

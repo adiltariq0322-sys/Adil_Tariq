@@ -171,7 +171,7 @@ const Products = memo(() => (
 
                   <div className="flex flex-col sm:flex-row flex-wrap gap-3">
                     <Button asChild size="lg" className="group min-h-12 rounded-sm font-heading font-semibold">
-                      <a href={product.demoUrl} {...(product.demoUrl.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+                      <a href={product.demoUrl} target="_blank" rel="noopener noreferrer">
                         {product.demoLabel}
                         <ExternalLink className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
                       </a>
@@ -182,7 +182,7 @@ const Products = memo(() => (
                       variant="outline"
                       className="group min-h-12 rounded-sm border-secondary/45 bg-background/40 text-foreground hover:bg-secondary/10 hover:text-secondary"
                     >
-                      <a href="/quote">
+                      <a href="/quote" target="_blank" rel="noopener noreferrer">
                         Get Started
                         <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                       </a>

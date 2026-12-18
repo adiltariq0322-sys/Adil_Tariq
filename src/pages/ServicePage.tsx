@@ -67,11 +67,11 @@ const ServicePage = ({ slug }: { slug: string }) => {
             </p>
           ))}
           <div className="flex flex-wrap gap-3 mt-8">
-            <Link to="/quote" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
+            <Link to="/quote" target="_blank" rel="noopener noreferrer" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
               Get a free demo <ArrowRight size={16} />
             </Link>
             <Link
-              to="/quote"
+              to="/quote" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors"
             >
               See instant pricing
@@ -79,6 +79,8 @@ const ServicePage = ({ slug }: { slug: string }) => {
             {page.demoLink && (
               <a
                 href={page.demoLink.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors"
               >
                 {page.demoLink.label}
@@ -126,7 +128,7 @@ const ServicePage = ({ slug }: { slug: string }) => {
         <section className="glass-card rounded-2xl p-6 sm:p-8 mt-14">
           <h2 className="font-heading font-bold text-2xl">Pricing, plainly</h2>
           <p className="text-muted-foreground mt-3 leading-relaxed">{page.pricing}</p>
-          <Link to="/quote" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold mt-6">
+          <Link to="/quote" target="_blank" rel="noopener noreferrer" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold mt-6">
             See instant pricing <ArrowRight size={16} />
           </Link>
         </section>
@@ -148,14 +150,14 @@ const ServicePage = ({ slug }: { slug: string }) => {
           <ul className="mt-4 space-y-2">
             {related.map((r) => (
               <li key={r.slug}>
-                <Link to={`/${r.slug}`} className="text-secondary hover:underline">
+                <Link to={`/${r.slug}`} target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">
                   {r.h1}
                 </Link>
               </li>
             ))}
             {page.blogLinks.map((b) => (
               <li key={b.slug}>
-                <Link to={`/blog/${b.slug}`} className="text-secondary hover:underline">
+                <Link to={`/blog/${b.slug}`} target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">
                   {b.label}
                 </Link>
               </li>

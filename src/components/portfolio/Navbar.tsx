@@ -49,7 +49,7 @@ const Navbar = memo(() => {
   // section once it mounts.
   const handleHashClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-      if (location.pathname !== "/") {
+      if (href.startsWith("#") && location.pathname !== "/") {
         e.preventDefault();
         navigate(href === "#" ? "/" : `/${href}`);
       }
@@ -58,16 +58,9 @@ const Navbar = memo(() => {
     [location.pathname, navigate, closeMenu]
   );
 
-  const handleLogoClick = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>) => {
-      if (location.pathname !== "/") {
-        e.preventDefault();
-        navigate("/");
-      }
-      closeMenu();
-    },
-    [location.pathname, navigate, closeMenu]
-  );
+  const handleLogoClick = useCallback(() => {
+    closeMenu();
+  }, [closeMenu]);
 
   const isActive = (href: string) =>
     href.startsWith("/") && location.pathname === href;
@@ -89,6 +82,9 @@ const Navbar = memo(() => {
       >
         <a
           href="/"
+          {...(location.pathname !== "/"
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
           onClick={handleLogoClick}
           aria-label="Xavan Solutions — home"
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md font-heading text-[17px] font-bold tracking-tight text-foreground outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -110,6 +106,9 @@ const Navbar = memo(() => {
             <a
               key={link.href}
               href={link.href}
+              {...(link.href.startsWith("/") && location.pathname !== link.href
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
               onClick={(e) => handleHashClick(e, link.href)}
               aria-current={isActive(link.href) ? "page" : undefined}
               className={`group relative whitespace-nowrap rounded-full px-3.5 py-2 font-heading text-sm font-medium outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring ${
@@ -131,7 +130,7 @@ const Navbar = memo(() => {
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <LanguageSwitcher />
           <a
-            href="/quote"
+            href="/quote" target="_blank" rel="noopener noreferrer"
             className="group inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-foreground px-5 font-heading text-sm font-semibold text-background outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0"
           >
             Get Instant Pricing
@@ -171,6 +170,9 @@ const Navbar = memo(() => {
                 <a
                   key={link.href}
                   href={link.href}
+                  {...(link.href.startsWith("/") && location.pathname !== link.href
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                   onClick={(e) => handleHashClick(e, link.href)}
                   aria-current={isActive(link.href) ? "page" : undefined}
                   className={`flex min-h-[44px] items-center rounded-xl px-3.5 font-heading text-[15px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${
@@ -183,7 +185,7 @@ const Navbar = memo(() => {
                 </a>
               ))}
               <a
-                href="/quote"
+                href="/quote" target="_blank" rel="noopener noreferrer"
                 onClick={closeMenu}
                 className="mt-3 flex h-12 items-center justify-center gap-1.5 rounded-full bg-foreground font-heading text-[15px] font-semibold text-background outline-none transition-colors hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-ring"
               >

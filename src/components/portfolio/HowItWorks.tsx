@@ -40,7 +40,7 @@ const HowItWorks = memo(() => (
       </motion.div>
       <div className="grid sm:grid-cols-3 gap-4 sm:gap-6">
         {prices.map((p, i) => (
-          <motion.a key={p.name} href="/pricing" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }} className="glass-card-hover p-6 sm:p-7 block group">
+          <motion.a key={p.name} href="/pricing" target="_blank" rel="noopener noreferrer" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.08 }} className="glass-card-hover p-6 sm:p-7 block group">
             <h3 className="font-heading font-semibold text-base sm:text-lg text-foreground">{p.name}</h3>
             <p className="mt-2 font-heading font-bold text-primary">{p.from}</p>
             <p className="mt-2 text-xs sm:text-sm text-muted-foreground leading-relaxed">{p.note}</p>
