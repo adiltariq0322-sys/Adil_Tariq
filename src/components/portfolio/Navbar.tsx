@@ -1,19 +1,23 @@
 import { useState, useEffect, memo, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { Button } from "@/components/ui/button";
 
+// Primary nav: five links only, agency standard. About / Skills / Contact
+// live in the mobile menu and footer so the desktop bar stays calm.
 const links = [
-  { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Products", href: "#products" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
+  { label: "Work", href: "#projects" },
   { label: "Blog", href: "/blog" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Get Instant Pricing", href: "/quote" },
+];
+
+const menuLinks = [
+  { label: "About", href: "#about" },
+  ...links,
+  { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -24,13 +28,14 @@ const Navbar = memo(() => {
   const location = useLocation();
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 50);
+    const handler = () => setScrolled(window.scrollY > 24);
+    handler();
     window.addEventListener("scroll", handler, { passive: true });
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
   useEffect(() => {
-    const handler = () => { if (window.innerWidth >= 1280) setOpen(false); };
+    const handler = () => { if (window.innerWidth >= 1024) setOpen(false); };
     window.addEventListener("resize", handler);
     return () => window.removeEventListener("resize", handler);
   }, []);
@@ -59,61 +64,98 @@ const Navbar = memo(() => {
         e.preventDefault();
         navigate("/");
       }
+      closeMenu();
     },
-    [location.pathname, navigate]
+    [location.pathname, navigate, closeMenu]
   );
 
+  const isActive = (href: string) =>
+    href.startsWith("/") && location.pathname === href;
+
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,padding] duration-500 ${
-        scrolled ? "bg-background/95 backdrop-blur-md border-b border-border py-2 sm:py-3" : "py-3 sm:py-5"
+    <motion.header
+      initial={{ y: -72, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300 ${
+        scrolled || open
+          ? "border-b border-border/70 bg-background/90 shadow-[0_12px_32px_-24px_hsl(220_16%_11%/0.45)] backdrop-blur-xl"
+          : "border-b border-transparent bg-background/60 backdrop-blur-md"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-between gap-4">
-        <a href="/" onClick={handleLogoClick} className="flex shrink-0 items-center gap-2 whitespace-nowrap font-heading font-bold text-lg sm:text-xl text-foreground tracking-normal">
-          <img src="/logo-emblem.svg" alt="Xavan Solutions logo" width={36} height={36} className="h-9 w-9 rounded-full object-cover" />
-          Xavan <span className="text-secondary">Solutions</span>
+      <nav
+        aria-label="Main"
+        className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-5 md:px-8"
+      >
+        <a
+          href="/"
+          onClick={handleLogoClick}
+          aria-label="Xavan Solutions — home"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md font-heading text-[17px] font-bold tracking-tight text-foreground outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        >
+          <img
+            src="/logo-emblem.svg"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-full object-cover"
+          />
+          <span>
+            Xavan <span className="text-secondary">Solutions</span>
+          </span>
         </a>
 
-        <div className="hidden xl:flex items-center gap-5 2xl:gap-7">
+        <div className="hidden items-center gap-1 lg:flex">
           {links.map((link) => (
-            <motion.a
+            <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleHashClick(e, link.href)}
-              whileHover={{ y: -2 }}
-              transition={{ type: "spring", stiffness: 400, damping: 22 }}
-              className="whitespace-nowrap text-[13px] 2xl:text-sm font-heading font-semibold text-muted-foreground hover:text-foreground transition-colors duration-300 relative group"
+              aria-current={isActive(link.href) ? "page" : undefined}
+              className={`group relative whitespace-nowrap rounded-full px-3.5 py-2 font-heading text-sm font-medium outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring ${
+                isActive(link.href)
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
             >
               {link.label}
-              <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-neon-emerald origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100" />
-            </motion.a>
+              <span
+                className={`absolute inset-x-3.5 -bottom-px h-[2px] origin-left rounded-full bg-secondary transition-transform duration-300 ease-out ${
+                  isActive(link.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+                }`}
+              />
+            </a>
           ))}
-          <LanguageSwitcher />
-          <Button asChild size="sm" className="rounded-sm px-5 font-heading font-semibold">
-            <a href="#contact" onClick={(e) => handleHashClick(e, "#contact")}>Get a Free Demo</a>
-          </Button>
         </div>
 
+        <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          <LanguageSwitcher />
+          <a
+            href="/quote"
+            className="group inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-foreground px-5 font-heading text-sm font-semibold text-background outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0"
+          >
+            Get Instant Pricing
+            <ArrowRight
+              size={15}
+              strokeWidth={2.25}
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            />
+          </a>
+        </div>
 
-        <div className="xl:hidden flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 lg:hidden">
           <LanguageSwitcher compact />
-          <Button
+          <button
             type="button"
-            variant="ghost"
-            size="icon"
-            className="text-foreground -mr-2"
             onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground outline-none transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
-          </Button>
+          </button>
         </div>
-      </div>
-
+      </nav>
 
       <AnimatePresence>
         {open && (
@@ -121,32 +163,45 @@ const Navbar = memo(() => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="xl:hidden glass-card mt-2 mx-4 overflow-hidden"
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden lg:hidden"
           >
-            <div className="flex flex-col p-4 gap-1">
-              {links.map((link) => (
+            <div className="space-y-1 px-5 pb-5 pt-1">
+              {menuLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleHashClick(e, link.href)}
-                  className="text-sm font-body text-muted-foreground hover:text-foreground py-2.5 px-3 rounded-lg hover:bg-muted/50 transition-colors active:bg-muted"
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`flex min-h-[44px] items-center rounded-xl px-3.5 font-heading text-[15px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${
+                    isActive(link.href)
+                      ? "bg-muted/70 text-foreground"
+                      : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                  }`}
                 >
                   {link.label}
                 </a>
               ))}
               <a
+                href="/quote"
+                onClick={closeMenu}
+                className="mt-3 flex h-12 items-center justify-center gap-1.5 rounded-full bg-foreground font-heading text-[15px] font-semibold text-background outline-none transition-colors hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                Get Instant Pricing
+                <ArrowRight size={16} strokeWidth={2.25} />
+              </a>
+              <a
                 href="#contact"
                 onClick={(e) => handleHashClick(e, "#contact")}
-                className="btn-neon text-sm text-center !px-5 !py-2.5 mt-2"
+                className="flex h-12 items-center justify-center rounded-full border border-border font-heading text-[15px] font-semibold text-foreground outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring"
               >
-                Hire Me
+                Get a Free Demo
               </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </motion.header>
   );
 });
 
