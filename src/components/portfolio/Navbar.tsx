@@ -94,7 +94,7 @@ const Navbar = memo(() => {
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md font-heading text-[17px] font-bold tracking-tight text-foreground outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           <img
-            src="/logo-emblem.svg"
+            src="/logo-emblem.webp"
             alt=""
             width={32}
             height={32}

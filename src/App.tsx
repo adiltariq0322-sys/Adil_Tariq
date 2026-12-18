@@ -3,8 +3,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect, useRef } from "react";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Index from "./pages/Index.tsx";
@@ -19,9 +17,14 @@ const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
 const Quote = lazy(() => import("./pages/Quote.tsx"));
 const ServicePage = lazy(() => import("./pages/ServicePage.tsx"));
 const Pricing = lazy(() => import("./pages/Pricing.tsx"));
+// Toasters are not needed for first paint; load after the page.
+const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
+const Sonner = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
 // Service landing pages from the 2026-12-17 keyword research — one page
 // per buyer pain (seo-for-dentists, missed-call-text-back, ...).
-import servicePagesData from "./data/services.json";
+// Service slugs only — the full services.json (56KB) loads with the lazy
+// ServicePage chunk, not in the homepage bundle.
+const SERVICE_SLUGS = ["seo-for-dentists","missed-call-text-back","ai-receptionist-cost","dental-answering-service","ai-receptionist-for-small-business","ai-receptionist-for-plumbers","ai-receptionist-for-hvac","after-hours-answering-service","ai-receptionist-canada","ai-receptionist-australia","restaurant-website-design","dental-website-design","ai-ugc-video-ads","ai-seo","local-seo","ai-receptionist-vs-answering-service"];
 import { faqs as homepageFaqs } from "./components/portfolio/FAQ.tsx";
 
 const queryClient = new QueryClient();
@@ -118,12 +121,18 @@ function FaqSchemaGuard() {
           acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
       });
-    } else {
-      const page = (servicePagesData as { slug: string; faqs?: { q: string; a: string }[] }[]).find(
-        (s) => `/${s.slug}` === pathname
-      );
-      if (page?.faqs?.length) {
-        content = JSON.stringify({
+    } else if (SERVICE_SLUGS.includes(pathname.slice(1))) {
+      // Load services data on demand (same chunk ServicePage uses).
+      let cancelled = false;
+      import("./data/services.json").then((mod) => {
+        if (cancelled) return;
+        const data = (mod.default ?? mod) as unknown as { slug: string; faqs?: { q: string; a: string }[] }[];
+        const page = data.find((x) => `/${x.slug}` === pathname);
+        if (!page?.faqs?.length) return;
+        const script = document.createElement("script");
+        script.type = "application/ld+json";
+        script.id = "route-faq-ld";
+        script.textContent = JSON.stringify({
           "@context": "https://schema.org",
           "@type": "FAQPage",
           mainEntity: page.faqs.map((f) => ({
@@ -132,7 +141,9 @@ function FaqSchemaGuard() {
             acceptedAnswer: { "@type": "Answer", text: f.a },
           })),
         });
-      }
+        document.head.appendChild(script);
+      });
+      return () => { cancelled = true; };
     }
     if (content) {
       const script = document.createElement("script");
@@ -157,8 +168,7 @@ const App = () => (
     <Analytics />
     <LanguageProvider>
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
+        <Suspense fallback={null}><Toaster /><Sonner /></Suspense>
         <BrowserRouter>
           <ScrollToHash />
           <FaqSchemaGuard />
@@ -172,8 +182,8 @@ const App = () => (
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/quote" element={<Quote />} />
               <Route path="/pricing" element={<Pricing />} />
-              {(servicePagesData as { slug: string }[]).map((p) => (
-                <Route key={p.slug} path={`/${p.slug}`} element={<ServicePage slug={p.slug} />} />
+              {SERVICE_SLUGS.map((slug) => (
+                <Route key={slug} path={`/${slug}`} element={<ServicePage slug={slug} />} />
               ))}
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />

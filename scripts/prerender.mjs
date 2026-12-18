@@ -250,7 +250,13 @@ const homePath = join(dist, "index.html");
 const homeHtml = readFileSync(homePath, "utf8");
 if (!homeHtml.includes("</noscript>")) throw new Error("prerender: homepage noscript not found");
 const homeBlogLinks = `<p><a href="/pricing">Pricing</a> · <a href="/local-seo">Local SEO</a> · <a href="/ai-seo">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service">AI receptionist vs answering service</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul>`;
-writeFileSync(homePath, homeHtml.replace("</noscript>", `${homeBlogLinks}</noscript>`));
+// Homepage static snapshot inside #root (same pattern as other routes):
+// crawlers get a real single h1 + intro + internal links without JS;
+// React replaces it on load.
+const homeSnapshot = `<main style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;line-height:1.7"><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions — a bespoke growth studio for distinguished brands. AI receptionists, business websites, chatbots, automation and local SEO for businesses in the USA, Canada and Australia.</p><p><a href="/pricing">See all prices</a> · <a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p></main>`;
+writeFileSync(homePath, homeHtml
+  .replace('<div id="root"></div>', `<div id="root">${homeSnapshot}</div>`)
+  .replace("</noscript>", `${homeBlogLinks}</noscript>`));
 
 // Sitemap: regenerate from the same post list so new posts can never be
 // missing from sitemap.xml again (4 posts were missing on 2026-12-13).

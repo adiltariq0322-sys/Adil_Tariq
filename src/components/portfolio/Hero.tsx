@@ -122,6 +122,7 @@ const Hero = memo(() => {
                 width={800}
                 height={1000}
                 loading="eager"
+                fetchPriority="high"
                 className="w-full h-full object-cover object-top grayscale-[20%] transition-[filter] duration-700 hover:grayscale-0"
               />
             </div>

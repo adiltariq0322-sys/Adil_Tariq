@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import ScrollProgress from "@/components/portfolio/ScrollProgress";
 import Navbar from "@/components/portfolio/Navbar";
 import Hero from "@/components/portfolio/Hero";
@@ -29,6 +29,11 @@ import SectionReveal from "@/components/portfolio/SectionReveal";
 const AIChatbot = lazy(() => import("@/components/portfolio/AIChatbot"));
 
 const Index = () => {
+  const [chatReady, setChatReady] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setChatReady(true), 2500);
+    return () => window.clearTimeout(t);
+  }, []);
   // BeyondSEO 2026-12-04: sub-pages rewrite title/canonical/meta in
   // effects and never restore them, so SPA navigation back home kept
   // e.g. the /blog canonical. Reset to the homepage values on mount.
@@ -128,7 +133,7 @@ const Index = () => {
     </div>
     <WhatsAppButton />
     <Suspense fallback={null}>
-      <AIChatbot />
+      {chatReady && <Suspense fallback={null}><AIChatbot /></Suspense>}
     </Suspense>
   </div>
   );
