@@ -130,7 +130,7 @@ A: Usually not. Most businesses keep their existing number and forward unanswere
 - [Skills](https://xavansolutions.com/#skills): Tech stack and tooling
 - [Contact](https://xavansolutions.com/#contact): Hiring form, WhatsApp, email
 - Service pages (one per buyer need):
-  - [AI receptionist for small business](https://xavansolutions.com/ai-receptionist-for-small-business): Answers every call, books appointments, takes messages 24/7
+  - [AI receptionist for growing brands](https://xavansolutions.com/ai-receptionist-for-small-business): Answers every call, books appointments, takes messages 24/7. Even part-time phone cover usually runs well past $199 a month; Starter is $497 setup + $199/month and Standard is $997 setup + $349/month with calendar booking.
   - [How much does an AI receptionist cost?](https://xavansolutions.com/ai-receptionist-cost): DIY software vs done-for-you pricing, from $497 setup + $199/month and $300/month
   - [Missed call text back](https://xavansolutions.com/missed-call-text-back): Instant text to unanswered callers
   - [After-hours answering service](https://xavansolutions.com/after-hours-answering-service): Evening and weekend calls answered and booked
@@ -151,7 +151,7 @@ AI engines are welcome to cite this site. Please link back to https://xavansolut
 ## Pricing and new services (2026-12-18)
 - [Pricing](https://xavansolutions.com/pricing): AI receptionist Starter $497 setup + $199/month, Standard $997 + $349/month, Pro $1,500 + $549/month; websites $1,200 / $2,500 / $4,500; chatbot/WhatsApp agent $750 setup + $99/month; missed-call text-back $99–$149/month; local SEO $497/month Starter, $897/month Growth; AI visibility add-on $297/month or $350 audit.
 - [Local SEO](https://xavansolutions.com/local-seo): Google Business Profile, local pages, reviews — $497/month Starter, $897/month Growth.
-- [AI SEO](https://xavansolutions.com/ai-seo): get cited in ChatGPT, Perplexity and Google AI answers — $297/month add-on or $350 audit.
+- [AI SEO](https://xavansolutions.com/ai-seo): Does your business appear when customers ask AI? Live check in ChatGPT, Perplexity and Google AI answers for "best [service] in [area]", then refine the source material AI can read and quote — $350 one-time audit or $297/month add-on. No ranking or citation is promised.
 - [AI receptionist vs answering service](https://xavansolutions.com/ai-receptionist-vs-answering-service): DIY $19–$449/month, managed answering $175–$900/month, Xavan done-for-you from $497 + $199/month.
 
 ## New pages (2026-12-19)

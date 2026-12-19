@@ -26,6 +26,12 @@ export interface ServicePageData {
   related: string[];
   blogLinks: { slug: string; label: string }[];
   demoLink?: { href: string; label: string };
+  spotlight?: {
+    eyebrow: string;
+    title: string;
+    body: string[];
+    points?: string[];
+  };
 }
 
 export const servicePages = servicesData as ServicePageData[];
@@ -88,6 +94,32 @@ const ServicePage = ({ slug }: { slug: string }) => {
             )}
           </div>
         </motion.div>
+
+        {page.spotlight && (
+          <section className="glass-card rounded-3xl p-6 sm:p-8 mt-14" aria-label={page.spotlight.title}>
+            <p className="text-xs font-heading font-semibold uppercase tracking-[0.22em] text-secondary">
+              {page.spotlight.eyebrow}
+            </p>
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl leading-tight mt-3">
+              {page.spotlight.title}
+            </h2>
+            {page.spotlight.body.map((para) => (
+              <p key={para.slice(0, 40)} className="text-muted-foreground mt-4 leading-relaxed">
+                {para}
+              </p>
+            ))}
+            {page.spotlight.points && (
+              <ul className="mt-6 space-y-3">
+                {page.spotlight.points.map((point) => (
+                  <li key={point} className="flex gap-3 text-muted-foreground leading-relaxed">
+                    <CheckCircle2 size={18} className="text-secondary shrink-0 mt-1" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
 
         <section className="mt-14">
           <h2 className="font-heading font-bold text-2xl sm:text-3xl">Sound familiar?</h2>

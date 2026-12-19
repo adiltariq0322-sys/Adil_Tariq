@@ -216,6 +216,14 @@ for (const p of servicePages) {
     snapshot:
       `<h1>${esc(p.h1)}</h1>` +
       p.intro.map((t) => `<p>${esc(t)}</p>`).join("") +
+      (p.spotlight
+        ? `<section><p>${esc(p.spotlight.eyebrow)}</p><h2>${esc(p.spotlight.title)}</h2>` +
+          p.spotlight.body.map((t) => `<p>${esc(t)}</p>`).join("") +
+          (p.spotlight.points?.length
+            ? `<ul>${p.spotlight.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
+            : "") +
+          `</section>`
+        : "") +
       `<h2>Sound familiar?</h2><ul>${p.painPoints.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
       `<h2>What you get</h2><ul>${p.included.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
       `<h2>How it works</h2><ol>${p.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` +
@@ -308,7 +316,7 @@ const sitemapUrls = [
   { loc: `${SITE}/pricing`, lastmod: "2026-12-18", changefreq: "monthly", priority: "0.9" },
   { loc: `${SITE}/blog`, lastmod: latestPostDate, changefreq: "weekly", priority: "0.9" },
   { loc: `${SITE}/missed-call-calculator`, lastmod: "2026-12-19", changefreq: "monthly", priority: "0.8" },
-  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: "2026-12-19", changefreq: "monthly", priority: "0.8" })),
+  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: ["ai-seo", "ai-receptionist-for-small-business"].includes(p.slug) ? "2026-12-20" : "2026-12-19", changefreq: "monthly", priority: "0.8" })),
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date, changefreq: "monthly", priority: "0.7" })),
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls
