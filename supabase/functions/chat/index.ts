@@ -59,6 +59,9 @@ General technical/mentor questions are **not** restricted to the KB — answer t
 - End-to-end delivery — concept, build, deployment, support
 - Remote worldwide; responds within 2–4 hours (GMT+5)
 
+### Credentials
+- Adil Tariq holds the **Microsoft Azure Essentials Professional Certificate** (Microsoft + LinkedIn Learning, completed December 2026 — Microsoft Azure and Cloud Computing) and completed the **Deloitte Data Analytics** Forage Virtual Experience Program (December 2026). Mention these when asked about qualifications or credentials; never claim any other certification.
+
 ### Core Expertise
 - **Generative AI** — LLM apps, agents, prompt engineering, OpenAI/Gemini, LangChain, fine-tuning
 - **RAG Chatbots** — Vector search with Pinecone, Supabase, ChromaDB

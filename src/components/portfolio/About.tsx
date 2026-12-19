@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { motion } from "framer-motion";
-import { Bot, Layers, Globe, Zap } from "lucide-react";
+import { Bot, Layers, Globe, Zap, Award } from "lucide-react";
 import portrait from "@/assets/adil-tariq-about.webp";
 
 const highlights = [
@@ -102,6 +102,44 @@ const About = memo(() => (
           </motion.div>
         ))}
       </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="glass-card p-5 sm:p-8 mb-6 sm:mb-8"
+      >
+        <p className="text-xs tracking-[0.3em] uppercase text-neon-emerald mb-5 font-body">Credentials</p>
+        <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
+          <div className="flex gap-4">
+            <div className="shrink-0 w-12 h-12 rounded-full neon-border flex items-center justify-center">
+              <Award className="w-6 h-6 text-neon-emerald" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-heading font-semibold text-base sm:text-lg text-foreground">
+                Microsoft Azure Essentials Professional Certificate
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                Microsoft + LinkedIn Learning · Completed December 2026 · Microsoft Azure &amp; Cloud Computing
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-4">
+            <div className="shrink-0 w-12 h-12 rounded-full neon-border flex items-center justify-center">
+              <Award className="w-6 h-6 text-neon-emerald" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-heading font-semibold text-base sm:text-lg text-foreground">
+                Deloitte Data Analytics
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                Forage Virtual Experience Program · Completed December 2026
+              </p>
+            </div>
+          </div>
+        </div>
+      </motion.div>
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}

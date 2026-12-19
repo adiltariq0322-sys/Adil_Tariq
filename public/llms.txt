@@ -126,7 +126,7 @@ A: Usually not. Most businesses keep their existing number and forward unanswere
   - [AI agent setup for small business: half of owners have one, most can't set it up](https://xavansolutions.com/blog/ai-agent-setup-for-small-business)
   - [AI phone answering for restaurants: stop losing Friday-night calls](https://xavansolutions.com/blog/ai-phone-answering-for-restaurants)
 - [Products](https://xavansolutions.com/#products): Smart School Management System — QR gate attendance, fees with WhatsApp slips, online results and admissions, and a parent dashboard with no app to install. From Rs 2,999/month (Starter up to 150 students; Growth Rs 5,000 up to 400; Pro Rs 10,000 for 400+); live pilot in Lahore with a public demo.
-- [About](https://xavansolutions.com/#about): Background, mission, and credentials
+- [About](https://xavansolutions.com/#about): Background, mission, and credentials — founder Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, completed December 2026) and completed the Deloitte Data Analytics Forage Virtual Experience Program (December 2026)
 - [Services](https://xavansolutions.com/#services): Full breakdown of AI engineering offerings
 - [Projects](https://xavansolutions.com/#projects): Case studies with metrics and outcomes
 - [Skills](https://xavansolutions.com/#skills): Tech stack and tooling
