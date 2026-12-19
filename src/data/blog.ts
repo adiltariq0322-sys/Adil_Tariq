@@ -25,6 +25,7 @@ import googleReviewRepliesMd from "../content/blog/automate-google-review-replie
 import missedCallTextBackMd from "../content/blog/missed-call-text-back-for-small-business.md?raw";
 import appointmentRemindersMd from "../content/blog/ai-appointment-reminders-for-small-business.md?raw";
 import agentSetupMd from "../content/blog/ai-agent-setup-for-small-business.md?raw";
+import restaurantPhoneMd from "../content/blog/ai-phone-answering-for-restaurants.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -314,6 +315,17 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(agentSetupMd),
+  },
+  {
+    slug: "ai-phone-answering-for-restaurants",
+    title: "AI phone answering for restaurants: stop losing Friday-night calls",
+    excerpt:
+      "AI phone answering for restaurants picks up when your team cannot, takes reservations and takeout orders into your real systems, and hands tricky calls to staff.",
+    date: "2026-12-19",
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(restaurantPhoneMd),
   },
 ];
 

@@ -170,6 +170,35 @@ written.push(renderPage({
     `<p><a href="/quote" target="_blank" rel="noopener noreferrer">Get instant pricing</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a> · <a href="/" target="_blank" rel="noopener noreferrer">Home</a></p>`,
 }));
 
+
+// Missed-call calculator (2026-12-19 competitor study): free tool page,
+// snapshot mirrors src/pages/MissedCallCalculator.tsx incl. FAQ schema.
+written.push(renderPage({
+  path: "/missed-call-calculator",
+  title: "Missed Call Calculator — What Unanswered Calls Cost You | Xavan Solutions",
+  description: "Free missed call calculator: enter your calls per day, missed-call rate and average job value to estimate the revenue unanswered calls cost your business each month.",
+  snapshot:
+    `<h1>Missed call calculator: what unanswered calls cost you</h1>` +
+    `<p>Every unanswered call is a customer deciding between you and the next name on the list. Enter your calls per day, how many go unanswered, what a booking is worth, and the share of missed callers who would have booked — the tool estimates the revenue at risk each month. No email needed.</p>` +
+    `<h2>How the estimate works</h2><p>Calls per day x missed-call percentage x 30 days = missed calls per month, multiplied by the share who would have booked and by your average job value. It is an estimate from your own numbers, not a guarantee: your real figure depends on callbacks and online bookings.</p>` +
+    `<h2>Compare it with the fix</h2><p>AI receptionist from $497 setup + $199/month; missed-call text-back $99-$149/month. Full numbers on the <a href="/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>.</p>` +
+    `<h2>Common questions</h2>` +
+    `<h3>Is this my exact loss?</h3><p>No. It is an estimate built from your own numbers, meant to size the problem before you spend anything.</p>` +
+    `<h3>What counts as a missed call?</h3><p>Any call nobody answers in time: busy front desk, lunch break, after hours, weekends, or a second call while the first is still going.</p>` +
+    `<h3>How do I stop losing these calls?</h3><p>An AI receptionist that answers and books every call, plus missed-call text-back that texts unanswered callers within seconds.</p>` +
+    `<p><a href="/ai-receptionist-for-med-spas" target="_blank" rel="noopener noreferrer">AI receptionist for med spas</a> · <a href="/ai-receptionist-for-law-firms" target="_blank" rel="noopener noreferrer">AI receptionist for law firms</a> · <a href="/missed-call-text-back" target="_blank" rel="noopener noreferrer">Missed call text back</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a></p>`,
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      { "@type": "Question", name: "How is the missed-call estimate calculated?", acceptedAnswer: { "@type": "Answer", text: "Calls per day x missed-call percentage x 30 days gives missed calls per month, multiplied by the share of missed callers who would have booked and by your average job value." } },
+      { "@type": "Question", name: "Is this my exact loss?", acceptedAnswer: { "@type": "Answer", text: "No. It is an estimate built from your own numbers, meant to size the problem before you spend anything." } },
+      { "@type": "Question", name: "What counts as a missed call?", acceptedAnswer: { "@type": "Answer", text: "Any call nobody answers in time: busy front desk, lunch break, after hours, weekends, or a second call while the first is still going." } },
+      { "@type": "Question", name: "How do I stop losing these calls?", acceptedAnswer: { "@type": "Answer", text: "An AI receptionist that answers and books every call, plus missed-call text-back that texts unanswered callers within seconds." } },
+    ],
+  },
+}));
+
 // Service landing pages (2026-12-17 keyword research). Content comes
 // from the same JSON the React page renders, so static snapshot, meta
 // and schema can never drift from the live page.
@@ -259,7 +288,7 @@ posts.forEach((p, i) => {
 const homePath = join(dist, "index.html");
 const homeHtml = readFileSync(homePath, "utf8");
 if (!homeHtml.includes("</noscript>")) throw new Error("prerender: homepage noscript not found");
-const homeBlogLinks = `<p><a href="/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="/local-seo" target="_blank" rel="noopener noreferrer">Local SEO</a> · <a href="/ai-seo" target="_blank" rel="noopener noreferrer">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></li>`).join("")}</ul>`;
+const homeBlogLinks = `<p><a href="/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="/local-seo" target="_blank" rel="noopener noreferrer">Local SEO</a> · <a href="/ai-seo" target="_blank" rel="noopener noreferrer">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a> · <a href="/missed-call-calculator" target="_blank" rel="noopener noreferrer">Missed call calculator</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></li>`).join("")}</ul>`;
 // Homepage static snapshot inside #root (same pattern as other routes):
 // crawlers get a real single h1 + intro + internal links without JS;
 // React replaces it on load.
@@ -278,7 +307,8 @@ const sitemapUrls = [
   { loc: `${SITE}/quote`, lastmod: latestPostDate, changefreq: "monthly", priority: "0.9" },
   { loc: `${SITE}/pricing`, lastmod: "2026-12-18", changefreq: "monthly", priority: "0.9" },
   { loc: `${SITE}/blog`, lastmod: latestPostDate, changefreq: "weekly", priority: "0.9" },
-  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: "2026-12-18", changefreq: "monthly", priority: "0.8" })),
+  { loc: `${SITE}/missed-call-calculator`, lastmod: "2026-12-19", changefreq: "monthly", priority: "0.8" },
+  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: "2026-12-19", changefreq: "monthly", priority: "0.8" })),
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date, changefreq: "monthly", priority: "0.7" })),
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls

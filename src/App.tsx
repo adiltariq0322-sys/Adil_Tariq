@@ -17,6 +17,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
 const Quote = lazy(() => import("./pages/Quote.tsx"));
 const ServicePage = lazy(() => import("./pages/ServicePage.tsx"));
 const Pricing = lazy(() => import("./pages/Pricing.tsx"));
+const MissedCallCalculator = lazy(() => import("./pages/MissedCallCalculator.tsx"));
 // Toasters are not needed for first paint; load after the page.
 const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
 const Sonner = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
@@ -24,7 +25,7 @@ const Sonner = lazy(() => import("@/components/ui/sonner").then(m => ({ default:
 // per buyer pain (seo-for-dentists, missed-call-text-back, ...).
 // Service slugs only — the full services.json (56KB) loads with the lazy
 // ServicePage chunk, not in the homepage bundle.
-const SERVICE_SLUGS = ["seo-for-dentists","missed-call-text-back","ai-receptionist-cost","dental-answering-service","ai-receptionist-for-small-business","ai-receptionist-for-plumbers","ai-receptionist-for-hvac","after-hours-answering-service","ai-receptionist-canada","ai-receptionist-australia","restaurant-website-design","dental-website-design","ai-ugc-video-ads","ai-seo","local-seo","ai-receptionist-vs-answering-service"];
+const SERVICE_SLUGS = ["seo-for-dentists","missed-call-text-back","ai-receptionist-cost","dental-answering-service","ai-receptionist-for-small-business","ai-receptionist-for-plumbers","ai-receptionist-for-hvac","after-hours-answering-service","ai-receptionist-canada","ai-receptionist-australia","restaurant-website-design","dental-website-design","ai-ugc-video-ads","ai-seo","local-seo","ai-receptionist-vs-answering-service","ai-receptionist-for-med-spas","ai-receptionist-for-law-firms"];
 import { faqs as homepageFaqs } from "./components/portfolio/FAQ.tsx";
 
 const queryClient = new QueryClient();
@@ -182,6 +183,7 @@ const App = () => (
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/quote" element={<Quote />} />
               <Route path="/pricing" element={<Pricing />} />
+              <Route path="/missed-call-calculator" element={<MissedCallCalculator />} />
               {SERVICE_SLUGS.map((slug) => (
                 <Route key={slug} path={`/${slug}`} element={<ServicePage slug={slug} />} />
               ))}

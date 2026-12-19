@@ -22,6 +22,8 @@ const LABELS: Record<string, string> = {
   "local-seo": "Local SEO",
   "ai-seo": "AI SEO / AI visibility",
   "ai-ugc-video-ads": "AI UGC video ads",
+  "ai-receptionist-for-med-spas": "AI receptionist for med spas",
+  "ai-receptionist-for-law-firms": "AI receptionist for law firms",
 };
 
 const ServicesByIndustry = memo(() => (
@@ -45,6 +47,15 @@ const ServicesByIndustry = memo(() => (
             </Link>
           </li>
         ))}
+        <li>
+          <Link
+            to="/missed-call-calculator" target="_blank" rel="noopener noreferrer"
+            className="glass-card rounded-2xl px-5 py-4 flex items-center justify-between gap-3 text-sm font-heading font-semibold hover:border-secondary transition-colors"
+          >
+            <span>Missed call calculator (free tool)</span>
+            <ArrowRight size={16} className="text-secondary shrink-0" />
+          </Link>
+        </li>
       </ul>
     </div>
   </section>

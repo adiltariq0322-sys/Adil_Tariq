@@ -63,6 +63,9 @@ const Footer = memo(() => (
         ["Local SEO", "/local-seo"],
         ["AI SEO", "/ai-seo"],
         ["AI receptionist vs answering service", "/ai-receptionist-vs-answering-service"],
+        ["AI receptionist for med spas", "/ai-receptionist-for-med-spas"],
+        ["AI receptionist for law firms", "/ai-receptionist-for-law-firms"],
+        ["Missed call calculator", "/missed-call-calculator"],
         ["Pricing", "/pricing"],
       ].map(([label, href]) => (
         <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
