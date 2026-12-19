@@ -16,9 +16,22 @@ const quickReplies = [
   { label: "💼 What services do you offer?", message: "What services do you offer?" },
   { label: "🚀 How can AI help my business?", message: "How can AI help my business?" },
   { label: "📂 Show me your projects", message: "Show me your projects" },
-  { label: "💰 Get a custom quote", message: "I'd like to get a custom quote for a project." },
+  { label: "💰 Get Instant Pricing", message: "I'd like to get instant pricing for a project." },
   { label: "🤖 Explain RAG simply", message: "Can you explain RAG simply?" },
 ];
+
+// Current site knowledge, sent with every conversation so the assistant always
+// knows the latest pages and published prices, even before the server-side
+// prompt is redeployed. Keep in sync with /pricing and supabase/functions/chat.
+const SITE_KNOWLEDGE = `CURRENT XAVAN SOLUTIONS KNOWLEDGE (use this over anything older; never invent stats, clients, or prices):
+- Brand: Xavan Solutions (xavansolutions.com), founded by Adil Tariq, AI Engineer, 3 years of experience, Lahore, remote worldwide. Email: adil@xavansolutions.com. WhatsApp: https://wa.me/923706710778. Never call a client's business "small" — say distinguished/growing businesses.
+- Med spas page: https://xavansolutions.com/ai-receptionist-for-med-spas (consult booking, no-show reminders, after-hours answering).
+- Law firms page: https://xavansolutions.com/ai-receptionist-for-law-firms (24/7 intake, conflict-check details, never gives legal advice).
+- Missed-call calculator (free tool): https://xavansolutions.com/missed-call-calculator (enter calls/day, missed %, booking value to estimate monthly loss).
+- Restaurant blog: https://xavansolutions.com/blog/ai-phone-answering-for-restaurants
+- Published pricing (https://xavansolutions.com/pricing): AI Receptionist Starter $497 setup + $199/month, Standard $997 + $349/month (calendar booking), Pro $1,500 + $549/month (multi-location, CRM). Website: 5 pages $1,200, 10 pages + booking $2,500, custom/store $4,500. Chatbot/WhatsApp agent $750 setup + $99/month. Missed-call text-back $99–$149/month. Local SEO $497/month Starter, $897/month Growth. AI Visibility add-on $297/month, audit $350 one-time. Final price confirmed on a free 15-minute call, sent in writing.
+- CTAs: "Get Instant Pricing" https://xavansolutions.com/quote and "Book a Private Consultation" (free 15-minute call via WhatsApp/email).
+When a visitor's industry or need matches a page above, link that page. Quote the exact published prices above when asked.`;
 
 function RichText({ text }: { text: string }) {
   const lines = text.split("\n");
@@ -59,7 +72,9 @@ async function streamChat({
         "Content-Type": "application/json",
         Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
       },
-      body: JSON.stringify({ messages }),
+      body: JSON.stringify({
+        messages: [{ role: "user", content: SITE_KNOWLEDGE }, ...messages],
+      }),
     });
 
     if (!resp.ok) {
