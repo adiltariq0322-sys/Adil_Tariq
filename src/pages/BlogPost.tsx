@@ -196,9 +196,9 @@ const BlogPost = () => {
             <MessageSquare size={20} className="text-secondary" /> Want this for your business?
           </h2>
           <p className="text-muted-foreground mt-3 leading-relaxed">
-            I build RAG chatbots, AI voice receptionists, WhatsApp agents and workflow
-            automation for small businesses. Tell me what takes up your team&apos;s time —
-            I&apos;ll show you what an AI agent can take off their plate.
+            Our team builds AI voice receptionists, chat agents, business websites and
+            workflow automation for distinguished businesses. Tell us what takes up your
+            team&apos;s time — we&apos;ll show you what an AI system can take off their plate.
           </p>
           <div className="flex flex-wrap gap-3 mt-5">
             <Link

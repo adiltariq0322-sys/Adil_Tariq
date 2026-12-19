@@ -8,10 +8,11 @@ interface ServiceCardProps {
   title: string;
   desc: string;
   index: number;
+  core?: boolean;
   guide?: { href: string; label: string };
 }
 
-const TiltCard = ({ icon: Icon, title, desc, index, guide }: ServiceCardProps) => {
+const TiltCard = ({ icon: Icon, title, desc, index, core, guide }: ServiceCardProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const isMobile = useIsMobile();
   const x = useMotionValue(0);
@@ -44,6 +45,7 @@ const TiltCard = ({ icon: Icon, title, desc, index, guide }: ServiceCardProps) =
       <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-md bg-muted border border-border flex items-center justify-center mb-4 sm:mb-5 group-hover:border-secondary/40 transition-colors duration-300">
         <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-primary group-hover:text-secondary transition-colors duration-300" />
       </div>
+      {core && <p className="text-[10px] tracking-[0.25em] uppercase text-secondary mb-2 font-body">Core service</p>}
       <h3 className="font-heading font-semibold text-base sm:text-lg text-foreground mb-2">{title}</h3>
       <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">{desc}</p>
       <a
@@ -68,16 +70,16 @@ const TiltCard = ({ icon: Icon, title, desc, index, guide }: ServiceCardProps) =
 };
 
 const services = [
+  { icon: AudioLines, core: true, title: "AI Receptionists That Answer Every Call", desc: "An AI receptionist that answers every call, books appointments and qualifies leads 24/7 — so you never miss a customer call.", guide: { href: "/blog/ai-voice-receptionist", label: "AI receptionists, explained" } },
+  { icon: Bot, core: true, title: "Chat Agents That Answer Customers 24/7", desc: "Chat agents trained on your business — your prices, policies and FAQs — answering customers 24/7 on your website and WhatsApp.", guide: { href: "/blog/what-is-a-rag-chatbot", label: "What is a RAG chatbot?" } },
+  { icon: Globe, core: true, title: "Websites That Turn Visitors Into Calls", desc: "Fast, signature websites and online stores that turn visitors into enquiries and bookings." },
+  { icon: Workflow, core: true, title: "Automation So No Enquiry Is Missed", desc: "Business automation for bookings, follow-ups and CRM updates — follow-ups that send themselves, so no enquiry is missed.", guide: { href: "/blog/automate-with-n8n", label: "How n8n automation works" } },
   { icon: Brain, title: "AI Agents That Do the Follow-Up", desc: "Custom AI agents that answer, book and follow up — automating decisions and opening new revenue." },
-  { icon: Bot, title: "Chatbots That Answer Customers 24/7", desc: "Chatbots trained on your business — your prices, policies and FAQs — that answer customers 24/7 on your website and WhatsApp.", guide: { href: "/blog/what-is-a-rag-chatbot", label: "What is a RAG chatbot?" } },
-  { icon: Workflow, title: "Automation So No Enquiry Is Missed", desc: "Business automation for bookings, follow-ups and CRM updates — follow-ups that send themselves, so no enquiry is missed.", guide: { href: "/blog/automate-with-n8n", label: "How n8n automation works" } },
-  { icon: Code2, title: "AI Connected to Your Existing Tools", desc: "Add AI to the tools you already use — production-grade Python backends and APIs that connect AI to your existing software." },
-  { icon: Globe, title: "Websites That Turn Visitors Into Calls", desc: "Fast websites and online stores that turn visitors into enquiries and bookings." },
   { icon: Search, title: "Get Found on Google and in AI Answers", desc: "Rank on Google and in AI answers from ChatGPT and Gemini when customers search near you.", guide: { href: "/blog/google-ai-answers-your-brand-search", label: "Google AI and your brand search" } },
-  { icon: AudioLines, title: "Never Miss a Customer Call Again", desc: "An AI receptionist that answers every call, books appointments and qualifies leads 24/7 — so you never miss a customer call.", guide: { href: "/blog/ai-voice-receptionist", label: "AI receptionists, explained" } },
+  { icon: Code2, title: "AI Connected to Your Existing Tools", desc: "Add AI to the tools you already use — production-grade Python backends and APIs that connect AI to your existing software." },
+  { icon: Smartphone, title: "Apps Your Customers Keep on Their Phone", desc: "Flutter apps for Android and iOS from one codebase — fast, native-feel, connected to your website, chatbot and automation." },
   { icon: Clapperboard, title: "Video Ads That Make Buying Easy", desc: "UGC-style video ads for TikTok, Reels and Facebook that make your product clear, relatable and easy to buy." },
   { icon: Megaphone, title: "Ads Measured on Leads and Sales", desc: "AI-assisted campaigns and ad creative for Facebook, Instagram, TikTok and Google — measured on leads and sales, with instant follow-up so ad leads don't go cold." },
-  { icon: Smartphone, title: "Apps Your Customers Keep on Their Phone", desc: "Flutter apps for Android and iOS from one codebase — fast, native-feel, connected to your website, chatbot and automation." },
 ];
 
 const Services = memo(() => (
@@ -90,9 +92,9 @@ const Services = memo(() => (
         transition={{ duration: 0.6 }}
         className="text-center mb-12 sm:mb-16"
       >
-        <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">What We Do</p>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">Everything your business needs to grow</h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">AI agents, websites, mobile apps, business automation and SEO for distinguished businesses in the USA, Canada, Australia and worldwide — delivered live, fully remote.</p>
+        <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">Core Services</p>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">The core systems distinguished businesses grow on</h2>
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">AI receptionists and chat agents, business websites, and automation — designed, built and supported by our team for distinguished businesses in the USA, Canada, Australia and worldwide. Secure cloud, measured by data.</p>
       </motion.div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" style={{ perspective: 1000 }}>

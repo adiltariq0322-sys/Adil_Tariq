@@ -12,6 +12,7 @@ const Footer = memo(() => (
         className="font-heading font-bold text-lg neon-text"
       >
         Xavan Solutions
+        <span className="block mt-1 text-[10px] sm:text-xs font-body font-normal text-muted-foreground">AI systems for distinguished businesses — secure cloud, measured by data.</span>
       </motion.p>
 
       <div className="flex items-center gap-3 sm:gap-4">

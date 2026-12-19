@@ -34,7 +34,7 @@ const Hero = memo(() => {
             >
               <span className="h-px w-8 bg-secondary" />
               <p className="text-xs sm:text-sm font-heading font-semibold text-secondary">
-                Xavan Solutions — a bespoke growth studio for distinguished brands
+                Xavan Solutions — a growing AI agency for distinguished brands
               </p>
             </motion.div>
 
@@ -53,7 +53,7 @@ const Hero = memo(() => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.45, duration: 0.55 }}
             >
-              Xavan Solutions is a bespoke growth studio based in Lahore, serving select clients across the USA, Canada and Australia. We craft the signature website, AI receptionist and follow-up system that turn searches into calls and calls into bookings — for clinics, restaurants, real estate and auto brands. Pricing is published with complete transparency, and every engagement begins with a private consultation and a tailored demo.
+              AI systems for distinguished businesses — built on secure cloud, measured by data. Our team crafts the core systems that turn searches into calls and calls into bookings: AI receptionists and chat agents, signature websites, and follow-up automation for clinics, restaurants, real estate and auto brands across the USA, Canada and Australia. Pricing is published with complete transparency, and every engagement begins with a private consultation and a tailored demo.
             </motion.p>
 
             <motion.div
@@ -97,7 +97,7 @@ const Hero = memo(() => {
               {[
                 ["Published pricing", "No hidden numbers"],
                 ["Tailored demo", "Crafted for your brand"],
-                ["Based in Lahore", "Serving US, CA, AU"],
+                ["Agency team", "Design, build & support"],
               ].map(([label, value]) => (
                 <div key={label}>
                   <p className="text-xs text-muted-foreground">{label}</p>
@@ -127,7 +127,7 @@ const Hero = memo(() => {
               />
             </div>
             <div className="relative mt-3 sm:mt-0 sm:absolute sm:left-3 sm:bottom-3 border border-border bg-background/95 px-4 py-2.5 shadow-elegant backdrop-blur-sm">
-              <p className="text-xs text-muted-foreground">Current status</p>
+              <p className="text-xs text-muted-foreground">Adil Tariq · Founder</p>
               <p className="mt-1 flex items-center gap-2 text-xs sm:text-sm font-heading font-medium text-foreground">
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
                 Now taking on new clients

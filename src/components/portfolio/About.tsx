@@ -31,7 +31,7 @@ const About = memo(() => (
       >
         <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald mb-3 font-body">About Xavan Solutions</p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold neon-text shimmer-text">
-          The bespoke growth studio distinguished brands choose
+          A growing AI agency, built around a team
         </h2>
       </motion.div>
 
@@ -68,19 +68,21 @@ const About = memo(() => (
           className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed space-y-4"
         >
           <p>
-            <span className="text-foreground font-semibold">Xavan Solutions</span> is an AI agency based in Lahore, Pakistan. We build AI agents,
-            business websites and automation for distinguished brands — clinics, restaurants, real estate agencies and auto businesses in Lahore,
-            Dubai and worldwide.
+            <span className="text-foreground font-semibold">Xavan Solutions</span> is a growing AI agency based in Lahore, Pakistan, founded and led by
+            Adil Tariq. Our team works across design, build, automation and support — so every engagement is delivered as an agency,
+            not as a one-person project.
           </p>
           <p>
-            We don't sell technology. We sell outcomes:{" "}
-            <span className="text-neon-emerald">more calls, more bookings, more customers</span>. Every project starts with a free working
-            demo — you see the result before you pay anything.
+            Our core services are AI receptionists and chat agents, business websites, and automation. We don't sell technology for its
+            own sake; we build for outcomes:{" "}
+            <span className="text-neon-emerald">more calls, more bookings, more customers</span> — AI systems for distinguished businesses,
+            built on secure cloud and measured by data.
           </p>
           <p>
-            Our work is already live: a Next.js storefront for EverShine, a scroll-cinematic villa website, and a website for Azeem
-            Inspiration Institute — plus AI receptionists and WhatsApp agents built for{" "}
-            <span className="text-neon-emerald">real businesses</span>.
+            As the agency grows, so does the work behind it: a Next.js storefront for EverShine, a scroll-cinematic villa website, and a
+            website for Azeem Inspiration Institute are already live — alongside AI receptionists and WhatsApp agents built for{" "}
+            <span className="text-neon-emerald">real businesses</span>. Every project starts with a working demo, so you judge the result
+            before you commit.
           </p>
         </motion.div>
       </div>
@@ -110,7 +112,8 @@ const About = memo(() => (
         transition={{ duration: 0.5 }}
         className="glass-card p-5 sm:p-8 mb-6 sm:mb-8"
       >
-        <p className="text-xs tracking-[0.3em] uppercase text-neon-emerald mb-5 font-body">Credentials</p>
+        <p className="text-xs tracking-[0.3em] uppercase text-neon-emerald mb-2 font-body">Founder Credentials</p>
+        <p className="text-sm text-muted-foreground mb-5">Held by founder Adil Tariq — the cloud and data grounding behind how our team builds and measures every system.</p>
         <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
           <div className="flex gap-4">
             <div className="shrink-0 w-12 h-12 rounded-full neon-border flex items-center justify-center">

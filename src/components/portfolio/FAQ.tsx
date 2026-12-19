@@ -4,11 +4,15 @@ import { memo } from "react";
 export const faqs = [
   {
     q: "What is Xavan Solutions?",
-    a: "Xavan Solutions is an AI agency based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide (remote). We build AI agents, business websites and business automation.",
+    a: "Xavan Solutions is a growing AI agency based in Lahore, Pakistan, founded and led by Adil Tariq. Our team builds AI systems for distinguished businesses — built on secure cloud, measured by data — serving the USA, Canada, Australia and worldwide (remote).",
   },
   {
     q: "What services does Xavan Solutions offer?",
-    a: "AI voice receptionists, RAG chatbots and WhatsApp agents, business websites and online stores, Flutter mobile apps, workflow automation, SEO and UGC video ads.",
+    a: "Our core services are AI voice receptionists and chat agents, business websites, and business automation. Around that core we also deliver local and AI SEO, Flutter mobile apps, integrations and UGC video ads.",
+  },
+  {
+    q: "Who will work on my project?",
+    a: "An agency team, not a lone freelancer. Xavan Solutions is founded and led by Adil Tariq, and our team works across design, build, automation and support, so your project has cover from first demo to launch and beyond.",
   },
   {
     q: "What is a RAG chatbot and how can it help my business?",

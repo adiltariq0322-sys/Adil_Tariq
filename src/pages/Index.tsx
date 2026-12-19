@@ -48,7 +48,7 @@ const Index = () => {
     if (desc)
       desc.setAttribute(
         "content",
-        "Xavan Solutions builds business websites, Flutter mobile apps, RAG chatbots, AI voice agents, WhatsApp AI receptionists and n8n automations for global clients. Free quote in 24h."
+        "Xavan Solutions is a growing AI agency. Our team builds AI receptionists and chat agents, business websites and automation for distinguished businesses — secure cloud, measured by data."
       );
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl)
@@ -65,15 +65,15 @@ const Index = () => {
 
       <>
         <SectionDivider />
+        <SectionReveal variant="scale">
+          <Services />
+        </SectionReveal>
+
+        <SectionDivider />
         <SectionReveal variant="blur">
           <ParallaxSection speed={0.15}>
             <About />
           </ParallaxSection>
-        </SectionReveal>
-
-        <SectionDivider />
-        <SectionReveal variant="scale">
-          <Services />
         </SectionReveal>
 
         <SectionDivider />

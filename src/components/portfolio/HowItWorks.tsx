@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 import { SearchCheck, MonitorPlay, Rocket, TrendingUp, ArrowRight } from "lucide-react";
 
 const steps = [
-  { icon: SearchCheck, title: "1. We find the leak", desc: "A short call about your business: where are customers finding you, where are calls or enquiries getting lost? One problem first, not a sales pitch for everything." },
-  { icon: MonitorPlay, title: "2. You see a free demo", desc: "We craft a bespoke working demo for your brand — receptionist, website or follow-up flow — so you judge the result before you pay anything." },
-  { icon: Rocket, title: "3. We launch it for you", desc: "Signature done-for-you delivery: setup, training on your prices and policies, and go-live. You keep running your business; the system answers, books and follows up." },
-  { icon: TrendingUp, title: "4. You watch it work", desc: "Calls answered, bookings taken, enquiries followed up — with transparent published pricing and no long lock-in. An elevated presence, measured by results." },
+  { icon: SearchCheck, title: "1. We find the leak", desc: "A short call with our team about your business: where are customers finding you, where are calls or enquiries getting lost? One problem first, not a sales pitch for everything." },
+  { icon: MonitorPlay, title: "2. You see a free demo", desc: "Our team crafts a bespoke working demo for your brand — receptionist, website or follow-up flow — so you judge the result before you pay anything." },
+  { icon: Rocket, title: "3. We launch it for you", desc: "Signature done-for-you agency delivery: design, build, training on your prices and policies, secure cloud launch and ongoing support. You keep running your business; the system answers, books and follows up." },
+  { icon: TrendingUp, title: "4. You watch it work", desc: "Calls answered, bookings taken, enquiries followed up — measured by data, with transparent published pricing and no long lock-in. An elevated presence, judged by results." },
 ];
 
 const prices = [
@@ -21,7 +21,7 @@ const HowItWorks = memo(() => (
       <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }} className="text-center mb-12 sm:mb-16">
         <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">How It Works</p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">A refined process, tailored to your brand</h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">You lead the business. We craft and run the elevated system that brings customers in — and you see it working before any commitment.</p>
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">You lead the business. Our team crafts, launches and supports the elevated system that brings customers in — and you see it working before any commitment.</p>
       </motion.div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-14 sm:mb-20">

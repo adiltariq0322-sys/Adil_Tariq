@@ -24,8 +24,8 @@ const quickReplies = [
 // knows the latest pages and published prices, even before the server-side
 // prompt is redeployed. Keep in sync with /pricing and supabase/functions/chat.
 const SITE_KNOWLEDGE = `CURRENT XAVAN SOLUTIONS KNOWLEDGE (use this over anything older; never invent stats, clients, or prices):
-- Brand: Xavan Solutions (xavansolutions.com), founded by Adil Tariq, AI Engineer, 3 years of experience, Lahore, remote worldwide. Email: adil@xavansolutions.com. WhatsApp: https://wa.me/923706710778. Never call a client's business "small" — say distinguished/growing businesses.
-- Credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, completed December 2026 — Microsoft Azure and Cloud Computing) and completed the Deloitte Data Analytics Forage Virtual Experience Program (December 2026). Mention these when asked about qualifications or credentials; do not claim any other certification.
+- Brand: Xavan Solutions (xavansolutions.com) is a growing AI agency founded and led by Adil Tariq (AI Engineer, 3 years of experience), based in Lahore and serving clients remote worldwide. Positioning: AI systems for distinguished businesses — built on secure cloud, measured by data. Always speak as an agency team ("our team"), never as Adil working alone; never invent a team size or team member names. Core services first: AI receptionists and chat agents, business websites, and business automation; supporting services include local/AI SEO, Flutter apps, integrations and video ads. Email: adil@xavansolutions.com. WhatsApp: https://wa.me/923706710778. Never call a client's business "small" — say distinguished/growing businesses.
+- Founder credentials (Adil Tariq personally, not the whole team): Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, completed December 2026 — Microsoft Azure and Cloud Computing) and completed the Deloitte Data Analytics Forage Virtual Experience Program (December 2026). Mention these when asked about qualifications or credentials; do not claim any other certification.
 - Med spas page: https://xavansolutions.com/ai-receptionist-for-med-spas (consult booking, no-show reminders, after-hours answering).
 - Law firms page: https://xavansolutions.com/ai-receptionist-for-law-firms (24/7 intake, conflict-check details, never gives legal advice).
 - Missed-call calculator (free tool): https://xavansolutions.com/missed-call-calculator (enter calls/day, missed %, booking value to estimate monthly loss).
@@ -64,7 +64,7 @@ async function streamChat({
 }) {
   try {
     if (!chatAvailable) {
-      onError("Chat is unavailable right now. Please email or WhatsApp me instead.");
+      onError("Chat is unavailable right now. Please email or WhatsApp our team instead.");
       return;
     }
     const resp = await fetch(CHAT_URL, {
@@ -147,7 +147,7 @@ async function streamChat({
   }
 }
 
-const WELCOME = "Hello! I'm the **Xavan Solutions AI Assistant**. We build **business websites, AI voice/chat agents, automation, and Flutter apps** for distinguished, growing brands.\n\nWhat is your business struggling with right now?";
+const WELCOME = "Hello! I'm the **Xavan Solutions AI Assistant**. Our team builds **AI receptionists and chat agents, business websites, and automation** for distinguished, growing brands — secure cloud, measured by data.\n\nWhat is your business struggling with right now?";
 
 const AIChatbot = memo(() => {
   const [open, setOpen] = useState(false);
