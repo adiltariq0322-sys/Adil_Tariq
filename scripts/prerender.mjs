@@ -199,6 +199,63 @@ written.push(renderPage({
   },
 }));
 
+
+// Trust pages (2026-12-20 competitor study): live demo, named integrations,
+// Spanish bilingual, labelled case studies. Snapshots mirror
+// src/pages/TrustPages.tsx. Sample demo labelled SAMPLE, never a client;
+// Spanish voice tested before go-live; no invented numbers or logos.
+written.push(renderPage({
+  path: "/demo",
+  title: "AI Receptionist Demo — Try the Sample Before You Buy | Xavan Solutions",
+  description: "Try a clearly labelled sample restaurant booking assistant, run the missed-call calculator with your own numbers, and hear how an AI receptionist answers and books — before you pay anything.",
+  snapshot:
+    `<h1>AI receptionist demo: hear it before you commit</h1>` +
+    `<p>Try the sample booking assistant, run your own numbers through the missed-call calculator, and read exactly how a call flows — then book a private consultation and our team builds the same demo on your own menu, services and booking rules.</p>` +
+    `<h2>Sample demo — restaurant booking assistant</h2><p>This is a SAMPLE demo for a fictional restaurant — not a real client, and no real bookings are taken. It shows the conversation your guests would have: greeting, table size, date and time, name and phone, confirmation. <a href="/demo/restaurant/index.html" target="_blank" rel="noopener noreferrer">Open the sample demo</a>.</p>` +
+    `<h2>How an AI receptionist call flows</h2><ul><li>Every call answered, evenings and weekends included, with AI disclosure.</li><li>Booked into your calendar with a caller confirmation (Standard $997 setup + $349/month).</li><li>Questions answered from your own hours, prices and policies.</li><li>Urgent or unusual calls flagged and handed to your team with the full summary.</li></ul>` +
+    `<p>A live voice demo configured with your own greeting is arranged on your private consultation. Starter is $497 setup + $199/month — full numbers on the <a href="/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>.</p>` +
+    `<h2>Run your own numbers first</h2><p>The <a href="/missed-call-calculator" target="_blank" rel="noopener noreferrer">missed-call calculator</a> estimates what unanswered calls cost you each month, from your own numbers. No email needed, estimate labelled.</p>` +
+    `<p><a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/integrations" target="_blank" rel="noopener noreferrer">Integrations</a> · <a href="/case-studies" target="_blank" rel="noopener noreferrer">Case studies</a></p>`,
+}));
+written.push(renderPage({
+  path: "/integrations",
+  title: "Integrations — WhatsApp, Google Calendar, n8n, Zapier & More | Xavan Solutions",
+  description: "Named integrations for Xavan AI receptionists and chat agents: WhatsApp, website chat, Google Calendar booking, and automation through n8n, Make and Zapier — confirmed for your stack before quoting.",
+  snapshot:
+    `<h1>Integrations: where your bookings and enquiries land</h1>` +
+    `<p>These are the tools our team actually builds on, named plainly. Anything not listed is confirmed for your exact stack on a private consultation before we quote.</p>` +
+    `<h2>Channels your customers already use</h2><ul><li><strong>WhatsApp</strong> — instant replies, bookings and follow-up from your own prices and policies ($750 setup + $99/month).</li><li><strong>Website chat</strong> — the same trained agent on your existing website, no rebuild needed.</li><li><strong>Phone calls</strong> — AI voice receptionist on your existing number via forwarding, or a dedicated number.</li><li><strong>Missed-call text-back</strong> — unanswered callers texted within seconds ($99-$149/month).</li></ul>` +
+    `<h2>Booking and records</h2><ul><li><strong>Google Calendar</strong> — live availability and booking on the Standard plan ($997 setup + $349/month), reminders against no-shows.</li><li><strong>Your CRM, through automation</strong> — Pro plan ($1,500 setup + $549/month); where your CRM offers an API or webhook, connected through the automation layer and confirmed with you first.</li><li><strong>n8n, Make and Zapier</strong> — visible workflows for lead follow-up, confirmations, review requests and hand-offs between your tools.</li><li><strong>Email and team alerts</strong> — every booking and urgent flag with the full summary.</li></ul>` +
+    `<h2>What we will not claim</h2><p>No partner logos we have not earned, and no named integration listed until verified against your exact account and plan. Full pricing on the <a href="/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>.</p>` +
+    `<p><a href="/demo" target="_blank" rel="noopener noreferrer">Try the sample demo</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a></p>`,
+}));
+written.push(renderPage({
+  path: "/bilingual-ai-receptionist",
+  title: "Bilingual AI Receptionist — English & Spanish | Xavan Solutions",
+  description: "An AI receptionist and chat agent that serves your customers in English and Spanish: language matched from the first message, bookings confirmed in the caller's language, summaries for your team in English.",
+  snapshot:
+    `<h1>Bilingual AI receptionist for English and Spanish callers</h1>` +
+    `<p>A caller who prefers Spanish and reaches an English-only front desk often hangs up and books elsewhere. Your AI receptionist and chat agent can meet that caller in their own language, from the first hello to the confirmation.</p>` +
+    `<h2>How the bilingual flow works</h2><ul><li>Language matched from the first message — greeting, questions, booking and confirmation in English or Spanish.</li><li>Confirmations and reminders sent in the language the customer used.</li><li>Booking summaries and urgent flags arrive for your team in English.</li><li>Sensitive or urgent conversations handed to your team; the agent discloses it is an AI assistant.</li></ul>` +
+    `<h2>Honest limits, stated plainly</h2><p>This is AI language support, not a native-speaker hire. Spanish voice is configured on your own greeting, services and booking scripts and tested with you before go-live — you approve the exact voice first. Chat in English and Spanish is available from day one.</p>` +
+    `<p>Same published pricing: AI receptionist from $497 setup + $199/month, chatbot and WhatsApp agent $750 setup + $99/month — <a href="/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>. Try the <a href="/demo" target="_blank" rel="noopener noreferrer">sample demo</a> first.</p>`,
+}));
+written.push(renderPage({
+  path: "/case-studies",
+  title: "Case Studies — Real Work, Labelled Honestly | Xavan Solutions",
+  description: "Real Xavan Solutions work with honest labels: a live smart school system, the EverShine e-commerce store, and portfolio video work for 360 ArkiDesign. No invented numbers.",
+  snapshot:
+    `<h1>Case studies: real work, no invented numbers</h1>` +
+    `<p>Every engagement below is real and named with permission. Where a number is not measured or client-reported, we do not print one. Sample demos are labelled SAMPLE and are never presented as clients.</p>` +
+    `<h2>Azeem Inspiration Institute — smart school system + institute website</h2><p>A live school management system running admissions, attendance and fees, with a parent dashboard opened by school, guardian mobile, roll number and password — no app to install. Owner and principal views kept separate. <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p>` +
+    `<blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute</p></blockquote>` +
+    `<h2>EverShine — e-commerce store</h2><p>A complete online store: product pages, offers and bundles, cart and cash-on-delivery checkout, automatic order confirmation emails, customer chat assistant, ongoing updates and support. <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p>` +
+    `<blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine, evershines.shop</p></blockquote>` +
+    `<h2>360 ArkiDesign — video work by Xavan Solutions</h2><p>Portfolio video work for an architecture and interior practice led by Ar. Raza Usman. Video engagement only — their website was not built by our team, so we claim the film work and nothing beyond it.</p>` +
+    `<blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote>` +
+    `<p><a href="/demo" target="_blank" rel="noopener noreferrer">Try the sample demo</a> · <a href="/integrations" target="_blank" rel="noopener noreferrer">Integrations</a> · <a href="/pricing" target="_blank" rel="noopener noreferrer">Published pricing</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a></p>`,
+}));
+
 // Service landing pages (2026-12-17 keyword research). Content comes
 // from the same JSON the React page renders, so static snapshot, meta
 // and schema can never drift from the live page.
@@ -296,7 +353,7 @@ posts.forEach((p, i) => {
 const homePath = join(dist, "index.html");
 const homeHtml = readFileSync(homePath, "utf8");
 if (!homeHtml.includes("</noscript>")) throw new Error("prerender: homepage noscript not found");
-const homeBlogLinks = `<p><a href="/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="/local-seo" target="_blank" rel="noopener noreferrer">Local SEO</a> · <a href="/ai-seo" target="_blank" rel="noopener noreferrer">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a> · <a href="/missed-call-calculator" target="_blank" rel="noopener noreferrer">Missed call calculator</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></li>`).join("")}</ul>`;
+const homeBlogLinks = `<p><a href="/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="/local-seo" target="_blank" rel="noopener noreferrer">Local SEO</a> · <a href="/ai-seo" target="_blank" rel="noopener noreferrer">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a> · <a href="/missed-call-calculator" target="_blank" rel="noopener noreferrer">Missed call calculator</a> · <a href="/demo" target="_blank" rel="noopener noreferrer">Live demo</a> · <a href="/integrations" target="_blank" rel="noopener noreferrer">Integrations</a> · <a href="/bilingual-ai-receptionist" target="_blank" rel="noopener noreferrer">Bilingual AI receptionist</a> · <a href="/case-studies" target="_blank" rel="noopener noreferrer">Case studies</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></li>`).join("")}</ul>`;
 // Homepage static snapshot inside #root (same pattern as other routes):
 // crawlers get a real single h1 + intro + internal links without JS;
 // React replaces it on load.
@@ -316,6 +373,10 @@ const sitemapUrls = [
   { loc: `${SITE}/pricing`, lastmod: "2026-12-18", changefreq: "monthly", priority: "0.9" },
   { loc: `${SITE}/blog`, lastmod: latestPostDate, changefreq: "weekly", priority: "0.9" },
   { loc: `${SITE}/missed-call-calculator`, lastmod: "2026-12-19", changefreq: "monthly", priority: "0.8" },
+  { loc: `${SITE}/demo`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.9" },
+  { loc: `${SITE}/integrations`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
+  { loc: `${SITE}/bilingual-ai-receptionist`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
+  { loc: `${SITE}/case-studies`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
   ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: ["ai-seo", "ai-receptionist-for-small-business"].includes(p.slug) ? "2026-12-20" : "2026-12-19", changefreq: "monthly", priority: "0.8" })),
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date, changefreq: "monthly", priority: "0.7" })),
 ];

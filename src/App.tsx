@@ -18,6 +18,10 @@ const Quote = lazy(() => import("./pages/Quote.tsx"));
 const ServicePage = lazy(() => import("./pages/ServicePage.tsx"));
 const Pricing = lazy(() => import("./pages/Pricing.tsx"));
 const MissedCallCalculator = lazy(() => import("./pages/MissedCallCalculator.tsx"));
+const DemoPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ default: m.DemoPage })));
+const IntegrationsPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ default: m.IntegrationsPage })));
+const BilingualPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ default: m.BilingualPage })));
+const CaseStudiesPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ default: m.CaseStudiesPage })));
 // Toasters are not needed for first paint; load after the page.
 const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
 const Sonner = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
@@ -184,6 +188,10 @@ const App = () => (
               <Route path="/quote" element={<Quote />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/missed-call-calculator" element={<MissedCallCalculator />} />
+              <Route path="/demo" element={<DemoPage />} />
+              <Route path="/integrations" element={<IntegrationsPage />} />
+              <Route path="/bilingual-ai-receptionist" element={<BilingualPage />} />
+              <Route path="/case-studies" element={<CaseStudiesPage />} />
               {SERVICE_SLUGS.map((slug) => (
                 <Route key={slug} path={`/${slug}`} element={<ServicePage slug={slug} />} />
               ))}

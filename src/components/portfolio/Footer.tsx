@@ -67,6 +67,10 @@ const Footer = memo(() => (
         ["AI receptionist for med spas", "/ai-receptionist-for-med-spas"],
         ["AI receptionist for law firms", "/ai-receptionist-for-law-firms"],
         ["Missed call calculator", "/missed-call-calculator"],
+        ["Live demo", "/demo"],
+        ["Integrations", "/integrations"],
+        ["Bilingual AI receptionist", "/bilingual-ai-receptionist"],
+        ["Case studies", "/case-studies"],
         ["Pricing", "/pricing"],
       ].map(([label, href]) => (
         <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
