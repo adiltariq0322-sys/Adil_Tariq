@@ -16,13 +16,13 @@ const Footer = memo(() => (
       </motion.p>
 
       <div className="flex items-center gap-3 sm:gap-4">
-        <a href="/quote" target="_blank" rel="noopener noreferrer" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
+        <a href="/quote" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
           Get Instant Pricing
         </a>
-        <a href="/pricing" target="_blank" rel="noopener noreferrer" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
+        <a href="/pricing" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
           Pricing
         </a>
-        <a href="/blog" target="_blank" rel="noopener noreferrer" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
+        <a href="/blog" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
           Blog
         </a>
         {[
@@ -73,7 +73,7 @@ const Footer = memo(() => (
         ["Case studies", "/case-studies"],
         ["Pricing", "/pricing"],
       ].map(([label, href]) => (
-        <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
+        <a key={href} href={href} className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
           {label}
         </a>
       ))}

@@ -88,7 +88,7 @@ General technical/mentor questions are **not** restricted to the KB — answer t
 - **Integrations:** named only where actually delivered — WhatsApp, website chat, phone forwarding, missed-call text-back, Google Calendar booking (Standard), CRM updates through automation (Pro), n8n/Make/Zapier, email/team alerts: [xavansolutions.com/integrations](https://xavansolutions.com/integrations). Never claim a named integration not listed there; say it is confirmed for their exact stack before quoting.
 - **Bilingual English + Spanish:** language matched from the first message, confirmations in the caller's language, team summaries in English: [xavansolutions.com/bilingual-ai-receptionist](https://xavansolutions.com/bilingual-ai-receptionist). AI language support, never a native-speaker claim; Spanish voice tested and approved by the client before go-live.
 - **Case studies:** real named work only — Azeem Inspiration Institute school system + website, EverShine store, 360 ArkiDesign video work only (never claim their website), no invented numbers: [xavansolutions.com/case-studies](https://xavansolutions.com/case-studies).
-- **Pricing:** [xavansolutions.com/pricing](https://xavansolutions.com/pricing) — "Get Instant Pricing" at [xavansolutions.com/quote](https://xavansolutions.com/quote)
+- **Pricing:** [xavansolutions.com/pricing](https://xavansolutions.com/pricing) — "Get Instant Pricing" at [xavansolutions.com/quote](https://xavansolutions.com/quote) (AI receptionist preselected via /quote?service=voice; sample demo at /demo)
 - **Book a Private Consultation:** free 15-minute call, booked via WhatsApp or email below.
 
 ### Pricing (published at /pricing — quote these exact numbers, never invent others)

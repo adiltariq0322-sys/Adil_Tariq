@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -36,8 +36,10 @@ const formatPrice = (setupFrom: number, monthlyFrom: number) => {
 };
 
 const Quote = () => {
-  const [serviceId, setServiceId] = useState("website");
-  const [tierId, setTierId] = useState("basic");
+  const [searchParams] = useSearchParams();
+  const requested = QUOTE_SERVICES.find((s) => s.id === searchParams.get("service"));
+  const [serviceId, setServiceId] = useState(requested?.id ?? "website");
+  const [tierId, setTierId] = useState(requested?.tiers[0].id ?? "basic");
 
   useEffect(() => {
     document.title = "Get Instant Pricing — Websites, AI Agents & Automation | Xavan Solutions";
@@ -143,7 +145,7 @@ const Quote = () => {
               15-minute call, never fixed by email.
             </p>
             <p className="mt-3 text-sm">
-              <Link to="/pricing" target="_blank" rel="noopener noreferrer" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
+              <Link to="/pricing" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
                 See all prices
               </Link>
             </p>
@@ -278,6 +280,15 @@ const Quote = () => {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
+            {(service.id === "voice" || service.id === "chatbot") && (
+              <p className="text-sm mt-5">
+                Prefer proof before price?{" "}
+                <Link to="/demo" className="font-heading font-semibold text-secondary underline underline-offset-4 hover:opacity-80">
+                  Try the sample demo first
+                </Link>
+                .
+              </p>
+            )}
             <p className="text-xs text-muted-foreground mt-4">
               Starting price only. The final price is confirmed live on the
               call, after we understand your business. You get the price in writing after the call — no obligation.

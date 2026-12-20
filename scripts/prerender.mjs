@@ -110,31 +110,31 @@ written.push(renderPage({
   path: "/quote",
   title: "Get Instant Pricing — Websites, AI Agents & Automation | Xavan Solutions",
   description: "Instant pricing for business websites, AI voice receptionists, chatbots and automation for small businesses in the USA, Canada, Australia and worldwide. Free 15-minute call.",
-  snapshot: `<h1>Get Instant Pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for small businesses in the USA, Canada, Australia and worldwide. See instant pricing, then book a free 15-minute call.</p><p><a href="/pricing" target="_blank" rel="noopener noreferrer">See all prices</a> · <a href="/" target="_blank" rel="noopener noreferrer">Home</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p>`,
+  snapshot: `<h1>Get Instant Pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for small businesses in the USA, Canada, Australia and worldwide. See instant pricing, then book a free 15-minute call.</p><p><a href="/pricing">See all prices</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/blog",
   title: "Blog — AI, automation & practical guides | Xavan Solutions",
   description: "Practical guides on AI chatbots, voice receptionists, WhatsApp agents and business automation for small businesses.",
-  snapshot: `<h1>Blog — AI, automation &amp; practical guides</h1><ul>${posts.map((p) => `<li><a href="/blog/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a> — ${esc(p.excerpt)}</li>`).join("")}</ul>`,
+  snapshot: `<h1>Blog — AI, automation &amp; practical guides</h1><ul>${posts.map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a> — ${esc(p.excerpt)}</li>`).join("")}</ul>`,
 }));
 written.push(renderPage({
   path: "/adilgpt",
   title: "AdilGPT — Production-Ready AI Assistant | Xavan Solutions",
   description: "AdilGPT is a production-ready AI assistant case study by Adil Tariq (Xavan Solutions) — RAG chatbots and AI agents for small businesses.",
-  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>A production-ready AI assistant case study. RAG chatbots and AI agents built for small businesses in the USA, Canada, Australia and worldwide.</p><p><a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p>`,
+  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>A production-ready AI assistant case study. RAG chatbots and AI agents built for small businesses in the USA, Canada, Australia and worldwide.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/ai-skin-specialist",
   title: "AI Skin Specialist — Voice, Image & Video Consultation | Xavan Solutions",
   description: "AI Skin Specialist case study: voice, image and video skin consultation built by Adil Tariq (Xavan Solutions).",
-  snapshot: `<h1>AI Skin Specialist — Voice, Image &amp; Video Consultation</h1><p>An AI consultation case study using voice, image and video.</p><p><a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p>`,
+  snapshot: `<h1>AI Skin Specialist — Voice, Image &amp; Video Consultation</h1><p>An AI consultation case study using voice, image and video.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/noir-pantry",
   title: "Noir Pantry — AI Shopping Agent Case Study | Xavan Solutions",
   description: "Noir Pantry case study: an AI shopping agent built by Adil Tariq (Xavan Solutions) for small-business e-commerce.",
-  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for small-business e-commerce.</p><p><a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p>`,
+  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for small-business e-commerce.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
 }));
 
 
@@ -175,7 +175,7 @@ written.push(renderPage({
     `<blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote>` +
     `<blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote>` +
     `<blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote>` +
-    `<p><a href="/quote" target="_blank" rel="noopener noreferrer">Get instant pricing</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a> · <a href="/" target="_blank" rel="noopener noreferrer">Home</a></p>`,
+    `<p><a href="/quote">Get instant pricing</a> · <a href="/ai-receptionist-vs-answering-service">AI receptionist vs answering service</a> · <a href="/">Home</a></p>`,
   jsonLd: {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -201,12 +201,12 @@ written.push(renderPage({
     `<h1>Missed call calculator: what unanswered calls cost you</h1>` +
     `<p>Every unanswered call is a customer deciding between you and the next name on the list. Enter your calls per day, how many go unanswered, what a booking is worth, and the share of missed callers who would have booked — the tool estimates the revenue at risk each month. No email needed.</p>` +
     `<h2>How the estimate works</h2><p>Calls per day x missed-call percentage x 30 days = missed calls per month, multiplied by the share who would have booked and by your average job value. It is an estimate from your own numbers, not a guarantee: your real figure depends on callbacks and online bookings.</p>` +
-    `<h2>Compare it with the fix</h2><p>AI receptionist from $497 setup + $199/month; missed-call text-back $99-$149/month. Full numbers on the <a href="/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>.</p>` +
+    `<h2>Compare it with the fix</h2><p>AI receptionist from $497 setup + $199/month; missed-call text-back $99-$149/month. Full numbers on the <a href="/pricing">pricing page</a>.</p>` +
     `<h2>Common questions</h2>` +
     `<h3>Is this my exact loss?</h3><p>No. It is an estimate built from your own numbers, meant to size the problem before you spend anything.</p>` +
     `<h3>What counts as a missed call?</h3><p>Any call nobody answers in time: busy front desk, lunch break, after hours, weekends, or a second call while the first is still going.</p>` +
     `<h3>How do I stop losing these calls?</h3><p>An AI receptionist that answers and books every call, plus missed-call text-back that texts unanswered callers within seconds.</p>` +
-    `<p><a href="/ai-receptionist-for-med-spas" target="_blank" rel="noopener noreferrer">AI receptionist for med spas</a> · <a href="/ai-receptionist-for-law-firms" target="_blank" rel="noopener noreferrer">AI receptionist for law firms</a> · <a href="/missed-call-text-back" target="_blank" rel="noopener noreferrer">Missed call text back</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a></p>`,
+    `<p><a href="/ai-receptionist-for-med-spas">AI receptionist for med spas</a> · <a href="/ai-receptionist-for-law-firms">AI receptionist for law firms</a> · <a href="/missed-call-text-back">Missed call text back</a> · <a href="/quote">Get Instant Pricing</a></p>`,
   jsonLd: {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -231,11 +231,11 @@ written.push(renderPage({
   snapshot:
     `<h1>AI receptionist demo: hear it before you commit</h1>` +
     `<p>Try the sample booking assistant, run your own numbers through the missed-call calculator, and read exactly how a call flows — then book a private consultation and our team builds the same demo on your own menu, services and booking rules.</p>` +
-    `<h2>Sample demo — restaurant booking assistant</h2><p>This is a SAMPLE demo for a fictional restaurant — not a real client, and no real bookings are taken. It shows the conversation your guests would have: greeting, table size, date and time, name and phone, confirmation. <a href="/demo/restaurant/index.html" target="_blank" rel="noopener noreferrer">Open the sample demo</a>.</p>` +
+    `<h2>Sample demo — restaurant booking assistant</h2><p>This is a SAMPLE demo for a fictional restaurant — not a real client, and no real bookings are taken. It shows the conversation your guests would have: greeting, table size, date and time, name and phone, confirmation. <a href="/demo/restaurant/index.html">Open the sample demo</a>.</p>` +
     `<h2>How an AI receptionist call flows</h2><ul><li>Every call answered, evenings and weekends included, with AI disclosure.</li><li>Booked into your calendar with a caller confirmation (Standard $997 setup + $349/month).</li><li>Questions answered from your own hours, prices and policies.</li><li>Urgent or unusual calls flagged and handed to your team with the full summary.</li></ul>` +
-    `<p>A live voice demo configured with your own greeting is arranged on your private consultation. Starter is $497 setup + $199/month — full numbers on the <a href="/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>.</p>` +
-    `<h2>Run your own numbers first</h2><p>The <a href="/missed-call-calculator" target="_blank" rel="noopener noreferrer">missed-call calculator</a> estimates what unanswered calls cost you each month, from your own numbers. No email needed, estimate labelled.</p>` +
-    `<p><a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/integrations" target="_blank" rel="noopener noreferrer">Integrations</a> · <a href="/case-studies" target="_blank" rel="noopener noreferrer">Case studies</a></p>`,
+    `<p>A live voice demo configured with your own greeting is arranged on your private consultation. Starter is $497 setup + $199/month — full numbers on the <a href="/pricing">pricing page</a>.</p>` +
+    `<h2>Run your own numbers first</h2><p>The <a href="/missed-call-calculator">missed-call calculator</a> estimates what unanswered calls cost you each month, from your own numbers. No email needed, estimate labelled.</p>` +
+    `<p><a href="/quote">Get Instant Pricing</a> · <a href="/integrations">Integrations</a> · <a href="/case-studies">Case studies</a></p>`,
 }));
 written.push(renderPage({
   path: "/integrations",
@@ -246,8 +246,8 @@ written.push(renderPage({
     `<p>These are the tools our team actually builds on, named plainly. Anything not listed is confirmed for your exact stack on a private consultation before we quote.</p>` +
     `<h2>Channels your customers already use</h2><ul><li><strong>WhatsApp</strong> — instant replies, bookings and follow-up from your own prices and policies ($750 setup + $99/month).</li><li><strong>Website chat</strong> — the same trained agent on your existing website, no rebuild needed.</li><li><strong>Phone calls</strong> — AI voice receptionist on your existing number via forwarding, or a dedicated number.</li><li><strong>Missed-call text-back</strong> — unanswered callers texted within seconds ($99-$149/month).</li></ul>` +
     `<h2>Booking and records</h2><ul><li><strong>Google Calendar</strong> — live availability and booking on the Standard plan ($997 setup + $349/month), reminders against no-shows.</li><li><strong>Your CRM, through automation</strong> — Pro plan ($1,500 setup + $549/month); where your CRM offers an API or webhook, connected through the automation layer and confirmed with you first.</li><li><strong>n8n, Make and Zapier</strong> — visible workflows for lead follow-up, confirmations, review requests and hand-offs between your tools.</li><li><strong>Email and team alerts</strong> — every booking and urgent flag with the full summary.</li></ul>` +
-    `<h2>What we will not claim</h2><p>No partner logos we have not earned, and no named integration listed until verified against your exact account and plan. Full pricing on the <a href="/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>.</p>` +
-    `<p><a href="/demo" target="_blank" rel="noopener noreferrer">Try the sample demo</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a></p>`,
+    `<h2>What we will not claim</h2><p>No partner logos we have not earned, and no named integration listed until verified against your exact account and plan. Full pricing on the <a href="/pricing">pricing page</a>.</p>` +
+    `<p><a href="/demo">Try the sample demo</a> · <a href="/quote">Get Instant Pricing</a></p>`,
 }));
 written.push(renderPage({
   path: "/bilingual-ai-receptionist",
@@ -258,7 +258,7 @@ written.push(renderPage({
     `<p>A caller who prefers Spanish and reaches an English-only front desk often hangs up and books elsewhere. Your AI receptionist and chat agent can meet that caller in their own language, from the first hello to the confirmation.</p>` +
     `<h2>How the bilingual flow works</h2><ul><li>Language matched from the first message — greeting, questions, booking and confirmation in English or Spanish.</li><li>Confirmations and reminders sent in the language the customer used.</li><li>Booking summaries and urgent flags arrive for your team in English.</li><li>Sensitive or urgent conversations handed to your team; the agent discloses it is an AI assistant.</li></ul>` +
     `<h2>Honest limits, stated plainly</h2><p>This is AI language support, not a native-speaker hire. Spanish voice is configured on your own greeting, services and booking scripts and tested with you before go-live — you approve the exact voice first. Chat in English and Spanish is available from day one.</p>` +
-    `<p>Same published pricing: AI receptionist from $497 setup + $199/month, chatbot and WhatsApp agent $750 setup + $99/month — <a href="/pricing" target="_blank" rel="noopener noreferrer">pricing page</a>. Try the <a href="/demo" target="_blank" rel="noopener noreferrer">sample demo</a> first.</p>`,
+    `<p>Same published pricing: AI receptionist from $497 setup + $199/month, chatbot and WhatsApp agent $750 setup + $99/month — <a href="/pricing">pricing page</a>. Try the <a href="/demo">sample demo</a> first.</p>`,
 }));
 written.push(renderPage({
   path: "/case-studies",
@@ -273,7 +273,7 @@ written.push(renderPage({
     `<blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine, evershines.shop</p></blockquote>` +
     `<h2>360 ArkiDesign — video work by Xavan Solutions</h2><p>Portfolio video work for an architecture and interior practice led by Ar. Raza Usman. Video engagement only — their website was not built by our team, so we claim the film work and nothing beyond it.</p>` +
     `<blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote>` +
-    `<p><a href="/demo" target="_blank" rel="noopener noreferrer">Try the sample demo</a> · <a href="/integrations" target="_blank" rel="noopener noreferrer">Integrations</a> · <a href="/pricing" target="_blank" rel="noopener noreferrer">Published pricing</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a></p>`,
+    `<p><a href="/demo">Try the sample demo</a> · <a href="/integrations">Integrations</a> · <a href="/pricing">Published pricing</a> · <a href="/quote">Get Instant Pricing</a></p>`,
 }));
 
 // Service landing pages (2026-12-17 keyword research). Content comes
@@ -283,8 +283,8 @@ const servicePages = JSON.parse(readFileSync(join(root, "src/data/services.json"
 const serviceBySlug = Object.fromEntries(servicePages.map((p) => [p.slug, p]));
 for (const p of servicePages) {
   const relatedLinks = [
-    ...p.related.map((s) => `<li><a href="/${s}" target="_blank" rel="noopener noreferrer">${esc(serviceBySlug[s].h1)}</a></li>`),
-    ...p.blogLinks.map((b) => `<li><a href="/blog/${b.slug}" target="_blank" rel="noopener noreferrer">${esc(b.label)}</a></li>`),
+    ...p.related.map((s) => `<li><a href="/${s}">${esc(serviceBySlug[s].h1)}</a></li>`),
+    ...p.blogLinks.map((b) => `<li><a href="/blog/${b.slug}">${esc(b.label)}</a></li>`),
   ].join("");
   written.push(renderPage({
     path: `/${p.slug}`,
@@ -309,7 +309,7 @@ for (const p of servicePages) {
       p.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("") +
       `<h2>Related</h2><ul>${relatedLinks}</ul>` +
       (p.demoLink ? `<p><a href="${p.demoLink.href}" target="_blank" rel="noopener noreferrer">${esc(p.demoLink.label)}</a></p>` : "") +
-      `<p><a href="/quote" target="_blank" rel="noopener noreferrer">Get a free demo — instant pricing</a> · <a href="/" target="_blank" rel="noopener noreferrer">Home</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p>`,
+      `<p><a href="/quote">Get a free demo — instant pricing</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -344,14 +344,14 @@ posts.forEach((p, i) => {
   // 22 URLs "Discovered - currently not indexed", so crawl paths matter).
   const n = posts.length;
   const related = [posts[(i + 1) % n], posts[(i + 2) % n], posts[(i - 1 + n) % n]];
-  const relatedHtml = `<h2>Related posts</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a></li>`).join("")}</ul>`;
+  const relatedHtml = `<h2>Related posts</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}">${esc(r.title)}</a></li>`).join("")}</ul>`;
   written.push(renderPage({
     path: `/blog/${p.slug}`,
     title: `${p.title} | Xavan Solutions`,
     description: p.excerpt,
     image: p.image,
     ogType: "article",
-    snapshot: `<article><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Adil Tariq</p>${content}${relatedHtml}<p><a href="/blog" target="_blank" rel="noopener noreferrer">All articles</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a></p></article>`,
+    snapshot: `<article><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Adil Tariq</p>${content}${relatedHtml}<p><a href="/blog">All articles</a> · <a href="/quote">Get Instant Pricing</a></p></article>`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -373,13 +373,13 @@ posts.forEach((p, i) => {
 const homePath = join(dist, "index.html");
 const homeHtml = readFileSync(homePath, "utf8");
 if (!homeHtml.includes("</noscript>")) throw new Error("prerender: homepage noscript not found");
-const homeBlogLinks = `<p><a href="/pricing" target="_blank" rel="noopener noreferrer">Pricing</a> · <a href="/local-seo" target="_blank" rel="noopener noreferrer">Local SEO</a> · <a href="/ai-seo" target="_blank" rel="noopener noreferrer">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a> · <a href="/missed-call-calculator" target="_blank" rel="noopener noreferrer">Missed call calculator</a> · <a href="/demo" target="_blank" rel="noopener noreferrer">Live demo</a> · <a href="/integrations" target="_blank" rel="noopener noreferrer">Integrations</a> · <a href="/bilingual-ai-receptionist" target="_blank" rel="noopener noreferrer">Bilingual AI receptionist</a> · <a href="/case-studies" target="_blank" rel="noopener noreferrer">Case studies</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></li>`).join("")}</ul>`;
+const homeBlogLinks = `<p><a href="/pricing">Pricing</a> · <a href="/local-seo">Local SEO</a> · <a href="/ai-seo">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service">AI receptionist vs answering service</a> · <a href="/missed-call-calculator">Missed call calculator</a> · <a href="/demo">Live demo</a> · <a href="/integrations">Integrations</a> · <a href="/bilingual-ai-receptionist">Bilingual AI receptionist</a> · <a href="/case-studies">Case studies</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul>`;
 // Homepage static snapshot inside #root (same pattern as other routes):
 // crawlers get a real single h1 + intro + internal links without JS;
 // React replaces it on load.
 // Testimonials mirror src/data/testimonials.ts (2026-12-18, permission
 // confirmed; 360 ArkiDesign video work only, no website link).
-const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</p><p>Founder credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python.</p><h2>Trusted by the businesses we build for</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><p><a href="/pricing" target="_blank" rel="noopener noreferrer">See all prices</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p></main>`;
+const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</p><p>Founder credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python.</p><h2>Trusted by the businesses we build for</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><p>AI Receptionist from $497 setup + $199/mo. <a href="/demo">Try the sample demo</a> · <a href="/pricing">See all published prices</a> · <a href="/quote?service=voice">Get Instant Pricing</a> · <a href="/blog">Blog</a></p></main>`;
 writeFileSync(homePath, homeHtml
   .replace('<div id="root"></div>', `<div id="root">${homeSnapshot}</div>`)
   .replace("</noscript>", `${homeBlogLinks}</noscript>`));

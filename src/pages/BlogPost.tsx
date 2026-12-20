@@ -33,7 +33,7 @@ const markdownComponents = {
   ),
   li: ({ children }: { children?: React.ReactNode }) => <li>{children}</li>,
   a: ({ href, children }: { href?: string; children?: React.ReactNode }) => {
-    const sameTab = !href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:");
+    const sameTab = !href || href.startsWith("/") || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:");
     return (
       <a
         href={href}
@@ -139,7 +139,7 @@ const BlogPost = () => {
         <main className="relative z-10 max-w-3xl mx-auto px-4 md:px-8 pt-32 pb-20 text-center">
           <h1 className="font-heading font-bold text-3xl">Post not found</h1>
           <p className="text-muted-foreground mt-3">This blog post does not exist (yet).</p>
-          <Link to="/blog" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 mt-6 text-secondary font-heading font-semibold">
+          <Link to="/blog" className="inline-flex items-center gap-2 mt-6 text-secondary font-heading font-semibold">
             <ArrowLeft size={16} /> Back to the blog
           </Link>
         </main>
@@ -159,7 +159,7 @@ const BlogPost = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
           <Link
-            to="/blog" target="_blank" rel="noopener noreferrer"
+            to="/blog"
             className="inline-flex items-center gap-2 text-sm font-heading font-semibold text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft size={16} /> Back to the blog
@@ -202,16 +202,22 @@ const BlogPost = () => {
           </p>
           <div className="flex flex-wrap gap-3 mt-5">
             <Link
-              to="/#contact"
+              to="/quote?service=voice"
               className="btn-neon inline-block text-sm font-heading font-semibold"
             >
-              Get in touch
+              Get Instant Pricing
             </Link>
             <Link
-              to="/quote" target="_blank" rel="noopener noreferrer"
+              to="/demo"
               className="inline-flex items-center rounded-md border border-secondary/40 px-5 py-2.5 text-sm font-heading font-semibold text-secondary hover:bg-secondary/10 transition-colors"
             >
-              See instant pricing
+              Try the sample demo
+            </Link>
+            <Link
+              to="/#contact"
+              className="inline-flex items-center px-2 py-2.5 text-sm font-heading font-semibold text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Book a Private Consultation
             </Link>
           </div>
         </div>
@@ -221,12 +227,17 @@ const BlogPost = () => {
           <ul className="mt-5 space-y-4">
             {blogPosts
               .filter((p) => p.slug !== post.slug)
-              .slice(-3)
-              .reverse()
+              .map((p) => ({
+                p,
+                score: p.slug.split("-").filter((w) => w.length > 2 && post.slug.split("-").includes(w)).length,
+              }))
+              .sort((a, b) => b.score - a.score)
+              .slice(0, 3)
+              .map(({ p }) => p)
               .map((p) => (
                 <li key={p.slug} className="border-t border-border pt-4">
                   <Link
-                    to={`/blog/${p.slug}`} target="_blank" rel="noopener noreferrer"
+                    to={`/blog/${p.slug}`}
                     className="font-heading font-semibold leading-snug hover:text-secondary transition-colors"
                   >
                     {p.title}

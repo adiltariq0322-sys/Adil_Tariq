@@ -98,6 +98,8 @@ const Pricing = () => {
           Real starting prices, in writing. Your final price is confirmed on a free 15-minute call
           and sent to you in writing afterwards — no obligation. Email{" "}
           <a href="mailto:adil@xavansolutions.com" className="text-secondary hover:underline">adil@xavansolutions.com</a>.
+          Prefer to see it first? <Link to="/demo" className="text-secondary hover:underline underline-offset-4">Try the sample demo</Link> or
+          read <Link to="/case-studies" className="text-secondary hover:underline underline-offset-4">real client work, labelled honestly</Link>.
         </p>
         {PRICING_GROUPS.map((group) => (
           <section key={group.name} className="mt-14">
@@ -169,10 +171,10 @@ const Pricing = () => {
             then confirm the exact price in writing.
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <Link to="/quote" target="_blank" rel="noopener noreferrer" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
+            <Link to="/quote?service=voice" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
               Get instant pricing <ArrowRight size={16} />
             </Link>
-            <Link to="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors">
+            <Link to="/ai-receptionist-vs-answering-service" className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors">
               AI receptionist vs answering service
             </Link>
           </div>

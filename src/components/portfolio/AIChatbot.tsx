@@ -37,7 +37,7 @@ const SITE_KNOWLEDGE = `CURRENT XAVAN SOLUTIONS KNOWLEDGE (use this over anythin
 - Bilingual page: https://xavansolutions.com/bilingual-ai-receptionist (English + Spanish AI receptionist/chat; language matched from first message, confirmations in caller's language, team summaries in English. AI language support, never a native-speaker claim; Spanish voice is tested and approved by the client before go-live).
 - Case studies page: https://xavansolutions.com/case-studies (real named work only: Azeem Inspiration Institute school system + website, EverShine store, 360 ArkiDesign video work only — never claim their website; no invented numbers).
 - Published pricing (https://xavansolutions.com/pricing): AI Receptionist Starter $497 setup + $199/month, Standard $997 + $349/month (calendar booking), Pro $1,500 + $549/month (multi-location, CRM). Website: 5 pages $1,200, 10 pages + booking $2,500, custom/store $4,500. Chatbot/WhatsApp agent $750 setup + $99/month. Missed-call text-back $99–$149/month. Local SEO $497/month Starter, $897/month Growth. AI Visibility add-on $297/month, audit $350 one-time. Final price confirmed on a free 15-minute call, sent in writing.
-- CTAs: "Get Instant Pricing" https://xavansolutions.com/quote and "Book a Private Consultation" (free 15-minute call via WhatsApp/email).
+- CTAs: "Get Instant Pricing" https://xavansolutions.com/quote (AI receptionist preselected via https://xavansolutions.com/quote?service=voice; sample demo at https://xavansolutions.com/demo) and "Book a Private Consultation" (free 15-minute call via WhatsApp/email).
 When a visitor's industry or need matches a page above, link that page. Quote the exact published prices above when asked.`;
 
 function RichText({ text }: { text: string }) {

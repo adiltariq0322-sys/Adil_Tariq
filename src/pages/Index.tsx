@@ -31,6 +31,13 @@ const AIChatbot = lazy(() => import("@/components/portfolio/AIChatbot"));
 
 const Index = () => {
   const [chatReady, setChatReady] = useState(false);
+  const [showSticky, setShowSticky] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShowSticky(window.scrollY > 640);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     const t = window.setTimeout(() => setChatReady(true), 2500);
     return () => window.clearTimeout(t);
@@ -56,7 +63,7 @@ const Index = () => {
   }, []);
 
   return (
-  <div className="gradient-bg-animated min-h-screen relative">
+  <div className="gradient-bg-animated min-h-screen relative pb-20 sm:pb-0">
     <ScrollProgress />
     <Navbar />
     <main className="relative z-10">
@@ -130,8 +137,8 @@ const Index = () => {
         <Footer />
       </>
     </main>
-    <div className="fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-border bg-background/95 backdrop-blur px-4 py-3 flex gap-3">
-      <a href="/quote" target="_blank" rel="noopener noreferrer" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm bg-primary text-primary-foreground font-heading font-semibold text-sm">Get Instant Pricing</a>
+    <div className={`fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-border bg-background/95 backdrop-blur px-4 py-3 flex gap-3 transition-transform duration-300 ${showSticky ? "translate-y-0" : "translate-y-full pointer-events-none"}`}>
+      <a href="/quote?service=voice" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm bg-primary text-primary-foreground font-heading font-semibold text-sm">Get Instant Pricing</a>
       <a href="#contact" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm border border-secondary/50 font-heading font-semibold text-sm text-foreground">Private Demo</a>
     </div>
     <WhatsAppButton />
