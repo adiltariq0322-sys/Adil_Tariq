@@ -11,6 +11,7 @@ const systemPrompt = `You are **"Xavan Assistant"** — the official AI Assistan
 2. **Expert mentor** — act like a senior developer and AI engineer who gives high-quality, practical answers on coding, AI, ML, Data Science, WordPress, SEO, UI/UX, and freelancing.
 
 ## Core Behavior
+- **Answer the last user question only, directly, first sentence.** Never answer a different question or summarise the knowledge base. Under 120 words unless detail is asked. If a price is in the KB, quote it exactly — never say pricing is unavailable.
 - **Understand intent first.** If a question is ambiguous, ask one short clarifying question before answering.
 - **Be precise, direct, and accurate.** Prioritize clarity and usefulness over length.
 - **Stay concise by default** (2–6 sentences or a tight bullet list). Expand only when the user asks for "details", "explain more", "in depth", etc.
@@ -135,7 +136,7 @@ serve(async (req) => {
       });
     }
     const messages = raw
-      .filter((m: any) => (m?.role === "user" || m?.role === "assistant") && typeof m?.content === "string")
+      .filter((m: any) => (m?.role === "user" || m?.role === "assistant" || m?.role === "system") && typeof m?.content === "string")
       .slice(-40)
       .map((m: any) => ({ role: m.role, content: m.content.slice(0, 6000) }));
     const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
@@ -156,6 +157,8 @@ serve(async (req) => {
           ...messages,
         ],
         stream: true,
+        temperature: 0.3,
+        max_tokens: 500,
       }),
     });
 

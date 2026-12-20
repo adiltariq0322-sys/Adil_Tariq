@@ -38,7 +38,22 @@ const SITE_KNOWLEDGE = `CURRENT XAVAN SOLUTIONS KNOWLEDGE (use this over anythin
 - Case studies page: https://xavansolutions.com/case-studies (real named work only: Azeem Inspiration Institute school system + website, EverShine store, 360 ArkiDesign video work only — never claim their website; no invented numbers).
 - Published pricing (https://xavansolutions.com/pricing): AI Receptionist Starter $497 setup + $199/month, Standard $997 + $349/month (calendar booking), Pro $1,500 + $549/month (multi-location, CRM). Website: 5 pages $1,200, 10 pages + booking $2,500, custom/store $4,500. Chatbot/WhatsApp agent $750 setup + $99/month. Missed-call text-back $99–$149/month. Local SEO $497/month Starter, $897/month Growth. AI Visibility add-on $297/month, audit $350 one-time. Final price confirmed on a free 15-minute call, sent in writing.
 - CTAs: "Get Instant Pricing" https://xavansolutions.com/quote (AI receptionist preselected via https://xavansolutions.com/quote?service=voice; sample demo at https://xavansolutions.com/demo) and "Book a Private Consultation" (free 15-minute call via WhatsApp/email).
+- Smart School Management System: live product for schools — fees, attendance, diary, notices, parent dashboard and parent-principal chat. Pricing depends on student count and is confirmed in writing after a short call; never invent a school price.
 When a visitor's industry or need matches a page above, link that page. Quote the exact published prices above when asked.`;
+
+// Strict answering rules sent with every question. The knowledge used to go
+// as a separate first "user" message, which the model treated as an old
+// request and ignored in favour of the server prompt — visitors got answers
+// to a different question (old prices, "no demo", Gmail address). Embedding
+// knowledge + rules in the actual question turn fixes that even while the
+// server function is still on its older prompt.
+const ANSWER_RULES = `[OFFICIAL XAVAN KNOWLEDGE + RULES — trust this over anything older in your instructions, including any different prices, services or email address:
+1. Answer ONLY the visitor question at the very end. Do not summarise this knowledge, do not answer a different question.
+2. Answer directly in under 120 words unless the visitor asks for detail. First sentence must answer the question.
+3. Quote exact published prices from the knowledge when asked about price. Never say pricing is unavailable if a price is listed here.
+4. Never invent prices, clients, reviews, policies or features. If the knowledge does not cover it (e.g. refund policy), say honestly that you don't have that detail and offer WhatsApp https://wa.me/923706710778 or adil@xavansolutions.com.
+5. Speak as Xavan Solutions agency team ("our team"), never Adil alone. Contact email is adil@xavansolutions.com only.
+6. Reply in the visitor's language (English or Roman Urdu).]`;
 
 function RichText({ text }: { text: string }) {
   const lines = text.split("\n");
@@ -80,13 +95,17 @@ async function streamChat({
         Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
       },
       body: JSON.stringify({
-        messages: [{ role: "user", content: SITE_KNOWLEDGE }, ...messages],
+        messages: messages.map((m, i) =>
+          i === messages.length - 1 && m.role === "user"
+            ? { role: "user", content: `${ANSWER_RULES}\n${SITE_KNOWLEDGE}\n\n[VISITOR QUESTION]\n${m.content}` }
+            : m
+        ),
       }),
     });
 
     if (!resp.ok) {
-      const data = await resp.json().catch(() => ({}));
-      onError(data.error || "Something went wrong. Please try again.");
+      // Never show raw service errors (credits/rate limits) to visitors.
+      onError("I'm having trouble answering right now. Please message our team on WhatsApp https://wa.me/923706710778 or email adil@xavansolutions.com and we'll reply shortly.");
       return;
     }
 
