@@ -5,12 +5,12 @@ import { Bot, Send, Minimize2 } from "lucide-react";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const SUPABASE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
-const CHAT_URL = SUPABASE_URL ? `${SUPABASE_URL}/functions/v1/chat` : "";
-// Chat is only really available when BOTH settings exist — the URL alone
-// still fails every message (401), so never show "Online" on half a setup.
-const chatAvailable = Boolean(SUPABASE_URL && SUPABASE_KEY);
+// Chat runs on the klxz Supabase project (Groq-backed, JWT verification
+// off — verified 2026-12-20: POST with no Authorization returns 200 SSE).
+// Hardcoded so it does not depend on the old dvhau project's env vars,
+// which still power translation only.
+const CHAT_URL = "https://klxzptggvfgkjjufxzvl.supabase.co/functions/v1/chat";
+const chatAvailable = true;
 
 const quickReplies = [
   { label: "💼 What services do you offer?", message: "What services do you offer?" },
@@ -92,7 +92,6 @@ async function streamChat({
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
       },
       body: JSON.stringify({
         messages: messages.map((m, i) =>
