@@ -6,7 +6,11 @@
 // Key rotated 2026-11-19 (new "portfolio-contact-form" key, 0322 account);
 // this redeploy picks up the updated Vercel env var.
 
-type ContactBody = { name?: unknown; email?: unknown; subject?: unknown; message?: unknown };
+type ContactBody = { name?: unknown; email?: unknown; subject?: unknown; message?: unknown; hearAbout?: unknown };
+
+// Self-reported attribution options (AI SEO measurement). Allowlisted so
+// only a known source label can reach the email.
+const HEAR_ABOUT_OPTIONS = ["ChatGPT", "Perplexity", "Google AI", "Google search", "LinkedIn", "Referral", "Other"];
 
 const TO_EMAIL = "adiltariq0322@gmail.com";
 
@@ -30,6 +34,8 @@ export default async function handler(req: any, res: any) {
   const email = typeof body.email === "string" ? body.email.trim() : "";
   const subject = typeof body.subject === "string" ? body.subject.trim() : "";
   const message = typeof body.message === "string" ? body.message.trim() : "";
+  const hearAboutRaw = typeof body.hearAbout === "string" ? body.hearAbout.trim() : "";
+  const hearAbout = HEAR_ABOUT_OPTIONS.includes(hearAboutRaw) ? hearAboutRaw : "";
 
   const bad: string[] = [];
   if (!name || name.length > 100) bad.push("name");
@@ -51,6 +57,7 @@ export default async function handler(req: any, res: any) {
               <tr><td style="padding:10px 0;color:#6b7280;width:90px;border-bottom:1px solid #f3f4f6;">Name</td><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;font-weight:600;">${escapeHtml(name)}</td></tr>
               <tr><td style="padding:10px 0;color:#6b7280;border-bottom:1px solid #f3f4f6;">Email</td><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;"><a href="mailto:${escapeHtml(email)}" style="color:#047857;text-decoration:none;font-weight:600;">${escapeHtml(email)}</a></td></tr>
               <tr><td style="padding:10px 0;color:#6b7280;border-bottom:1px solid #f3f4f6;">Subject</td><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;font-weight:600;">${escapeHtml(subject)}</td></tr>
+              ${hearAbout ? `<tr><td style="padding:10px 0;color:#6b7280;width:90px;border-bottom:1px solid #f3f4f6;">Heard via</td><td style="padding:10px 0;border-bottom:1px solid #f3f4f6;font-weight:600;">${escapeHtml(hearAbout)}</td></tr>` : ""}
             </table>
             <div style="margin-top:24px;">
               <p style="margin:0 0 10px;color:#6b7280;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;">Message</p>

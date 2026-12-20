@@ -51,12 +51,21 @@ export const PRICING_GROUPS = [
   },
   {
     name: "AI Visibility (AI SEO)",
-    note: "Get your business cited in ChatGPT, Perplexity and Google AI answers.",
+    note: "Be the business ChatGPT, Perplexity and Google AI answers recommend. Measured by share of voice — no ranking or citation is guaranteed.",
     tiers: [
-      { name: "Add-on", price: "$297/month", includes: ["AI-readable service and pricing pages", "Consistent business facts", "Monthly AI-answer checks"] },
-      { name: "Audit", price: "$350 one-time", includes: ["What AI answers say about you today", "Fix list in plain English"] },
+      { name: "Xavan AI Visibility Audit", price: "$350 one-time", includes: ["Buyer questions sampled 5–10 times each", "Six-gap diagnosis + reputation-roots review", "30/60/90 fix list in plain English"] },
+      { name: "Ongoing AI SEO", price: "$297/month", includes: ["One topic cluster per month", "Answer-first pages with exact facts", "Monthly share-of-voice report"] },
     ],
   },
+];
+
+export const PRICING_FAQS = [
+  { q: "How much does an AI receptionist cost?", a: "Starter is $497 setup + $199/month, Standard is $997 setup + $349/month with calendar booking and reminders, and Pro is $1,500 setup + $549/month for multi-location answering with CRM updates." },
+  { q: "How much does a business website cost?", a: "A 5-page website is $1,200, a 10-page website with booking is $2,500, and a custom website or online store is $4,500." },
+  { q: "How much does a chatbot or WhatsApp agent cost?", a: "A chatbot/WhatsApp agent trained on your business is $750 setup + $99/month. Missed-call text-back on its own is $99–$149/month." },
+  { q: "How much does local SEO cost?", a: "Local SEO Starter is $497/month and Growth is $897/month, including Google Business Profile work, local pages and a monthly report." },
+  { q: "How much does AI SEO cost?", a: "The Xavan AI Visibility Audit is $350 one-time — buyer questions sampled 5–10 times each, a six-gap diagnosis and a reputation-roots review. Ongoing AI SEO is $297/month. No ranking or citation in AI answers is guaranteed." },
+  { q: "Are these final prices?", a: "These are the published starting prices. Your final price is confirmed on a free 15-minute call and sent to you in writing afterwards, with no obligation." },
 ];
 
 const Pricing = () => {
@@ -79,6 +88,13 @@ const Pricing = () => {
       <main className="relative z-10 max-w-4xl mx-auto px-4 md:px-8 pt-28 sm:pt-32 pb-20">
         <h1 className="font-heading font-bold text-4xl sm:text-5xl leading-tight">Pricing, published plainly</h1>
         <p className="text-muted-foreground mt-5 leading-relaxed text-base sm:text-lg">
+          Direct answer: an AI receptionist is $497 setup + $199/month (Starter), $997 + $349/month
+          with calendar booking (Standard) or $1,500 + $549/month multi-location with CRM (Pro).
+          Business websites are $1,200, $2,500 or $4,500; a chatbot/WhatsApp agent is $750 setup +
+          $99/month; missed-call text-back is $99–$149/month; local SEO is $497 or $897/month; and
+          the Xavan AI Visibility Audit is $350 one-time with ongoing AI SEO at $297/month.
+        </p>
+        <p className="text-muted-foreground mt-4 leading-relaxed text-base sm:text-lg">
           Real starting prices, in writing. Your final price is confirmed on a free 15-minute call
           and sent to you in writing afterwards — no obligation. Email{" "}
           <a href="mailto:adil@xavansolutions.com" className="text-secondary hover:underline">adil@xavansolutions.com</a>.
@@ -132,6 +148,17 @@ const Pricing = () => {
                   )}
                 </figcaption>
               </figure>
+            ))}
+          </div>
+        </section>
+        <section className="mt-14">
+          <h2 className="font-heading font-bold text-2xl sm:text-3xl">Pricing questions, answered exactly</h2>
+          <div className="mt-6 space-y-6">
+            {PRICING_FAQS.map((faq) => (
+              <div key={faq.q}>
+                <h3 className="font-heading font-semibold text-lg">{faq.q}</h3>
+                <p className="text-muted-foreground mt-2 leading-relaxed">{faq.a}</p>
+              </div>
             ))}
           </div>
         </section>

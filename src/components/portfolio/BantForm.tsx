@@ -91,6 +91,7 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
   const [timeline, setTimeline] = useState("");
   const [callTime, setCallTime] = useState("");
   const [details, setDetails] = useState("");
+  const [hearAbout, setHearAbout] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -134,6 +135,7 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
       `Timeline: ${timelineLabel}`,
       `Preferred call time: ${callTimeLabel} Pakistan time (Mon–Fri)`,
       `Business: ${business.trim() || "—"}`,
+      `How did you hear about us: ${hearAbout || "—"}`,
       "",
       "Details:",
       details.trim() || "—",
@@ -150,6 +152,7 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
           email: email.trim(),
           subject: `Quote request: ${needLabel} — budget ${budgetLabel}`,
           message,
+          hearAbout: hearAbout || undefined,
         }),
       });
       const data = await resp.json().catch(() => ({}));
@@ -427,6 +430,23 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
           ))}
         </div>
       </fieldset>
+
+      <div>
+        <label htmlFor="bant-hear-about" className="block text-sm font-heading font-semibold mb-2">
+          How did you hear about us? <span className="text-muted-foreground font-body font-normal">(optional)</span>
+        </label>
+        <select
+          id="bant-hear-about"
+          value={hearAbout}
+          onChange={(e) => setHearAbout(e.target.value)}
+          className="w-full max-w-md bg-transparent border border-border rounded-lg px-4 py-3 text-sm text-foreground focus:border-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary/60 transition-colors min-h-[44px]"
+        >
+          <option value="">Select one</option>
+          {["ChatGPT", "Perplexity", "Google AI", "Google search", "LinkedIn", "Referral", "Other"].map((option) => (
+            <option key={option} value={option}>{option}</option>
+          ))}
+        </select>
+      </div>
 
       <div>
         <label htmlFor="bant-details" className="block text-sm font-heading font-semibold mb-2">

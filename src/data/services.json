@@ -138,6 +138,10 @@
     "description": "Honest AI receptionist pricing: DIY software plans vs done-for-you setup, what drives the price, and Xavan Solutions' starting prices with a free demo.",
     "faqs": [
       {
+        "q": "How much does a Xavan Solutions AI receptionist cost, exactly?",
+        "a": "Starter $497 setup + $199/month, Standard $997 setup + $349/month with calendar booking, Pro $1,500 setup + $549/month multi-location with CRM updates. Missed-call text-back is $99–$149/month, and a website/WhatsApp chatbot is $750 setup + $99/month. All prices are published at https://xavansolutions.com/pricing."
+      },
+      {
         "a": "If you have the time and patience to configure it, a DIY plan can be fine. Most owners we talk to would rather have it built around their business and maintained for them — that is what the setup fee pays for.",
         "q": "Why not just use the cheapest software plan?"
       },
@@ -263,6 +267,10 @@
     "description": "An AI receptionist for small business that answers every call, books appointments and takes messages 24/7 — built for you, with a free demo first.",
     "faqs": [
       {
+        "q": "How much does an AI receptionist cost?",
+        "a": "Starter is $497 setup + $199/month (answers calls, takes messages, minutes capped, works after hours). Standard is $997 setup + $349/month and adds calendar booking and appointment reminders. Pro is $1,500 setup + $549/month for multi-location answering with CRM updates. Exact published pricing is at https://xavansolutions.com/pricing; the final price is confirmed on a free 15-minute call."
+      },
+      {
         "a": "Any small business where a missed call means a missed customer: clinics, trades, salons, restaurants, agencies and local services across the USA, Canada and Australia.",
         "q": "Which businesses does this suit?"
       },
@@ -289,8 +297,8 @@
       "Optional missed-call text back as a safety net"
     ],
     "intro": [
-      "Small businesses lose customers in a very ordinary way: the phone rings while everyone is busy, and the caller tries the next name on Google. You cannot hire a full-time receptionist for the overflow, and voicemail does not win jobs.",
-      "An AI receptionist answers every call in a natural voice, books appointments into your calendar, answers the questions you repeat all day, and takes messages your team actually sees. It works evenings and weekends too — the hours when your competitors' phones go to voicemail. Xavan Solutions builds it around your business and maintains it for you, starting with a free demo."
+      "Direct answer: an AI receptionist from Xavan Solutions answers every call to your business in a natural voice, books appointments into your calendar, answers common questions from your own prices and policies, and takes messages your team actually sees — 24/7, including evenings and weekends. Plans are Starter $497 setup + $199/month, Standard $997 setup + $349/month with calendar booking, and Pro $1,500 setup + $549/month for multi-location businesses with CRM updates. You hear a free demo and approve the voice and booking flow before anything goes live.",
+      "Growing businesses lose customers in a very ordinary way: the phone rings while everyone is busy, and the caller tries the next name on Google. You cannot hire a full-time receptionist for the overflow, and voicemail does not win jobs. An AI receptionist covers exactly those hours — rush, lunch, after closing — while your front desk stays with the clients in front of it, and hands over to a human the moment a caller needs one."
     ],
     "painPoints": [
       "Calls missed during rush hours, lunch and after closing",
@@ -831,55 +839,83 @@
   {
     "slug": "ai-seo",
     "title": "AI SEO Services — Get Found in AI Answers | Xavan Solutions",
-    "description": "AI SEO (GEO) for small businesses: get your business cited in ChatGPT, Perplexity and Google AI answers. Add-on $297/month or a $350 audit.",
+    "description": "AI SEO (AEO/GEO) for distinguished businesses: the Xavan AI Visibility Audit ($350 one-time) measures your share of voice in ChatGPT, Perplexity and Google AI answers; ongoing AI SEO is $297/month. No ranking guarantee.",
     "h1": "AI SEO: be the business AI answers recommend",
     "intro": [
-      "Customers now ask ChatGPT, Perplexity and Google's AI answers who to call — and those answers name a few businesses, not ten blue links. If your business is not in that short list, the call goes to a competitor.",
-      "Xavan Solutions does the AI-visibility work end to end: clear service and pricing pages AI can read, consistent business facts everywhere, and content that answers the exact questions buyers ask. No ranking guarantees — anyone promising a guaranteed AI citation is not being honest."
+      "Direct answer: Xavan Solutions helps distinguished businesses get mentioned and cited when customers ask ChatGPT, Perplexity and Google AI who to call. It starts with the Xavan AI Visibility Audit — a $350 one-time diagnosis — and continues, if you choose, at $297/month. No ranking or citation is guaranteed, because AI answers are probabilistic: the same question can return a different short list on every run.",
+      "Customers now ask AI assistants for a recommendation instead of scanning ten blue links, and those answers name a few businesses, not every qualified one. If your business is absent from that short list, the call goes to a competitor who was named. Our team does the visibility work end to end: answer-first service and pricing pages AI can read and quote, one consistent set of business facts everywhere, reputation proof AI can verify, and content that answers the exact questions your buyers ask."
     ],
     "spotlight": {
-      "eyebrow": "The live check",
+      "eyebrow": "The Xavan AI Visibility Audit",
       "title": "Does your business appear when customers ask AI?",
       "body": [
-        "Try the question your next customer is already asking: “Who is the best [your service] in [your area]?” Ask it in ChatGPT, Perplexity and Google AI answers. If distinguished competitors are named and your business is absent, that short list is quietly shaping who receives the call.",
-        "On a private consultation, our team runs that live check with you, shows exactly what AI answers say today, and identifies the source material to refine — your service pages, published prices, business facts and buyer answers. The AI visibility audit is $350 one-time; the ongoing add-on is $297/month, exactly as published on /pricing. No ranking or citation is promised: the work is to make your business clear, consistent and worthy of being quoted."
+        "Try the question your next customer is already asking: “Who is the best [your service] in [your area]?” Ask it in ChatGPT, Perplexity and Google AI answers. If distinguished competitors are named and your business is absent, that short list is quietly shaping who receives the call. One run proves nothing — answers vary — which is why the audit samples properly instead of screenshotting once.",
+        "The Xavan AI Visibility Audit ($350 one-time, exactly as published on /pricing) has three parts. First, share-of-voice sampling: 20–40 buyer questions for your service and area, each run 5–10 times with wording variants across ChatGPT, Perplexity and Google AI, recording who is mentioned, who is cited with a link, and which sources the answers rely on. Second, a six-gap diagnosis — visibility, narrative (AI describing you wrongly), topic, format, web mentions and demand — so you see precisely why you are absent or misdescribed. Third, a reputation-roots review: reviews, credentials, case studies and testimonials checked on your site against what exists off-site, because AI trusts what several credible sources agree on.",
+        "You receive the baseline numbers with dates and sample sizes, a competitor share-of-voice table, the list of sources where competitors appear and you do not, and a prioritised 30/60/90 fix list. Ongoing AI SEO is $297/month for one service cluster at a time, re-sampled monthly against the same question set so progress is measured, not asserted. No ranking, mention or traffic outcome is promised — the work is to make your business clear, consistent and worthy of being quoted, then prove the trend."
       ],
       "points": [
-        "See the live answer before you invest in the fix",
-        "Know which facts AI can read — and which it cannot",
-        "Receive a plain-English fix list, not a vanity report"
+        "Share of voice measured: every buyer question sampled 5–10 times, never judged on one answer",
+        "Six-gap diagnosis: visibility, narrative, topic, format, web mentions, demand",
+        "Reputation roots checked: reviews, credentials, case studies and testimonials, on-site vs off-site",
+        "A plain-English 30/60/90 fix list — no vanity report, no guaranteed-citation claim"
       ]
     },
     "painPoints": [
-      "ChatGPT or Google AI answers recommend competitors, not you",
-      "Your prices and services are hidden inside tools AI crawlers cannot read",
-      "Your business name, hours or services differ between listings",
-      "You have reviews and happy customers, but nothing AI can quote"
+      "ChatGPT, Perplexity or Google AI answers recommend competitors, not you",
+      "AI describes your business with wrong services, prices or hours",
+      "Your prices and services sit inside tools AI crawlers cannot read",
+      "Your business name, hours or services differ between listings, so AI cannot settle on one version of you",
+      "You have reviews and happy customers, but nothing structured that AI can quote"
     ],
     "included": [
-      "AI visibility audit: what ChatGPT, Perplexity and Google say about you today",
-      "Service and pricing pages written so AI engines can read and cite them",
-      "Business facts fixed and matched across your site and listings",
-      "Monthly check of AI answers for your main buyer questions, with a plain report"
+      "Entity map: one canonical definition of who you are, what you do, where you serve and why you are credible — identical on your site and listings",
+      "Visibility baseline: 20–40 buyer questions sampled 5–10 times each; your share of voice, citation share and competitor table, dated",
+      "Six-gap diagnosis: visibility, narrative, topic, format, web mentions and demand",
+      "Reputation-roots gap table: reviews, licences and credentials, case studies and testimonials — on-site vs off-site",
+      "Technical check: AI crawlers allowed, content readable without JavaScript, heading structure, schema hygiene, mobile speed",
+      "Answer-first (BLUF) money pages with atomic sections and exact prices and facts in the FAQ, so AI quotes you instead of inventing",
+      "Mention targets: the directories, listicles and review pages where competitors are cited and you are absent",
+      "Measurement plan: AI-referral tracking, a “How did you hear about us?” field with AI options, and monthly re-sampling of the same questions"
     ],
     "steps": [
-      "Free 15-minute call: we check what AI answers say about your business today",
-      "Fix the basics first — readable pages, prices, and consistent facts",
-      "Monthly monitoring and steady content so citations grow over time"
+      "Free 15-minute call: we run a first live check of what AI answers say about your business today",
+      "The Xavan AI Visibility Audit ($350): share-of-voice sampling, six-gap diagnosis, reputation-roots review, 30/60/90 fix list",
+      "Fix the foundations first — entity facts, answer-first pages, exact prices, technical access for AI crawlers",
+      "Monthly AI SEO ($297/month, optional): one topic cluster at a time, earned mentions within a slow, natural pace, and a re-sampled share-of-voice report"
     ],
-    "pricing": "AI visibility add-on is $297/month, or start with a one-time AI visibility audit for $350. Full pricing at /pricing.",
+    "pricing": "The Xavan AI Visibility Audit is $350 one-time. Ongoing AI SEO is $297/month for one service cluster, with monthly share-of-voice re-sampling. Those are the exact published prices on /pricing. No ranking, mention or citation is guaranteed.",
     "faqs": [
       {
+        "q": "How much does AI SEO cost at Xavan Solutions?",
+        "a": "The Xavan AI Visibility Audit is $350 one-time. Ongoing AI SEO is $297/month. Both prices are published on https://xavansolutions.com/pricing and confirmed in writing before work starts."
+      },
+      {
         "q": "Can you guarantee ChatGPT will recommend us?",
-        "a": "No honest provider can. AI answers change and no one controls them. What we do is the work that makes citation likely: readable pages, clear prices, consistent facts and useful answers."
+        "a": "No, and no honest provider can. AI answers are probabilistic — the same question can name different businesses on different runs, models and dates. What we sell is the diagnosis, the measured fix work, and a share-of-voice trend sampled the same way every month."
+      },
+      {
+        "q": "What is included in the $350 Xavan AI Visibility Audit?",
+        "a": "An entity map with one canonical definition of your business; a visibility baseline from 20–40 buyer questions each sampled 5–10 times across ChatGPT, Perplexity and Google AI; a six-gap diagnosis (visibility, narrative, topic, format, web mentions, demand); a reputation-roots review of reviews, credentials, case studies and testimonials; a technical check for AI-crawler access; mention targets; and a prioritised 30/60/90 fix list."
+      },
+      {
+        "q": "How do you measure whether AI visibility is improving?",
+        "a": "Share of voice: the percentage of sampled answers that mention your business, plus citation share (answers that link to you), average position when mentioned, and competitor share of voice on the same question set. Every number carries its date, platform and sample size, and the same questions are re-sampled monthly."
       },
       {
         "q": "Is AI SEO different from normal SEO?",
-        "a": "It builds on it. Normal SEO helps you rank in search results; AI SEO makes your pages easy for AI engines to read, trust and quote in their answers."
+        "a": "It builds on it. Normal SEO helps you rank in search results; AI SEO (AEO/GEO) makes your pages answer-first, entity-clear and consistent across sources so AI engines can read, trust and quote you in their answers. Search visibility is the foundation; AI citation is the layer on top."
       },
       {
-        "q": "What do you need from us?",
-        "a": "Accurate services, prices you are happy to publish, and approval on page changes. The rest is done for you."
+        "q": "What does the $297/month AI SEO service include?",
+        "a": "One service or topic cluster per month: refreshing 2–4 money pages meaningfully or building one substantial page with FAQ content, one atomic entity-rich asset such as a cost explainer or comparison, earned-mention outreach at a slow natural pace (no paid or bulk links), and a monthly report re-sampling the same buyer questions against your baseline."
+      },
+      {
+        "q": "What do you need from us to start?",
+        "a": "Accurate services, prices you are happy to publish, your service areas, and approval on page changes. The sampling, diagnosis, writing and reporting are done for you."
+      },
+      {
+        "q": "How long before AI answers mention us?",
+        "a": "There is no honest fixed timeline, which is why we do not promise one. The audit gives your baseline in the first engagement; foundations are fixed in the first 30 days, and monthly re-sampling shows whether your share of voice is moving. Anyone quoting a guaranteed date is guessing."
       }
     ],
     "related": [

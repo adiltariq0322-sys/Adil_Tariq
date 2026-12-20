@@ -147,6 +147,7 @@ written.push(renderPage({
   description: "Published pricing: AI receptionist from $497 setup + $199/month, websites from $1,200, local SEO from $497/month. No hidden numbers.",
   snapshot:
     `<h1>Pricing, published plainly</h1>` +
+    `<p>Direct answer: an AI receptionist is $497 setup + $199/month (Starter), $997 + $349/month with calendar booking (Standard) or $1,500 + $549/month multi-location with CRM (Pro). Business websites are $1,200, $2,500 or $4,500; a chatbot/WhatsApp agent is $750 setup + $99/month; missed-call text-back is $99–$149/month; local SEO is $497 or $897/month; and the Xavan AI Visibility Audit is $350 one-time with ongoing AI SEO at $297/month.</p>` +
     `<p>Real starting prices, in writing. Your final price is confirmed on a free 15-minute call and sent to you in writing afterwards — no obligation. Email <a href="mailto:adil@xavansolutions.com">adil@xavansolutions.com</a>.</p>` +
     `<h2>AI Receptionist</h2><ul>` +
     `<li><strong>Starter — $497 setup + $199/month:</strong> answers calls, takes messages, minutes capped, works after hours.</li>` +
@@ -159,7 +160,14 @@ written.push(renderPage({
     `<h2>Chatbot / WhatsApp Agent</h2><p>$750 setup + $99/month.</p>` +
     `<h2>Missed-Call Text-Back</h2><p>$99–$149/month.</p>` +
     `<h2>Local SEO</h2><ul><li><strong>Starter — $497/month</strong></li><li><strong>Growth — $897/month</strong></li></ul>` +
-    `<h2>AI Visibility (AI SEO)</h2><ul><li><strong>Add-on — $297/month</strong></li><li><strong>Audit — $350 one-time</strong></li></ul>` +
+    `<h2>AI Visibility (AI SEO)</h2><p>Measured by share of voice — no ranking or citation is guaranteed.</p><ul><li><strong>Xavan AI Visibility Audit — $350 one-time:</strong> buyer questions sampled 5–10 times each, six-gap diagnosis, reputation-roots review, 30/60/90 fix list.</li><li><strong>Ongoing AI SEO — $297/month:</strong> one topic cluster per month, monthly share-of-voice report.</li></ul>` +
+    `<h2>Pricing questions, answered exactly</h2>` +
+    `<h3>How much does an AI receptionist cost?</h3><p>Starter is $497 setup + $199/month, Standard is $997 setup + $349/month with calendar booking and reminders, and Pro is $1,500 setup + $549/month for multi-location answering with CRM updates.</p>` +
+    `<h3>How much does a business website cost?</h3><p>A 5-page website is $1,200, a 10-page website with booking is $2,500, and a custom website or online store is $4,500.</p>` +
+    `<h3>How much does a chatbot or WhatsApp agent cost?</h3><p>A chatbot/WhatsApp agent trained on your business is $750 setup + $99/month. Missed-call text-back on its own is $99–$149/month.</p>` +
+    `<h3>How much does local SEO cost?</h3><p>Local SEO Starter is $497/month and Growth is $897/month, including Google Business Profile work, local pages and a monthly report.</p>` +
+    `<h3>How much does AI SEO cost?</h3><p>The Xavan AI Visibility Audit is $350 one-time — buyer questions sampled 5–10 times each, a six-gap diagnosis and a reputation-roots review. Ongoing AI SEO is $297/month. No ranking or citation in AI answers is guaranteed.</p>` +
+    `<h3>Are these final prices?</h3><p>These are the published starting prices. Your final price is confirmed on a free 15-minute call and sent to you in writing afterwards, with no obligation.</p>` +
     // Real testimonials (2026-12-18, permission confirmed). Mirror of
     // src/data/testimonials.ts — change both. 360 ArkiDesign: video work
     // only, no website link.
@@ -168,6 +176,18 @@ written.push(renderPage({
     `<blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote>` +
     `<blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote>` +
     `<p><a href="/quote" target="_blank" rel="noopener noreferrer">Get instant pricing</a> · <a href="/ai-receptionist-vs-answering-service" target="_blank" rel="noopener noreferrer">AI receptionist vs answering service</a> · <a href="/" target="_blank" rel="noopener noreferrer">Home</a></p>`,
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      ["How much does an AI receptionist cost?", "Starter is $497 setup + $199/month, Standard is $997 setup + $349/month with calendar booking and reminders, and Pro is $1,500 setup + $549/month for multi-location answering with CRM updates."],
+      ["How much does a business website cost?", "A 5-page website is $1,200, a 10-page website with booking is $2,500, and a custom website or online store is $4,500."],
+      ["How much does a chatbot or WhatsApp agent cost?", "A chatbot/WhatsApp agent trained on your business is $750 setup + $99/month. Missed-call text-back on its own is $99–$149/month."],
+      ["How much does local SEO cost?", "Local SEO Starter is $497/month and Growth is $897/month, including Google Business Profile work, local pages and a monthly report."],
+      ["How much does AI SEO cost?", "The Xavan AI Visibility Audit is $350 one-time — buyer questions sampled 5–10 times each, a six-gap diagnosis and a reputation-roots review. Ongoing AI SEO is $297/month. No ranking or citation in AI answers is guaranteed."],
+      ["Are these final prices?", "These are the published starting prices. Your final price is confirmed on a free 15-minute call and sent to you in writing afterwards, with no obligation."],
+    ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+  },
 }));
 
 
@@ -359,7 +379,7 @@ const homeBlogLinks = `<p><a href="/pricing" target="_blank" rel="noopener noref
 // React replaces it on load.
 // Testimonials mirror src/data/testimonials.ts (2026-12-18, permission
 // confirmed; 360 ArkiDesign video work only, no website link).
-const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions is a growing AI agency. AI systems for distinguished businesses — built on secure cloud, measured by data. Our team's core services are AI receptionists and chat agents, business websites, and automation for businesses in the USA, Canada and Australia.</p><p>Founder credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, completed December 2026) and completed the Deloitte Data Analytics Forage Virtual Experience Program (December 2026).</p><h2>Trusted by the businesses we build for</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><p><a href="/pricing" target="_blank" rel="noopener noreferrer">See all prices</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p></main>`;
+const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</p><p>Founder credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, completed December 2026) and completed the Deloitte Data Analytics Forage Virtual Experience Program (December 2026).</p><h2>Trusted by the businesses we build for</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><p><a href="/pricing" target="_blank" rel="noopener noreferrer">See all prices</a> · <a href="/quote" target="_blank" rel="noopener noreferrer">Get Instant Pricing</a> · <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a></p></main>`;
 writeFileSync(homePath, homeHtml
   .replace('<div id="root"></div>', `<div id="root">${homeSnapshot}</div>`)
   .replace("</noscript>", `${homeBlogLinks}</noscript>`));
@@ -370,14 +390,14 @@ const latestPostDate = posts.map((p) => p.date).sort().at(-1);
 const sitemapUrls = [
   { loc: `${SITE}/`, lastmod: latestPostDate, changefreq: "weekly", priority: "1.0" },
   { loc: `${SITE}/quote`, lastmod: latestPostDate, changefreq: "monthly", priority: "0.9" },
-  { loc: `${SITE}/pricing`, lastmod: "2026-12-18", changefreq: "monthly", priority: "0.9" },
+  { loc: `${SITE}/pricing`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.9" },
   { loc: `${SITE}/blog`, lastmod: latestPostDate, changefreq: "weekly", priority: "0.9" },
   { loc: `${SITE}/missed-call-calculator`, lastmod: "2026-12-19", changefreq: "monthly", priority: "0.8" },
   { loc: `${SITE}/demo`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.9" },
   { loc: `${SITE}/integrations`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
   { loc: `${SITE}/bilingual-ai-receptionist`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
   { loc: `${SITE}/case-studies`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
-  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: ["ai-seo", "ai-receptionist-for-small-business"].includes(p.slug) ? "2026-12-20" : "2026-12-19", changefreq: "monthly", priority: "0.8" })),
+  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: ["ai-seo", "ai-receptionist-for-small-business", "ai-receptionist-cost"].includes(p.slug) ? "2026-12-20" : "2026-12-19", changefreq: "monthly", priority: "0.8" })),
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date, changefreq: "monthly", priority: "0.7" })),
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls

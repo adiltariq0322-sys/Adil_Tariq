@@ -12,7 +12,7 @@ const Footer = memo(() => (
         className="font-heading font-bold text-lg neon-text"
       >
         Xavan Solutions
-        <span className="block mt-1 text-[10px] sm:text-xs font-body font-normal text-muted-foreground">AI systems for distinguished businesses — secure cloud, measured by data.</span>
+        <span className="block mt-1 max-w-md text-[10px] sm:text-xs font-body font-normal text-muted-foreground">Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</span>
       </motion.p>
 
       <div className="flex items-center gap-3 sm:gap-4">

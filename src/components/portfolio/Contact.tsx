@@ -7,6 +7,18 @@ const WHATSAPP_NUMBER = "923706710778";
 
 type FormFields = "name" | "email" | "subject" | "message";
 
+// Self-reported attribution (AI SEO measurement): optional, sent with the
+// lead so AI-answer referrals are visible even when analytics undercounts.
+export const HEAR_ABOUT_OPTIONS = [
+  "ChatGPT",
+  "Perplexity",
+  "Google AI",
+  "Google search",
+  "LinkedIn",
+  "Referral",
+  "Other",
+] as const;
+
 const Contact = memo(() => {
   const [focused, setFocused] = useState<string | null>(null);
   const [formData, setFormData] = useState<Record<FormFields, string>>({
@@ -15,6 +27,7 @@ const Contact = memo(() => {
     subject: "",
     message: "",
   });
+  const [hearAbout, setHearAbout] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -46,6 +59,7 @@ const Contact = memo(() => {
           email: formData.email.trim(),
           subject: formData.subject.trim(),
           message: formData.message.trim(),
+          hearAbout: hearAbout || undefined,
         }),
       });
       const data = await resp.json().catch(() => ({}));
@@ -55,6 +69,7 @@ const Contact = memo(() => {
 
       toast({ title: "✅ Thank you! We'll reply within 24 hours.", description: "Your message is on its way to Xavan Solutions." });
       setFormData({ name: "", email: "", subject: "", message: "" });
+      setHearAbout("");
       setFocused(null);
       setSent(true);
       setTimeout(() => setSent(false), 6000);
@@ -197,6 +212,22 @@ const Contact = memo(() => {
                 )}
               </div>
             ))}
+            <div>
+              <label htmlFor="contact-hear-about" className="block text-xs sm:text-sm text-muted-foreground mb-2">
+                How did you hear about us? <span className="text-muted-foreground/70">(optional)</span>
+              </label>
+              <select
+                id="contact-hear-about"
+                value={hearAbout}
+                onChange={(e) => setHearAbout(e.target.value)}
+                className="w-full bg-transparent border border-border rounded-lg px-3 sm:px-4 py-3 text-xs sm:text-sm text-foreground focus:border-neon-emerald focus:outline-none transition-colors duration-300 min-h-[44px]"
+              >
+                <option value="">Select one</option>
+                {HEAR_ABOUT_OPTIONS.map((option) => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
+            </div>
             <button
               type="submit"
               disabled={isSubmitting}
