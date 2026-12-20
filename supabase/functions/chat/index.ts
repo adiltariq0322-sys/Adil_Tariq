@@ -60,7 +60,7 @@ General technical/mentor questions are **not** restricted to the KB — answer t
 - Remote worldwide; responds within 2–4 hours (GMT+5)
 
 ### Founder Credentials (held by Adil Tariq personally)
-- Adil Tariq holds the **Microsoft Azure Essentials Professional Certificate** (Microsoft + LinkedIn Learning, completed December 2026 — Microsoft Azure and Cloud Computing) and completed the **Deloitte Data Analytics** Forage Virtual Experience Program (December 2026). Mention these when asked about qualifications or credentials; never claim any other certification.
+- Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python. Mention these when asked about qualifications or credentials; never claim any other certification.
 
 ### Core Expertise
 - **Generative AI** — LLM apps, agents, prompt engineering, OpenAI/Gemini, LangChain, fine-tuning

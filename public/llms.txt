@@ -50,7 +50,7 @@ A: Through the contact form on https://xavansolutions.com, WhatsApp, or email ad
 A: Pricing is scope-based — a free consultation and a custom quote are provided within 24 hours.
 
 **Q: How much experience does Adil Tariq have?**
-A: Adil Tariq has 3 years of experience building RAG and agentic AI systems. His founder credentials are the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026) and the Deloitte Data Analytics Forage Virtual Experience Program (December 2026). He is completing a BS in Computer Science, expected in 2027.
+A: Adil Tariq has 3 years of experience building RAG and agentic AI systems. His founder credentials are the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python. He is completing a BS in Computer Science, expected in 2027.
 
 **Q: What projects has Xavan Solutions built?**
 A: 20 projects are listed on the site, including a smart school management system with QR-card attendance, AdilGPT, an AI skin specialist, an AI customer support agent, and websites for SOLSTICE ESTATES, EverShine, Azeem Inspiration Institute, NICE Fast Food & Broast, Aurelle Restaurant and Marbrook Estates.
@@ -124,7 +124,7 @@ A: Usually not. Most businesses keep their existing number and forward unanswere
   - [AI agent setup for small business: half of owners have one, most can't set it up](https://xavansolutions.com/blog/ai-agent-setup-for-small-business)
   - [AI phone answering for restaurants: stop losing Friday-night calls](https://xavansolutions.com/blog/ai-phone-answering-for-restaurants)
 - [Products](https://xavansolutions.com/#products): Smart School Management System — QR gate attendance, fees with WhatsApp slips, online results and admissions, and a parent dashboard with no app to install. From Rs 2,999/month (Starter up to 150 students; Growth Rs 5,000 up to 400; Pro Rs 10,000 for 400+); live pilot in Lahore with a public demo.
-- [About](https://xavansolutions.com/#about): The growing agency team, mission, and founder credentials — Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, completed December 2026) and completed the Deloitte Data Analytics Forage Virtual Experience Program (December 2026)
+- [About](https://xavansolutions.com/#about): The growing agency team, mission, and founder credentials — Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python
 - [Core Services](https://xavansolutions.com/#services): AI receptionists and chat agents, business websites, and automation first, with supporting services around the core
 - [Projects](https://xavansolutions.com/#projects): Case studies with metrics and outcomes
 - [Skills](https://xavansolutions.com/#skills): Tech stack and tooling

@@ -141,6 +141,45 @@ const About = memo(() => (
               </p>
             </div>
           </div>
+          <div className="flex gap-4">
+            <div className="shrink-0 w-12 h-12 rounded-full neon-border flex items-center justify-center">
+              <Award className="w-6 h-6 text-neon-emerald" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-heading font-semibold text-base sm:text-lg text-foreground">
+                Cloud Computing
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                DigiSkills · Completed with 99.81%
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-4">
+            <div className="shrink-0 w-12 h-12 rounded-full neon-border flex items-center justify-center">
+              <Award className="w-6 h-6 text-neon-emerald" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-heading font-semibold text-base sm:text-lg text-foreground">
+                Data Analytics and Business Intelligence
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                DigiSkills · Completed
+              </p>
+            </div>
+          </div>
+          <div className="flex gap-4">
+            <div className="shrink-0 w-12 h-12 rounded-full neon-border flex items-center justify-center">
+              <Award className="w-6 h-6 text-neon-emerald" aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-heading font-semibold text-base sm:text-lg text-foreground">
+                Artificial Intelligence using Python
+              </h3>
+              <p className="text-sm text-muted-foreground mt-1">
+                DigiSkills · Completed
+              </p>
+            </div>
+          </div>
         </div>
       </motion.div>
 
