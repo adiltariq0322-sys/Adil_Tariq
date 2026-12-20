@@ -432,7 +432,9 @@ export function CaseStudiesPage() {
           <Link to="/integrations" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">integrations</Link>{" "}
           against your own stack, and see{" "}
           <Link to="/pricing" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">published pricing</Link>{" "}
-          before any call. Then our team builds the demo on your own services and booking rules.
+          before any call. You can also find Xavan Solutions listed on{" "}
+          <a href="https://clutch.co/profile/xavan-solutions" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">Clutch</a>.
+          Then our team builds the demo on your own services and booking rules.
         </p>
       </Section>
     </Shell>

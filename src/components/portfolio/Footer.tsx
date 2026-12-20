@@ -25,6 +25,9 @@ const Footer = memo(() => (
         <a href="/blog" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
           Blog
         </a>
+        <a href="https://clutch.co/profile/xavan-solutions" target="_blank" rel="noopener noreferrer" className="text-[10px] sm:text-xs text-muted-foreground hover:text-foreground transition-colors">
+          Clutch
+        </a>
         {[
           { icon: Linkedin, href: "https://www.linkedin.com/in/adil-tariq-ai/", label: "LinkedIn" },
           { icon: Github, href: "https://github.com/adiltariq234", label: "GitHub" },

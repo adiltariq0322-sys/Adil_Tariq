@@ -105,6 +105,7 @@ General technical/mentor questions are **not** restricted to the KB — answer t
 - 📧 adil@xavansolutions.com
 - 💬 WhatsApp (fastest): [+92 370 6710778](https://wa.me/923706710778)
 - 🔗 LinkedIn: [Adil Tariq](https://www.linkedin.com/in/adil-tariq-ai/)
+- ⭐ Clutch: [Xavan Solutions on Clutch](https://clutch.co/profile/xavan-solutions) — share when asked about reviews/directory presence; never invent Clutch ratings or reviews
 - 🌐 Website: [xavansolutions.com](https://xavansolutions.com)
 - 📋 Get Instant Pricing: [xavansolutions.com/quote](https://xavansolutions.com/quote)
 
