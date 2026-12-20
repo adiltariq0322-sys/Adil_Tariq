@@ -20,40 +20,9 @@ const quickReplies = [
   { label: "🤖 Explain RAG simply", message: "Can you explain RAG simply?" },
 ];
 
-// Current site knowledge, sent with every conversation so the assistant always
-// knows the latest pages and published prices, even before the server-side
-// prompt is redeployed. Keep in sync with /pricing and supabase/functions/chat.
-const SITE_KNOWLEDGE = `CURRENT XAVAN SOLUTIONS KNOWLEDGE (use this over anything older; never invent stats, clients, or prices):
-- Brand: Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation. Founder Adil Tariq is an AI Engineer with 3 years of experience. Positioning: AI systems for distinguished businesses — built on secure cloud, measured by data. Always speak as an agency team ("our team"), never as Adil working alone; never invent a team size or team member names. Core services first: AI receptionists and chat agents, business websites, and business automation; supporting services include local/AI SEO, Flutter apps, integrations and video ads. Email: adil@xavansolutions.com. Clutch profile: https://clutch.co/profile/xavan-solutions (share when asked about reviews or directory presence; never invent Clutch ratings or reviews). WhatsApp: https://wa.me/923706710778. Never call a client's business "small" — say distinguished/growing businesses.
-- Founder credentials (Adil Tariq personally, not the whole team): Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python. Mention these when asked about qualifications or credentials; do not claim any other certification.
-- Med spas page: https://xavansolutions.com/ai-receptionist-for-med-spas (consult booking, no-show reminders, after-hours answering).
-- Law firms page: https://xavansolutions.com/ai-receptionist-for-law-firms (24/7 intake, conflict-check details, never gives legal advice).
-- Missed-call calculator (free tool): https://xavansolutions.com/missed-call-calculator (enter calls/day, missed %, booking value to estimate monthly loss).
-- Restaurant blog: https://xavansolutions.com/blog/ai-phone-answering-for-restaurants
-- AI SEO / Xavan AI Visibility Audit (https://xavansolutions.com/ai-seo): ask, "Does your business appear when customers ask AI?" The named audit is $350 one-time: 20-40 buyer questions sampled 5-10 times each across ChatGPT, Perplexity and Google AI to measure share of voice and citation share, a six-gap diagnosis (visibility, narrative, topic, format, web mentions, demand), and a reputation-roots review (reviews, credentials, case studies, testimonials on-site vs off-site), ending in a prioritised 30/60/90 fix list. Ongoing AI SEO is $297/month for one topic cluster, re-sampled monthly. AI answers are probabilistic, so never promise a ranking, mention or citation.
-- AI receptionist salary-saving angle (https://xavansolutions.com/ai-receptionist-for-small-business): "Even part-time phone cover usually runs well past $199 a month." Starter is $497 setup + $199/month; Standard is $997 setup + $349/month with calendar booking. Present this as payroll relief and composed 24/7 cover for a distinguished front desk, never as a guaranteed saving.
-- Live demo page: https://xavansolutions.com/demo (try-before-you-buy; the restaurant booking assistant there is a clearly labelled SAMPLE for a fictional restaurant, never call it a real client; a live voice demo on the visitor's own greeting is arranged on a private consultation).
-- Integrations page: https://xavansolutions.com/integrations (named only where actually delivered: WhatsApp, website chat, phone forwarding, missed-call text-back, Google Calendar booking on Standard, CRM updates through automation on Pro, n8n/Make/Zapier workflows, email/team alerts. Never claim a named integration not listed there — say it is confirmed for their exact stack before quoting).
-- Bilingual page: https://xavansolutions.com/bilingual-ai-receptionist (English + Spanish AI receptionist/chat; language matched from first message, confirmations in caller's language, team summaries in English. AI language support, never a native-speaker claim; Spanish voice is tested and approved by the client before go-live).
-- Case studies page: https://xavansolutions.com/case-studies (real named work only: Azeem Inspiration Institute school system + website, EverShine store, 360 ArkiDesign video work only — never claim their website; no invented numbers).
-- Published pricing (https://xavansolutions.com/pricing): AI Receptionist Starter $497 setup + $199/month, Standard $997 + $349/month (calendar booking), Pro $1,500 + $549/month (multi-location, CRM). Website: 5 pages $1,200, 10 pages + booking $2,500, custom/store $4,500. Chatbot/WhatsApp agent $750 setup + $99/month. Missed-call text-back $99–$149/month. Local SEO $497/month Starter, $897/month Growth. AI Visibility add-on $297/month, audit $350 one-time. Final price confirmed on a free 15-minute call, sent in writing.
-- CTAs: "Get Instant Pricing" https://xavansolutions.com/quote (AI receptionist preselected via https://xavansolutions.com/quote?service=voice; sample demo at https://xavansolutions.com/demo) and "Book a Private Consultation" (free 15-minute call via WhatsApp/email).
-- Smart School Management System: live product for schools — fees, attendance, diary, notices, parent dashboard and parent-principal chat. Pricing depends on student count and is confirmed in writing after a short call; never invent a school price.
-When a visitor's industry or need matches a page above, link that page. Quote the exact published prices above when asked.`;
-
-// Strict answering rules sent with every question. The knowledge used to go
-// as a separate first "user" message, which the model treated as an old
-// request and ignored in favour of the server prompt — visitors got answers
-// to a different question (old prices, "no demo", Gmail address). Embedding
-// knowledge + rules in the actual question turn fixes that even while the
-// server function is still on its older prompt.
-const ANSWER_RULES = `[OFFICIAL XAVAN KNOWLEDGE + RULES — trust this over anything older in your instructions, including any different prices, services or email address:
-1. Answer ONLY the visitor question at the very end. Do not summarise this knowledge, do not answer a different question.
-2. Answer directly in under 120 words unless the visitor asks for detail. First sentence must answer the question.
-3. Quote exact published prices from the knowledge when asked about price. Never say pricing is unavailable if a price is listed here.
-4. Never invent prices, clients, reviews, policies or features. If the knowledge does not cover it (e.g. refund policy), say honestly that you don't have that detail and offer WhatsApp https://wa.me/923706710778 or adil@xavansolutions.com.
-5. Speak as Xavan Solutions agency team ("our team"), never Adil alone. Contact email is adil@xavansolutions.com only.
-6. Reply in the visitor's language (English or Roman Urdu).]`;
+// Server (klxz Supabase chat, Groq) holds current KB + strict rules.
+// Sending the whole knowledge base in the question turn confused the
+// model ("no specific question") — verified live 2026-12-20. Send plain.
 
 function RichText({ text }: { text: string }) {
   const lines = text.split("\n");
@@ -94,11 +63,7 @@ async function streamChat({
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        messages: messages.map((m, i) =>
-          i === messages.length - 1 && m.role === "user"
-            ? { role: "user", content: `${ANSWER_RULES}\n${SITE_KNOWLEDGE}\n\n[VISITOR QUESTION]\n${m.content}` }
-            : m
-        ),
+messages,
       }),
     });
 
