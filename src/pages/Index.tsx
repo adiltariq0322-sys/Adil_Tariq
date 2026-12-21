@@ -1,8 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ScrollProgress from "@/components/portfolio/ScrollProgress";
 import Navbar from "@/components/portfolio/Navbar";
 import Hero from "@/components/portfolio/Hero";
-import WhatsAppButton from "@/components/portfolio/WhatsAppButton";
 import SectionDivider from "@/components/portfolio/SectionDivider";
 import TechMarquee from "@/components/portfolio/TechMarquee";
 import About from "@/components/portfolio/About";
@@ -25,22 +24,15 @@ import SectionReveal from "@/components/portfolio/SectionReveal";
 // first paint is only hero-height, so on refresh the browser's scroll
 // restoration clamps to that short page and throws the visitor back to the
 // hero photo instead of where they were (Adil reported exactly this).
-// Full height on first render = restoration lands correctly. Only the
-// chatbot (heavy, fixed-position, no layout impact) stays lazy.
-const AIChatbot = lazy(() => import("@/components/portfolio/AIChatbot"));
-
+// Full height on first render = restoration lands correctly. The chatbot
+// and WhatsApp button are lazy and site-wide in App.tsx.
 const Index = () => {
-  const [chatReady, setChatReady] = useState(false);
   const [showSticky, setShowSticky] = useState(false);
   useEffect(() => {
     const onScroll = () => setShowSticky(window.scrollY > 640);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  useEffect(() => {
-    const t = window.setTimeout(() => setChatReady(true), 2500);
-    return () => window.clearTimeout(t);
   }, []);
   // BeyondSEO 2026-12-04: sub-pages rewrite title/canonical/meta in
   // effects and never restore them, so SPA navigation back home kept
@@ -141,10 +133,9 @@ const Index = () => {
       <a href="/quote?service=voice" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm bg-primary text-primary-foreground font-heading font-semibold text-sm">Get Instant Pricing</a>
       <a href="#contact" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm border border-secondary/50 font-heading font-semibold text-sm text-foreground">Private Demo</a>
     </div>
-    <WhatsAppButton />
-    <Suspense fallback={null}>
-      {chatReady && <Suspense fallback={null}><AIChatbot /></Suspense>}
-    </Suspense>
+    {/* Chatbot + WhatsApp now mount site-wide in App.tsx
+        (GlobalContactWidgets) — do not re-add them here or the
+        homepage will show duplicates. */}
   </div>
   );
 };

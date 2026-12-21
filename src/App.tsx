@@ -2,7 +2,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MotionConfig } from "framer-motion";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Index from "./pages/Index.tsx";
@@ -22,6 +22,31 @@ const DemoPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ defaul
 const IntegrationsPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ default: m.IntegrationsPage })));
 const BilingualPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ default: m.BilingualPage })));
 const CaseStudiesPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ default: m.CaseStudiesPage })));
+// Site-wide contact widgets (2026-12-20): the chatbot and WhatsApp button
+// used to live only in Index.tsx, so /pricing, /demo and every service
+// page — exactly where outreach sends prospects — had no way to chat.
+// They now mount once at App level for every route. Both stay lazy and
+// delayed so first paint / page speed are unaffected. /adilgpt is itself
+// a full-page chat, so the floating widgets are skipped there.
+const AIChatbot = lazy(() => import("@/components/portfolio/AIChatbot"));
+const WhatsAppButton = lazy(() => import("@/components/portfolio/WhatsAppButton"));
+
+function GlobalContactWidgets() {
+  const { pathname } = useLocation();
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(true), 2500);
+    return () => window.clearTimeout(t);
+  }, []);
+  if (!ready || pathname === "/adilgpt") return null;
+  return (
+    <Suspense fallback={null}>
+      <WhatsAppButton />
+      <AIChatbot />
+    </Suspense>
+  );
+}
+
 // Toasters are not needed for first paint; load after the page.
 const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ default: m.Toaster })));
 const Sonner = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
@@ -199,6 +224,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          <GlobalContactWidgets />
         </BrowserRouter>
       </TooltipProvider>
     </LanguageProvider>
