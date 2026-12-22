@@ -41,6 +41,6 @@ If you run an HVAC, plumbing, electrical, or roofing company in the USA, Canada,
 
 I am Adil Tariq, a Lahore-based AI engineer with three years in AI, working remotely with clients in the USA, Canada, Australia, Dubai, and worldwide under my brand Xavan Solutions. I build AI voice receptionists, WhatsApp AI agents, RAG chatbots, LLM agents, and business automation with Python, LangChain, LangGraph, FastAPI, MCP, Groq, and Qdrant — and a chatbot trained on your own business information can cut support costs by up to 60%.
 
-If missed calls are costing your company jobs, look at [the AI services I offer home-service and small businesses](/#services), then [request a quote for an AI receptionist for your HVAC or plumbing company](/quote) — tell me when your calls go unanswered, and I will tell you honestly whether an agent is the right fix.
+If missed calls are costing your company jobs, look at [the AI services our team offers home-service and distinguished businesses](/#services), then [request a quote for an AI receptionist for your HVAC or plumbing company](/quote) — tell me when your calls go unanswered, and I will tell you honestly whether an agent is the right fix.
 
 Related: [missed call text back for small business](/blog/missed-call-text-back-for-small-business).

@@ -143,7 +143,7 @@ const AiSkinSpecialist = () => {
           Want an AI assistant like this for your business?
         </h2>
         <p className="text-muted-foreground mt-3 leading-relaxed">
-          I build AI agents, chatbots and automation for small businesses. See what
+          I build AI agents, chatbots and automation for distinguished businesses. See what
           yours would cost — or tell me what your team spends its time on.
         </p>
         <div className="flex flex-wrap justify-center gap-3 mt-6">

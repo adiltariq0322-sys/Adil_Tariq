@@ -9,7 +9,7 @@ date: 2026-12-07
 
 If you run a small or mid-size school, your day probably starts with a register. Teachers mark attendance by hand, the clerk chases fee defaulters from a notebook, and on result day parents queue at the office window. None of that is teaching — it is paperwork, and it is exactly what a school management system is built to remove.
 
-I build [business automation and websites for small businesses](/#services), and the system I am most proud of right now is one made specifically for schools. It is live today with a public demo, and a pilot is running at an institute in Lahore. Here is what it does, in plain words.
+I build [business automation and websites for distinguished businesses](/#services), and the system I am most proud of right now is one made specifically for schools. It is live today with a public demo, and a pilot is running at an institute in Lahore. Here is what it does, in plain words.
 
 ## Attendance that marks itself
 
@@ -52,4 +52,4 @@ You do not have to take my word for any of this. [Book a guided live demo](/quot
 
 If it looks like the register your school has been waiting for, [get a quote](/quote) or message me and I will walk you through a ten-minute live demo for your school.
 
-— Adil Tariq, Xavan Solutions, Lahore (working with schools and small businesses remotely)
+— Adil Tariq, Xavan Solutions, Lahore (working with schools and distinguished businesses remotely)
