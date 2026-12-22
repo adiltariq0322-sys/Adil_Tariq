@@ -26,6 +26,7 @@ import missedCallTextBackMd from "../content/blog/missed-call-text-back-for-smal
 import appointmentRemindersMd from "../content/blog/ai-appointment-reminders-for-small-business.md?raw";
 import agentSetupMd from "../content/blog/ai-agent-setup-for-small-business.md?raw";
 import restaurantPhoneMd from "../content/blog/ai-phone-answering-for-restaurants.md?raw";
+import autoRepairMd from "../content/blog/ai-receptionist-for-auto-repair-shops.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -326,6 +327,17 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(restaurantPhoneMd),
+  },
+  {
+    slug: "ai-receptionist-for-auto-repair-shops",
+    title: "AI receptionist for auto repair shops: book the bay before the caller tries the next shop",
+    excerpt:
+      "An AI receptionist for auto repair shops answers overflow and after-hours calls, captures vehicle and concern details, books real open slots, and never diagnoses a car over the phone.",
+    date: "2026-12-22",
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(autoRepairMd),
   },
 ];
 
