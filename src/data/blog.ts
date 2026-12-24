@@ -27,6 +27,7 @@ import appointmentRemindersMd from "../content/blog/ai-appointment-reminders-for
 import agentSetupMd from "../content/blog/ai-agent-setup-for-small-business.md?raw";
 import restaurantPhoneMd from "../content/blog/ai-phone-answering-for-restaurants.md?raw";
 import autoRepairMd from "../content/blog/ai-receptionist-for-auto-repair-shops.md?raw";
+import walkthrough3dMd from "../content/blog/3d-walkthrough-website-for-listings.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -338,6 +339,17 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(autoRepairMd),
+  },
+  {
+    slug: "3d-walkthrough-website-for-listings",
+    title: "3D walkthrough websites: buyers walk through your listing before they call",
+    excerpt:
+      "People built 473 games and 3D worlds with GPT-6.3 Astra in ten days. The same browser 3D can let buyers walk through a listing, restaurant or clinic before they call.",
+    date: "2026-12-24",
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(walkthrough3dMd),
   },
 ];
 
