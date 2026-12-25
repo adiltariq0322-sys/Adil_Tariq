@@ -109,20 +109,20 @@ const written = [];
 written.push(renderPage({
   path: "/quote",
   title: "Get Instant Pricing — Websites, AI Agents & Automation | Xavan Solutions",
-  description: "Instant pricing for business websites, AI voice receptionists, chatbots and automation for small businesses in the USA, Canada, Australia and worldwide. Free 15-minute call.",
-  snapshot: `<h1>Get Instant Pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for small businesses in the USA, Canada, Australia and worldwide. See instant pricing, then book a free 15-minute call.</p><p><a href="/pricing">See all prices</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
+  description: "Instant pricing for business websites, AI voice receptionists, chatbots and automation for distinguished businesses in the USA, Canada, Australia and worldwide. Free 15-minute call.",
+  snapshot: `<h1>Get Instant Pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for distinguished businesses in the USA, Canada, Australia and worldwide. See instant pricing, then book a free 15-minute call.</p><p><a href="/pricing">See all prices</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/blog",
   title: "Blog — AI, automation & practical guides | Xavan Solutions",
-  description: "Practical guides on AI chatbots, voice receptionists, WhatsApp agents and business automation for small businesses.",
+  description: "Practical guides on AI chatbots, voice receptionists, WhatsApp agents and business automation for distinguished businesses.",
   snapshot: `<h1>Blog — AI, automation &amp; practical guides</h1><ul>${posts.map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a> — ${esc(p.excerpt)}</li>`).join("")}</ul>`,
 }));
 written.push(renderPage({
   path: "/adilgpt",
   title: "AdilGPT — Production-Ready AI Assistant | Xavan Solutions",
-  description: "AdilGPT is a production-ready AI assistant case study by Adil Tariq (Xavan Solutions) — RAG chatbots and AI agents for small businesses.",
-  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>A production-ready AI assistant case study. RAG chatbots and AI agents built for small businesses in the USA, Canada, Australia and worldwide.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
+  description: "AdilGPT is a production-ready AI assistant case study by Adil Tariq (Xavan Solutions) — RAG chatbots and AI agents for distinguished businesses.",
+  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>A production-ready AI assistant case study. RAG chatbots and AI agents built for distinguished businesses in the USA, Canada, Australia and worldwide.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/ai-skin-specialist",
@@ -133,8 +133,8 @@ written.push(renderPage({
 written.push(renderPage({
   path: "/noir-pantry",
   title: "Noir Pantry — AI Shopping Agent Case Study | Xavan Solutions",
-  description: "Noir Pantry case study: an AI shopping agent built by Adil Tariq (Xavan Solutions) for small-business e-commerce.",
-  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for small-business e-commerce.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
+  description: "Noir Pantry case study: an AI shopping agent built by Adil Tariq (Xavan Solutions) for distinguished e-commerce brands.",
+  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for distinguished e-commerce brands.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
 }));
 
 
@@ -373,16 +373,26 @@ posts.forEach((p, i) => {
 const homePath = join(dist, "index.html");
 const homeHtml = readFileSync(homePath, "utf8");
 if (!homeHtml.includes("</noscript>")) throw new Error("prerender: homepage noscript not found");
-const homeBlogLinks = `<p><a href="/pricing">Pricing</a> · <a href="/local-seo">Local SEO</a> · <a href="/ai-seo">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service">AI receptionist vs answering service</a> · <a href="/missed-call-calculator">Missed call calculator</a> · <a href="/demo">Live demo</a> · <a href="/integrations">Integrations</a> · <a href="/bilingual-ai-receptionist">Bilingual AI receptionist</a> · <a href="/case-studies">Case studies</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.h1)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul>`;
+const homeBlogLinks = `<p><a href="/pricing">Pricing</a> · <a href="/local-seo">Local SEO</a> · <a href="/ai-seo">AI SEO</a> · <a href="/ai-receptionist-vs-answering-service">AI receptionist vs answering service</a> · <a href="/missed-call-calculator">Missed call calculator</a> · <a href="/demo">Live demo</a> · <a href="/integrations">Integrations</a> · <a href="/bilingual-ai-receptionist">Bilingual AI receptionist</a> · <a href="/case-studies">Case studies</a></p><p>Services by industry:</p><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.label)}</a></li>`).join("")}</ul><p>Latest articles:</p><ul>${[...posts].sort((a, b) => b.date.localeCompare(a.date)).map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")}</ul>`;
 // Homepage static snapshot inside #root (same pattern as other routes):
 // crawlers get a real single h1 + intro + internal links without JS;
 // React replaces it on load.
 // Testimonials mirror src/data/testimonials.ts (2026-12-18, permission
 // confirmed; 360 ArkiDesign video work only, no website link).
-const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</p><p>Founder credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python.</p><h2>Trusted by the businesses we build for</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><p>AI Receptionist from $497 setup + $199/mo. <a href="/demo">Try the sample demo</a> · <a href="/pricing">See all published prices</a> · <a href="/quote?service=voice">Get Instant Pricing</a> · <a href="/blog">Blog</a></p></main>`;
+const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · <a href="/quote">Instant pricing</a></p><p>Founder credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python.</p><h2>Real clients. Real words.</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><h2>Choose the system you need</h2><p>AI voice receptionists and chat agents that answer and book every enquiry, business websites that turn searches into calls, and automation that follows up before leads go cold. AI Receptionist from $497 setup + $199/month; full numbers on the <a href="/pricing">pricing page</a>.</p><h2>Find your industry</h2><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.label)}</a></li>`).join("")}</ul><h2>Four simple steps</h2><ol><li>Book a private consultation — a free 15-minute call about your business and the calls or enquiries you are losing.</li><li>See a sample first — a working demo on your own services, prices and booking rules before you commit.</li><li>We build and test your system with you, then connect it to your calendar and tools.</li><li>It answers, books and follows up around the clock, with a monthly report in plain numbers.</li></ol><h2>Questions, answered simply</h2><h3>What services does Xavan Solutions offer?</h3><p>Our core services are AI voice receptionists and chat agents, business websites, and business automation. Around that core we also deliver local and AI SEO, Flutter mobile apps, integrations and UGC video ads.</p><h3>How do we start working together?</h3><p>Use the contact form on the website or message us on WhatsApp. You’ll get a free demo and a custom quote within 2 days.</p><h3>How can I contact Xavan Solutions?</h3><p>Email adil@xavansolutions.com, WhatsApp 0370 6710778, or use the contact form on this page — you’ll get a reply within 24 hours.</p><h2>Book a Private Consultation</h2><p>Free 15-minute call, reply within 24 hours. <a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · Email <a href="mailto:adil@xavansolutions.com">adil@xavansolutions.com</a> · WhatsApp <a href="https://wa.me/923706710778">+92 370 6710778</a></p></main>`;
 writeFileSync(homePath, homeHtml
   .replace('<div id="root"></div>', `<div id="root">${homeSnapshot}</div>`)
   .replace("</noscript>", `${homeBlogLinks}</noscript>`));
+
+// Real 404 page: dist/404.html, noindex, same dual CTA as the site.
+{
+  let html = template;
+  html = html.replace(/<title>[\s\S]*?<\/title>/, "<title>Page not found | Xavan Solutions</title>");
+  html = html.replace(/<meta name="description"[^>]*>/, '<meta name="robots" content="noindex" />');
+  html = html.replace(/<link rel="canonical"[^>]*>/, "");
+  html = html.replace('<div id="root"></div>', '<div id="root"><main data-prerender><p>404</p><h1>This page does not exist.</h1><p>The link may be old. Start here instead — no searching needed.</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a></p><p><a href="/">Home</a> · <a href="/pricing">Pricing</a> · <a href="/blog">Blog</a></p></main></div>');
+  writeFileSync(join(dist, "404.html"), html);
+}
 
 // Sitemap: regenerate from the same post list so new posts can never be
 // missing from sitemap.xml again (4 posts were missing on 2026-12-13).
@@ -397,7 +407,7 @@ const sitemapUrls = [
   { loc: `${SITE}/integrations`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
   { loc: `${SITE}/bilingual-ai-receptionist`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
   { loc: `${SITE}/case-studies`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
-  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: ["ai-lead-follow-up", "ai-receptionist-for-med-spas", "dental-answering-service", "ai-receptionist-for-law-firms", "missed-call-text-back"].includes(p.slug) ? "2026-12-25" : ["ai-seo", "ai-receptionist-for-small-business", "ai-receptionist-cost"].includes(p.slug) ? "2026-12-20" : "2026-12-19", changefreq: "monthly", priority: "0.8" })),
+  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: p.updatedAt, changefreq: "monthly", priority: "0.8" })),
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date, changefreq: "monthly", priority: "0.7" })),
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls

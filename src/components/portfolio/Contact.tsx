@@ -102,8 +102,8 @@ const Contact = memo(() => {
           transition={{ duration: 0.6 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald mb-3 font-body">Get Your Private Demo</p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold neon-text shimmer-text">Let's Work Together</h2>
+          <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald mb-3 font-body">Free 15-minute call · reply within 24 hours</p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold neon-text shimmer-text">Book a Private Consultation</h2>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8 sm:gap-10">

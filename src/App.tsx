@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import serviceRegistry from "./data/service-registry.json";
 
 // Heavy sub-pages load on demand so the homepage bundle stays small.
 const AiSkinSpecialist = lazy(() => import("./pages/AiSkinSpecialist.tsx"));
@@ -52,9 +53,10 @@ const Toaster = lazy(() => import("@/components/ui/toaster").then(m => ({ defaul
 const Sonner = lazy(() => import("@/components/ui/sonner").then(m => ({ default: m.Toaster })));
 // Service landing pages from the 2026-12-17 keyword research — one page
 // per buyer pain (seo-for-dentists, missed-call-text-back, ...).
-// Service slugs only — the full services.json (56KB) loads with the lazy
-// ServicePage chunk, not in the homepage bundle.
-const SERVICE_SLUGS = ["seo-for-dentists","missed-call-text-back","ai-receptionist-cost","dental-answering-service","ai-receptionist-for-small-business","ai-receptionist-for-plumbers","ai-receptionist-for-hvac","after-hours-answering-service","ai-receptionist-canada","ai-receptionist-australia","restaurant-website-design","dental-website-design","ai-ugc-video-ads","ai-seo","local-seo","ai-receptionist-vs-answering-service","ai-receptionist-for-med-spas","ai-receptionist-for-law-firms","ai-lead-follow-up"];
+// Service slugs only, from the generated registry (scripts/generate-
+// registry.mjs derives it from services.json at build time) — the full
+// services.json loads with the lazy ServicePage chunk, not the homepage.
+const SERVICE_SLUGS = serviceRegistry.map((p) => p.slug);
 import { faqs as homepageFaqs } from "./components/portfolio/FAQ.tsx";
 
 const queryClient = new QueryClient();

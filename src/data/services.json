@@ -55,6 +55,9 @@
       "dental-website-design"
     ],
     "slug": "seo-for-dentists",
+    "label": "SEO for dentists",
+    "group": "Industries",
+    "updatedAt": "2026-12-19",
     "steps": [
       "Free 15-minute call: we look at how your clinic shows up today",
       "Fix the basics first — profile, listings, and your most-searched treatment pages",
@@ -118,6 +121,9 @@
       "after-hours-answering-service"
     ],
     "slug": "missed-call-text-back",
+    "label": "Missed-call text-back",
+    "group": "Systems",
+    "updatedAt": "2026-12-25",
     "steps": [
       "Free demo: call the sample line and see the text arrive",
       "We write your message together and connect it to your number",
@@ -184,6 +190,9 @@
       "after-hours-answering-service"
     ],
     "slug": "ai-receptionist-cost",
+    "label": "AI receptionist cost",
+    "group": "Systems",
+    "updatedAt": "2026-12-20",
     "steps": [
       "Free demo and a 15-minute call about your call volume and booking flow",
       "Fixed quote confirmed before any work starts",
@@ -252,6 +261,9 @@
       "dental-website-design"
     ],
     "slug": "dental-answering-service",
+    "label": "AI receptionist for dental clinics",
+    "group": "Industries",
+    "updatedAt": "2026-12-25",
     "steps": [
       "Free demo tuned to a dental practice — hear how it handles a booking",
       "We set it up with your treatments, hours and booking rules",
@@ -333,6 +345,9 @@
       "after-hours-answering-service"
     ],
     "slug": "ai-receptionist-for-small-business",
+    "label": "AI receptionist for growing brands",
+    "group": "Systems",
+    "updatedAt": "2026-12-20",
     "spotlight": {
       "eyebrow": "A more considered use of payroll",
       "title": "Even part-time phone cover usually runs well past $199 a month",
@@ -408,6 +423,9 @@
       "ai-receptionist-cost"
     ],
     "slug": "ai-receptionist-for-plumbers",
+    "label": "AI receptionist for plumbers",
+    "group": "Industries",
+    "updatedAt": "2026-12-19",
     "steps": [
       "Free demo: hear it take an emergency call",
       "Set up with your service area, job types and booking rules",
@@ -470,6 +488,9 @@
       "ai-receptionist-cost"
     ],
     "slug": "ai-receptionist-for-hvac",
+    "label": "AI receptionist for HVAC",
+    "group": "Industries",
+    "updatedAt": "2026-12-19",
     "steps": [
       "Free demo: hear it book a no-cooling call",
       "Set up with your service area, job types and on-call rules",
@@ -532,6 +553,9 @@
       "ai-receptionist-cost"
     ],
     "slug": "after-hours-answering-service",
+    "label": "After-hours answering service",
+    "group": "Systems",
+    "updatedAt": "2026-12-19",
     "steps": [
       "Free demo: hear a 9 p.m. booking call handled",
       "Set your hours, urgency rules and booking calendar",
@@ -594,6 +618,9 @@
       "missed-call-text-back"
     ],
     "slug": "ai-receptionist-canada",
+    "label": "AI receptionist in Canada",
+    "group": "Industries",
+    "updatedAt": "2026-12-19",
     "steps": [
       "Free demo and a short call about your calls and booking flow",
       "Build and test together, including French wording if required",
@@ -656,6 +683,9 @@
       "ai-receptionist-cost"
     ],
     "slug": "ai-receptionist-australia",
+    "label": "AI receptionist in Australia",
+    "group": "Industries",
+    "updatedAt": "2026-12-19",
     "steps": [
       "Free demo: hear it take a typical job enquiry",
       "Set up with your trade, service area and booking rules",
@@ -723,6 +753,9 @@
       "ai-receptionist-for-small-business"
     ],
     "slug": "restaurant-website-design",
+    "label": "Restaurant website design",
+    "group": "Industries",
+    "updatedAt": "2026-12-19",
     "steps": [
       "Free 15-minute call: we look at your current menu, ordering and booking flow together",
       "You see a sample demo first — a working restaurant booking assistant (sample demo, not a real client) — before you commit",
@@ -786,6 +819,9 @@
       "missed-call-text-back"
     ],
     "slug": "dental-website-design",
+    "label": "Dental website design",
+    "group": "Industries",
+    "updatedAt": "2026-12-19",
     "steps": [
       "Free 15-minute call: we review your current site and how new patients find and book you today",
       "We agree the treatments the site must win and the booking flow your front desk wants",
@@ -849,6 +885,9 @@
       "missed-call-text-back"
     ],
     "slug": "ai-ugc-video-ads",
+    "label": "AI UGC video ads",
+    "group": "Growth",
+    "updatedAt": "2026-12-19",
     "steps": [
       "Send your product link and tell us who buys it; we study the angles that could work",
       "You approve the hooks and script before anything is produced",
@@ -858,6 +897,9 @@
   },
   {
     "slug": "ai-seo",
+    "label": "AI SEO / AI visibility",
+    "group": "Growth",
+    "updatedAt": "2026-12-20",
     "title": "AI SEO Services — Get Found in AI Answers | Xavan Solutions",
     "description": "AI SEO (AEO/GEO) for distinguished businesses: the Xavan AI Visibility Audit ($350 one-time) measures your share of voice in ChatGPT, Perplexity and Google AI answers; ongoing AI SEO is $297/month. No ranking guarantee.",
     "h1": "AI SEO: be the business AI answers recommend",
@@ -956,6 +998,9 @@
   },
   {
     "slug": "local-seo",
+    "label": "Local SEO",
+    "group": "Growth",
+    "updatedAt": "2026-12-19",
     "title": "Local SEO Services for Small Businesses | Xavan Solutions",
     "description": "Local SEO for small businesses in the USA, Canada and Australia: Google Business Profile, local pages and reviews. Starter $497/month, Growth $897/month.",
     "h1": "Local SEO: be the business nearby customers find first",
@@ -1010,6 +1055,9 @@
   },
   {
     "slug": "ai-receptionist-vs-answering-service",
+    "label": "AI receptionist vs answering service",
+    "group": "Systems",
+    "updatedAt": "2026-12-19",
     "title": "AI Receptionist vs Answering Service — Honest Price Comparison | Xavan Solutions",
     "description": "AI receptionist vs answering service compared honestly: DIY software $19–$449/month, managed answering services $175–$900/month, Xavan done-for-you from $497 setup + $199/month.",
     "h1": "AI receptionist vs answering service: the honest comparison",
@@ -1067,6 +1115,9 @@
   },
   {
     "slug": "ai-receptionist-for-med-spas",
+    "label": "AI receptionist for med spas",
+    "group": "Industries",
+    "updatedAt": "2026-12-25",
     "title": "AI Receptionist for Med Spas — Every Consult Call Answered | Xavan Solutions",
     "description": "An AI receptionist for med spas that answers every call, books consultations, sends reminders and covers after hours — so consult enquiries stop leaking to the next clinic.",
     "h1": "An AI receptionist for med spas, so no consult call goes unanswered",
@@ -1150,6 +1201,9 @@
   },
   {
     "slug": "ai-receptionist-for-law-firms",
+    "label": "AI receptionist for law firms",
+    "group": "Industries",
+    "updatedAt": "2026-12-25",
     "title": "AI Receptionist for Law Firms — 24/7 Intake, No Missed Calls | Xavan Solutions",
     "description": "An AI receptionist for law firms that answers every call, captures intake details and conflict-check fields, and hands urgent matters to your team — without giving legal advice.",
     "h1": "An AI receptionist for law firms, so intake never waits for office hours",
@@ -1237,6 +1291,9 @@
   },
   {
     "slug": "ai-lead-follow-up",
+    "label": "AI lead follow-up (speed to lead)",
+    "group": "Systems",
+    "updatedAt": "2026-12-25",
     "title": "AI Lead Follow-Up & Speed-to-Lead Automation | Xavan Solutions",
     "description": "AI lead follow-up that answers ad, form, DM and missed-call enquiries in seconds to minutes, qualifies and books them, and follows up politely until they reply — warm, opted-in leads only.",
     "h1": "AI lead follow-up: every enquiry answered in seconds, not hours",

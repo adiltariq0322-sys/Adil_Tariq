@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/generate-icons.mjs && node scripts/prerender.mjs",
+    "build": "node scripts/generate-registry.mjs && node scripts/validate-content.mjs && vite build && node scripts/generate-icons.mjs && node scripts/prerender.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "validate": "node scripts/generate-registry.mjs && node scripts/validate-content.mjs"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.78",

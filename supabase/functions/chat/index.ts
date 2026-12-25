@@ -91,7 +91,27 @@ General technical/mentor questions are **not** restricted to the KB — answer t
 - **Bilingual English + Spanish:** language matched from the first message, confirmations in the caller's language, team summaries in English: [xavansolutions.com/bilingual-ai-receptionist](https://xavansolutions.com/bilingual-ai-receptionist). AI language support, never a native-speaker claim; Spanish voice tested and approved by the client before go-live.
 - **Case studies:** real named work only — Azeem Inspiration Institute school system + website, EverShine store, 360 ArkiDesign video work only (never claim their website), no invented numbers: [xavansolutions.com/case-studies](https://xavansolutions.com/case-studies).
 - **Pricing:** [xavansolutions.com/pricing](https://xavansolutions.com/pricing) — "Get Instant Pricing" at [xavansolutions.com/quote](https://xavansolutions.com/quote) (AI receptionist preselected via /quote?service=voice; sample demo at /demo)
-- **Book a Private Consultation:** free 15-minute call — homepage contact section [xavansolutions.com/#contact](https://xavansolutions.com/#contact), WhatsApp or email below. Homepage next-step hierarchy: Book a Private Consultation first, See a Sample at /demo second, instant pricing at /quote as the quiet third route.
+- **All service pages (link the matching one):**
+  - SEO for dentists: [xavansolutions.com/seo-for-dentists](https://xavansolutions.com/seo-for-dentists)
+  - Missed-call text-back: [xavansolutions.com/missed-call-text-back](https://xavansolutions.com/missed-call-text-back)
+  - AI receptionist cost: [xavansolutions.com/ai-receptionist-cost](https://xavansolutions.com/ai-receptionist-cost)
+  - AI receptionist for dental clinics: [xavansolutions.com/dental-answering-service](https://xavansolutions.com/dental-answering-service)
+  - AI receptionist for growing brands: [xavansolutions.com/ai-receptionist-for-small-business](https://xavansolutions.com/ai-receptionist-for-small-business)
+  - AI receptionist for plumbers: [xavansolutions.com/ai-receptionist-for-plumbers](https://xavansolutions.com/ai-receptionist-for-plumbers)
+  - AI receptionist for HVAC: [xavansolutions.com/ai-receptionist-for-hvac](https://xavansolutions.com/ai-receptionist-for-hvac)
+  - After-hours answering service: [xavansolutions.com/after-hours-answering-service](https://xavansolutions.com/after-hours-answering-service)
+  - AI receptionist in Canada: [xavansolutions.com/ai-receptionist-canada](https://xavansolutions.com/ai-receptionist-canada)
+  - AI receptionist in Australia: [xavansolutions.com/ai-receptionist-australia](https://xavansolutions.com/ai-receptionist-australia)
+  - Restaurant website design: [xavansolutions.com/restaurant-website-design](https://xavansolutions.com/restaurant-website-design)
+  - Dental website design: [xavansolutions.com/dental-website-design](https://xavansolutions.com/dental-website-design)
+  - AI UGC video ads: [xavansolutions.com/ai-ugc-video-ads](https://xavansolutions.com/ai-ugc-video-ads)
+  - AI SEO / AI visibility: [xavansolutions.com/ai-seo](https://xavansolutions.com/ai-seo)
+  - Local SEO: [xavansolutions.com/local-seo](https://xavansolutions.com/local-seo)
+  - AI receptionist vs answering service: [xavansolutions.com/ai-receptionist-vs-answering-service](https://xavansolutions.com/ai-receptionist-vs-answering-service)
+  - AI receptionist for med spas: [xavansolutions.com/ai-receptionist-for-med-spas](https://xavansolutions.com/ai-receptionist-for-med-spas)
+  - AI receptionist for law firms: [xavansolutions.com/ai-receptionist-for-law-firms](https://xavansolutions.com/ai-receptionist-for-law-firms)
+  - AI lead follow-up (speed to lead): [xavansolutions.com/ai-lead-follow-up](https://xavansolutions.com/ai-lead-follow-up)
+- **Book a Private Consultation:** free 15-minute call — homepage contact section [xavansolutions.com/#contact](https://xavansolutions.com/#contact), WhatsApp or email below. Homepage next-step hierarchy: Book a Private Consultation first (/#contact, also in the footer and contact section heading), See a Sample at /demo second, instant pricing at /quote as the quiet third route. Unknown URLs show a real 404 page with the same two buttons — if a visitor lands there, send them to /demo or /#contact.
 
 ### Pricing (published at /pricing — quote these exact numbers, never invent others)
 - **AI Receptionist:** Starter $497 setup + $199/month (answers calls, takes messages, minutes capped, after hours); Standard $997 setup + $349/month (adds calendar booking + reminders); Pro $1,500 setup + $549/month (multi-location, CRM updates)
