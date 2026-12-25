@@ -28,6 +28,7 @@ import agentSetupMd from "../content/blog/ai-agent-setup-for-small-business.md?r
 import restaurantPhoneMd from "../content/blog/ai-phone-answering-for-restaurants.md?raw";
 import autoRepairMd from "../content/blog/ai-receptionist-for-auto-repair-shops.md?raw";
 import walkthrough3dMd from "../content/blog/3d-walkthrough-website-for-listings.md?raw";
+import gymReceptionistMd from "../content/blog/ai-receptionist-for-gyms.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -350,6 +351,17 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(walkthrough3dMd),
+  },
+  {
+    slug: "ai-receptionist-for-gyms",
+    title: "AI receptionist for gyms: book January trials while your coaches are on the floor",
+    excerpt:
+      "An AI receptionist for gyms answers membership and class calls, books tours and trial sessions into your real schedule, and follows up with leads who go quiet — so January enquiries do not die at an empty front desk.",
+    date: "2026-12-25",
+    image: "/images/blog/ai-voice-receptionist.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(gymReceptionistMd),
   },
 ];
 
