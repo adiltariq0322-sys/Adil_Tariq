@@ -101,7 +101,7 @@ const Hero = memo(() => {
             >
               {[
                 ["3 years", "Founder experience"],
-                ["3 real clients", "Their words, linked below"],
+                ["5 clients", "Trusted by growing businesses"],
                 ["24/7", "Agents answer & book"],
               ].map(([label, value]) => (
                 <div key={label}>
