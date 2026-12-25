@@ -143,8 +143,8 @@ const FAQ = memo(() => (
         className="text-center mb-12 sm:mb-16"
       >
         <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">FAQ</p>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">Frequently Asked Questions</h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">Answers about Xavan Solutions, our AI services, and how to work with us.</p>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">Questions, answered simply</h2>
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">Price, timeline, your existing tools, and what happens if the demo does not fit — answered plainly.</p>
       </motion.div>
 
       <div className="grid md:grid-cols-2 gap-4 sm:gap-6">
@@ -164,9 +164,13 @@ const FAQ = memo(() => (
         ))}
       </div>
       <p className="text-center mt-10 text-sm text-muted-foreground">
-        Want a price first?{" "}
-        <a href="/quote" target="_blank" rel="noopener noreferrer" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
-          See instant pricing
+        Still unsure?{" "}
+        <a href="/demo" data-cta="see-sample" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
+          See a sample
+        </a>{" "}
+        or{" "}
+        <a href="#contact" data-cta="book-consultation" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
+          book a private consultation
         </a>
       </p>
     </div>

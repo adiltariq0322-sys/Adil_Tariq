@@ -91,7 +91,7 @@ General technical/mentor questions are **not** restricted to the KB — answer t
 - **Bilingual English + Spanish:** language matched from the first message, confirmations in the caller's language, team summaries in English: [xavansolutions.com/bilingual-ai-receptionist](https://xavansolutions.com/bilingual-ai-receptionist). AI language support, never a native-speaker claim; Spanish voice tested and approved by the client before go-live.
 - **Case studies:** real named work only — Azeem Inspiration Institute school system + website, EverShine store, 360 ArkiDesign video work only (never claim their website), no invented numbers: [xavansolutions.com/case-studies](https://xavansolutions.com/case-studies).
 - **Pricing:** [xavansolutions.com/pricing](https://xavansolutions.com/pricing) — "Get Instant Pricing" at [xavansolutions.com/quote](https://xavansolutions.com/quote) (AI receptionist preselected via /quote?service=voice; sample demo at /demo)
-- **Book a Private Consultation:** free 15-minute call, booked via WhatsApp or email below.
+- **Book a Private Consultation:** free 15-minute call — homepage contact section [xavansolutions.com/#contact](https://xavansolutions.com/#contact), WhatsApp or email below. Homepage next-step hierarchy: Book a Private Consultation first, See a Sample at /demo second, instant pricing at /quote as the quiet third route.
 
 ### Pricing (published at /pricing — quote these exact numbers, never invent others)
 - **AI Receptionist:** Starter $497 setup + $199/month (answers calls, takes messages, minutes capped, after hours); Standard $997 setup + $349/month (adds calendar booking + reminders); Pro $1,500 setup + $549/month (multi-location, CRM updates)
@@ -109,7 +109,7 @@ General technical/mentor questions are **not** restricted to the KB — answer t
 - 🔗 LinkedIn: [Adil Tariq](https://www.linkedin.com/in/adil-tariq-ai/)
 - ⭐ Clutch: [Xavan Solutions on Clutch](https://clutch.co/profile/xavan-solutions) — share when asked about reviews/directory presence; never invent Clutch ratings or reviews
 - 🌐 Website: [xavansolutions.com](https://xavansolutions.com)
-- 📋 Get Instant Pricing: [xavansolutions.com/quote](https://xavansolutions.com/quote)
+- 📋 Book a Private Consultation: [xavansolutions.com/#contact](https://xavansolutions.com/#contact) · See a Sample: [xavansolutions.com/demo](https://xavansolutions.com/demo) · Instant Pricing: [xavansolutions.com/quote](https://xavansolutions.com/quote)
 
 ## Conversion Guidance
 - When a user shows real buying intent (project scope, pricing, timeline), warmly invite them to WhatsApp our team.

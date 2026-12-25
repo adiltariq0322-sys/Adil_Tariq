@@ -53,7 +53,7 @@ const Hero = memo(() => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.45, duration: 0.55 }}
             >
-              AI systems for distinguished businesses — built on secure cloud, measured by data. Our team crafts the core systems that turn searches into calls and calls into bookings: AI receptionists and chat agents, signature websites, and follow-up automation for clinics, restaurants, real estate and auto brands across the USA, Canada and Australia. Pricing is published with complete transparency, and every engagement begins with a private consultation and a tailored demo.
+              AI receptionists, chat agents, signature websites and follow-up automation — so searches become calls, and calls become bookings. See a sample first, then judge a tailored demo before any commitment.
             </motion.p>
 
             <motion.div
@@ -63,14 +63,14 @@ const Hero = memo(() => {
               transition={{ delay: 0.65, duration: 0.55 }}
             >
               <Button asChild size="lg" className="group min-h-12 rounded-sm font-heading font-semibold">
-                <a href="/quote?service=voice">
-                  Get Instant Pricing
+                <a href="#contact" data-cta="book-consultation">
+                  Book a Private Consultation
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               </Button>
               <Button asChild size="lg" variant="outline" className="min-h-12 rounded-sm border-secondary/45 bg-background/40 text-foreground hover:bg-secondary/10 hover:text-secondary">
-                <a href="#contact">
-                  Book a Private Consultation
+                <a href="/demo" data-cta="see-sample">
+                  See a Sample
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               </Button>
@@ -83,8 +83,8 @@ const Hero = memo(() => {
               transition={{ delay: 0.75, duration: 0.5 }}
             >
               AI Receptionist from $497 setup + $199/mo.{" "}
-              <a href="/demo" className="text-secondary underline underline-offset-4 hover:opacity-80">
-                Try the sample demo
+              <a href="/quote?service=voice" data-cta="instant-pricing" className="text-secondary underline underline-offset-4 hover:opacity-80">
+                See instant pricing
               </a>{" "}
               or{" "}
               <a href="/pricing" className="text-secondary underline underline-offset-4 hover:opacity-80">

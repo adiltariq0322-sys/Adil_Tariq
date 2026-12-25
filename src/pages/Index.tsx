@@ -29,7 +29,7 @@ import SectionReveal from "@/components/portfolio/SectionReveal";
 const Index = () => {
   const [showSticky, setShowSticky] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShowSticky(window.scrollY > 640);
+    const onScroll = () => setShowSticky(window.scrollY > 480);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -63,21 +63,25 @@ const Index = () => {
       <TechMarquee />
 
       <>
+        {/* Proof early, right after the hero — the buyer sees real
+            client words before the service list (CUBIG pattern). */}
+        <SectionDivider />
+        <SectionReveal variant="fade-up">
+          <Testimonials />
+        </SectionReveal>
+
         <SectionDivider />
         <SectionReveal variant="scale">
           <Services />
         </SectionReveal>
+
+        <CtaBand headline="Not sure which system you need first?" sub="Book a private consultation — we find the one leak first, then show you a tailored demo." />
 
         <SectionDivider />
         <SectionReveal variant="blur">
           <ParallaxSection speed={0.15}>
             <About />
           </ParallaxSection>
-        </SectionReveal>
-
-        <SectionDivider />
-        <SectionReveal variant="fade-up">
-          <Testimonials />
         </SectionReveal>
 
         <SectionDivider />
@@ -91,6 +95,8 @@ const Index = () => {
         <SectionReveal variant="fade-up">
           <ServicesByIndustry />
         </SectionReveal>
+
+        <CtaBand headline="Found your industry?" sub="See a sample first, or book a private consultation and judge a demo crafted for your brand." />
 
         <SectionDivider />
         <SectionReveal variant="fade-up">
@@ -116,6 +122,8 @@ const Index = () => {
           <FAQ />
         </SectionReveal>
 
+        <CtaBand headline="Still deciding? Start with the sample." sub="No commitment — see how it works, then book a private consultation when you are ready." />
+
         <SectionDivider />
         <SectionReveal variant="fade-up">
           <LatestBlog />
@@ -130,8 +138,8 @@ const Index = () => {
       </>
     </main>
     <div className={`fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-border bg-background/95 backdrop-blur px-4 py-3 flex gap-3 transition-transform duration-300 ${showSticky ? "translate-y-0" : "translate-y-full pointer-events-none"}`}>
-      <a href="/quote?service=voice" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm bg-primary text-primary-foreground font-heading font-semibold text-sm">Get Instant Pricing</a>
-      <a href="#contact" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm border border-secondary/50 font-heading font-semibold text-sm text-foreground">Private Demo</a>
+      <a href="#contact" data-cta="book-consultation" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm bg-primary text-primary-foreground font-heading font-semibold text-sm">Book a Consultation</a>
+      <a href="/demo" data-cta="see-sample" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm border border-secondary/50 font-heading font-semibold text-sm text-foreground">See a Sample</a>
     </div>
     {/* Chatbot + WhatsApp now mount site-wide in App.tsx
         (GlobalContactWidgets) — do not re-add them here or the

@@ -30,9 +30,9 @@ const LABELS: Record<string, string> = {
 const ServicesByIndustry = memo(() => (
   <section id="services-by-industry" className="section-padding relative scroll-mt-20">
     <div className="max-w-6xl mx-auto px-4">
-      <h2 className="font-heading font-bold text-3xl sm:text-4xl">Services by industry</h2>
+      <h2 className="font-heading font-bold text-3xl sm:text-4xl">Find your industry</h2>
       <p className="text-muted-foreground mt-3 max-w-2xl leading-relaxed">
-        Pick your business type — each page explains the exact problem, what you get and the price.
+        Pick your business type. Each page explains the problem, what you get, and the price — no searching.
         Full numbers are on the{" "}
         <Link to="/pricing" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">pricing page</Link>.
       </p>

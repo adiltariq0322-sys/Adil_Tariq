@@ -20,7 +20,7 @@ const Testimonials = memo(() => (
           Client Words
         </p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">
-          Trusted by the businesses we build for
+          Real clients. Real words.
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
           Real clients, in their own words — follow the links and judge the

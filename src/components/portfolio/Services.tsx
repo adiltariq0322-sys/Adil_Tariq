@@ -92,9 +92,9 @@ const Services = memo(() => (
         transition={{ duration: 0.6 }}
         className="text-center mb-12 sm:mb-16"
       >
-        <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">Core Services</p>
-        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">The core systems distinguished businesses grow on</h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">AI receptionists and chat agents, business websites, and automation — designed, built and supported by our team for distinguished businesses in the USA, Canada, Australia and worldwide. Secure cloud, measured by data.</p>
+        <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">Services</p>
+        <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">Choose the system you need</h2>
+        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">One problem first. Pick the system that fixes it — our team designs, builds and supports it for distinguished businesses in the USA, Canada, Australia and worldwide.</p>
       </motion.div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" style={{ perspective: 1000 }}>

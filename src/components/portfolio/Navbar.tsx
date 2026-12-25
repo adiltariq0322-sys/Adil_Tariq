@@ -130,10 +130,19 @@ const Navbar = memo(() => {
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <LanguageSwitcher />
           <a
-            href="/quote" target="_blank" rel="noopener noreferrer"
+            href="/demo"
+            data-cta="see-sample"
+            className="inline-flex h-10 items-center whitespace-nowrap rounded-full border border-border px-4 font-heading text-sm font-semibold text-foreground outline-none transition-colors duration-200 hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            See a Sample
+          </a>
+          <a
+            href="#contact"
+            data-cta="book-consultation"
+            onClick={(e) => handleHashClick(e, "#contact")}
             className="group inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-foreground px-5 font-heading text-sm font-semibold text-background outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0"
           >
-            Get Instant Pricing
+            Book a Consultation
             <ArrowRight
               size={15}
               strokeWidth={2.25}
@@ -185,19 +194,29 @@ const Navbar = memo(() => {
                 </a>
               ))}
               <a
-                href="/quote" target="_blank" rel="noopener noreferrer"
-                onClick={closeMenu}
+                href="#contact"
+                data-cta="book-consultation"
+                onClick={(e) => handleHashClick(e, "#contact")}
                 className="mt-3 flex h-12 items-center justify-center gap-1.5 rounded-full bg-foreground font-heading text-[15px] font-semibold text-background outline-none transition-colors hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-ring"
               >
-                Get Instant Pricing
+                Book a Private Consultation
                 <ArrowRight size={16} strokeWidth={2.25} />
               </a>
               <a
-                href="#contact"
-                onClick={(e) => handleHashClick(e, "#contact")}
+                href="/demo"
+                data-cta="see-sample"
+                onClick={closeMenu}
                 className="flex h-12 items-center justify-center rounded-full border border-border font-heading text-[15px] font-semibold text-foreground outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring"
               >
-                Book a Private Consultation
+                See a Sample
+              </a>
+              <a
+                href="/quote"
+                data-cta="instant-pricing"
+                onClick={closeMenu}
+                className="flex min-h-[44px] items-center justify-center text-sm font-medium text-secondary underline underline-offset-4"
+              >
+                Or see instant pricing first
               </a>
             </div>
           </motion.div>
