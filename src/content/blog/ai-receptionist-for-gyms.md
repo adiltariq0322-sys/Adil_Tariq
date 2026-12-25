@@ -35,6 +35,38 @@ You are not replacing your front desk. Your team keeps the tours, the member rel
 
 Before buying, count one week of missed and after-hours calls. If most were prices, class times and trial booking, an AI receptionist has a clear job. If most were cancellations and billing, fix the handoff rule first. Test any tool as a January lead would: call after hours, ask for a trial in a full class, then ask to cancel. If it overbooks or argues, it is not ready.
 
+## Which calls should the AI take, and which stay human?
+
+| Call type | AI receptionist | Your team |
+| --- | --- | --- |
+| Membership options, joining fees, class times | Answers from your approved information | — |
+| Tour or trial booking | Books into a real open slot | Confirms capacity rules |
+| Lead goes quiet, no-show, late cancel | Polite follow-up until they book or opt out | — |
+| Cancellation, freeze, billing dispute | Captures details only | Manager, under your written policy |
+| Injury or medical emergency | Hands over immediately | A person — and emergency services where needed |
+
+## Before you buy: the 5-minute checklist
+
+- [ ] Count one week of missed and after-hours calls
+- [ ] Note what they were about: prices, class times, trials, or billing
+- [ ] Write down which classes a new lead may book, and trial capacity per class
+- [ ] Confirm the booking lands in the schedule your desk actually uses
+- [ ] Test after hours: book a trial in a full class, then ask to cancel
+
+## FAQ
+
+### Will an AI receptionist replace my front desk?
+
+No. Your team keeps the tours, the member relationships and every conversation that needs a person. The AI covers class time, evenings, weekends and the January surge — the hours the desk cannot cover.
+
+### What happens when a trial class is full?
+
+The agent must follow the capacity rules you set: offer another class or time, or take details for a follow-up. If a tool overbooks a full class in testing, it is not ready for your phone line.
+
+### Can it take payment or handle cancellations on the call?
+
+No. The agent never takes card details — payment belongs in your secure checkout or at the desk. Cancellations, freezes and billing disputes go to your manager under your written policy.
+
 I am Adil Tariq, a Lahore-based AI Engineer with 3 years of experience and founder of Xavan Solutions. I work remotely with businesses in the USA, Canada, Australia, Dubai and worldwide, building AI voice receptionists, WhatsApp and chat agents, and business automation with Python, LangChain, LangGraph and FastAPI. You can see the full range on my [services page](/#services).
 
 If missed calls are costing your gym booked trials, [tell me how your front desk handles calls today and request a quote](/quote). I will reply with what an AI receptionist setup would look like for your membership options, your class timetable and your booking rules.

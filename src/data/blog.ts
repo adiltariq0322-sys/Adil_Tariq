@@ -41,6 +41,13 @@ export type BlogPost = {
   imageWidth: number;
   imageHeight: number;
   content: string;
+  // Optional BeingGuru-style fields (2026-12-25 template). Existing posts
+  // work without them: answer falls back to excerpt, updated to date, and
+  // a "## FAQ" markdown section is lifted into the FAQ accordion.
+  category?: string;
+  updated?: string;
+  answer?: string;
+  faq?: { q: string; a: string }[];
 };
 
 const stripFrontmatter = (md: string) =>
@@ -358,6 +365,10 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "An AI receptionist for gyms answers membership and class calls, books tours and trial sessions into your real schedule, and follows up with leads who go quiet — so January enquiries do not die at an empty front desk.",
     date: "2026-12-25",
+    updated: "2026-12-25",
+    category: "AI Receptionist",
+    answer:
+      "Yes — if January trials are leaking to voicemail. An AI receptionist for gyms answers membership and class calls, books tours and trials into your real schedule, and follows up with quiet leads. It never handles cancellations, billing disputes or medical questions; those go to your team.",
     image: "/images/blog/ai-voice-receptionist.webp",
     imageWidth: 2048,
     imageHeight: 1152,

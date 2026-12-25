@@ -23,7 +23,7 @@ for (const chunk of blogTs.split(/\n  \{\n/).slice(1)) {
   const get = (k) => chunk.match(new RegExp(`${k}:\\s*\\n?\\s*"([^"]+)"`))?.[1];
   const slug = get("slug");
   if (!slug) continue;
-  posts.push({ slug, title: get("title"), excerpt: get("excerpt"), date: get("date"), image: get("image") || "/images/blog/smart-school-website-admissions-automation.webp" });
+  posts.push({ slug, title: get("title"), excerpt: get("excerpt"), date: get("date"), updated: get("updated"), category: get("category"), answer: get("answer"), image: get("image") || "/images/blog/smart-school-website-admissions-automation.webp" });
 }
 if (posts.length === 0) throw new Error("prerender: no blog posts parsed");
 
@@ -40,12 +40,21 @@ function mdToHtml(md) {
       .replace(/`([^`]+)`/g, "<code>$1</code>");
   const out = [];
   let list = null;
+  let table = null;
   for (const raw of body.split("\n")) {
     const line = raw.trim();
+    if (line.startsWith("|") && line.endsWith("|")) {
+      const cells = line.slice(1, -1).split("|").map((c) => c.trim());
+      if (cells.every((c) => /^:?-{3,}:?$/.test(c))) continue;
+      if (!table) { table = []; out.push(table); }
+      table.push(cells);
+      continue;
+    }
+    table = null;
     const li = line.match(/^[-*] (.*)/) || line.match(/^\d+\. (.*)/);
     if (li) {
       if (!list) { list = []; out.push(list); }
-      list.push(`<li>${inline(li[1])}</li>`);
+      list.push(`<li>${inline(li[1].replace(/^\[[ x]\]\s*/i, ""))}</li>`);
       continue;
     }
     list = null;
@@ -56,7 +65,14 @@ function mdToHtml(md) {
     else if (line.startsWith("![")) continue;
     else out.push(`<p>${inline(line)}</p>`);
   }
-  return out.map((b) => (Array.isArray(b) ? `<ul>${b.join("")}</ul>` : b)).join("\n");
+  return out.map((b) => {
+    if (!Array.isArray(b)) return b;
+    if (Array.isArray(b[0])) {
+      const [head, ...rows] = b;
+      return `<table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    }
+    return `<ul>${b.join("")}</ul>`;
+  }).join("\n");
 }
 
 // Meta/OG descriptions get truncated by search engines past ~160 chars;
@@ -351,13 +367,14 @@ posts.forEach((p, i) => {
     description: p.excerpt,
     image: p.image,
     ogType: "article",
-    snapshot: `<article><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Adil Tariq</p>${content}${relatedHtml}<p><a href="/blog">All articles</a> · <a href="/quote">Get Instant Pricing</a></p></article>`,
+    snapshot: `<article><nav><a href="/">Home</a> / <a href="/blog">Blog</a>${p.category ? ` / ${esc(p.category)}` : ""}</nav><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Adil Tariq${p.updated && p.updated !== p.date ? ` · Last updated <time datetime="${p.updated}">${p.updated}</time>` : ""}</p><h2>The short answer</h2><p>${esc(p.answer || p.excerpt)}</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a></p>${content}<h2>Written by Adil Tariq</h2><p>Founder of Xavan Solutions, a growing AI agency building AI voice receptionists, chat agents, signature websites and follow-up automation for distinguished businesses.</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · <a href="/pricing">See all published prices</a></p>${relatedHtml}<p><a href="/blog">All articles</a></p></article>`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       headline: p.title,
       description: p.excerpt,
       datePublished: p.date,
+      dateModified: p.updated || p.date,
       image: SITE + p.image,
       url: `${SITE}/blog/${p.slug}`,
       author: { "@type": "Person", name: "Adil Tariq", url: SITE + "/" },
@@ -379,7 +396,7 @@ const homeBlogLinks = `<p><a href="/pricing">Pricing</a> · <a href="/local-seo"
 // React replaces it on load.
 // Testimonials mirror src/data/testimonials.ts (2026-12-18, permission
 // confirmed; 360 ArkiDesign video work only, no website link).
-const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · <a href="/quote">Instant pricing</a></p><p>Founder credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python.</p><h2>Real clients. Real words.</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><h2>Choose the system you need</h2><p>AI voice receptionists and chat agents that answer and book every enquiry, business websites that turn searches into calls, and automation that follows up before leads go cold. AI Receptionist from $497 setup + $199/month; full numbers on the <a href="/pricing">pricing page</a>.</p><h2>Find your industry</h2><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.label)}</a></li>`).join("")}</ul><h2>Four simple steps</h2><ol><li>Book a private consultation — a free 15-minute call about your business and the calls or enquiries you are losing.</li><li>See a sample first — a working demo on your own services, prices and booking rules before you commit.</li><li>We build and test your system with you, then connect it to your calendar and tools.</li><li>It answers, books and follows up around the clock, with a monthly report in plain numbers.</li></ol><h2>Questions, answered simply</h2><h3>What services does Xavan Solutions offer?</h3><p>Our core services are AI voice receptionists and chat agents, business websites, and business automation. Around that core we also deliver local and AI SEO, Flutter mobile apps, integrations and UGC video ads.</p><h3>How do we start working together?</h3><p>Use the contact form on the website or message us on WhatsApp. You’ll get a free demo and a custom quote within 2 days.</p><h3>How can I contact Xavan Solutions?</h3><p>Email adil@xavansolutions.com, WhatsApp 0370 6710778, or use the contact form on this page — you’ll get a reply within 24 hours.</p><h2>Book a Private Consultation</h2><p>Free 15-minute call, reply within 24 hours. <a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · Email <a href="mailto:adil@xavansolutions.com">adil@xavansolutions.com</a> · WhatsApp <a href="https://wa.me/923706710778">+92 370 6710778</a></p></main>`;
+const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · <a href="/quote">Instant pricing</a></p><p>Founder credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python.</p><h2>Real clients. Real words.</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><h2>Choose the system you need</h2><p>AI voice receptionists and chat agents that answer and book every enquiry, business websites that turn searches into calls, and automation that follows up before leads go cold. AI Receptionist from $497 setup + $199/month; full numbers on the <a href="/pricing">pricing page</a>.</p><h2>Find your industry</h2><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.label)}</a></li>`).join("")}</ul><h2>Three ways in — pick yours</h2><ol><li>You run on appointments — dental clinics, med spas and law firms: an AI receptionist answers, books and reminds, after hours too.</li><li>Your team is on the job, not the phone — HVAC, plumbing and restaurants: overflow answering and missed-call text-back so jobs stop leaking.</li><li>You sell online and need leads followed up — instant lead follow-up, AI search visibility and video ads, measured by bookings and sales.</li></ol><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a></p><h2>Four simple steps</h2><ol><li>Book a private consultation — a free 15-minute call about your business and the calls or enquiries you are losing.</li><li>See a sample first — a working demo on your own services, prices and booking rules before you commit.</li><li>We build and test your system with you, then connect it to your calendar and tools.</li><li>It answers, books and follows up around the clock, with a monthly report in plain numbers.</li></ol><h2>Questions, answered simply</h2><h3>What services does Xavan Solutions offer?</h3><p>Our core services are AI voice receptionists and chat agents, business websites, and business automation. Around that core we also deliver local and AI SEO, Flutter mobile apps, integrations and UGC video ads.</p><h3>How do we start working together?</h3><p>Use the contact form on the website or message us on WhatsApp. You’ll get a free demo and a custom quote within 2 days.</p><h3>How can I contact Xavan Solutions?</h3><p>Email adil@xavansolutions.com, WhatsApp 0370 6710778, or use the contact form on this page — you’ll get a reply within 24 hours.</p><h2>Book a Private Consultation</h2><p>Free 15-minute call, reply within 24 hours. <a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · Email <a href="mailto:adil@xavansolutions.com">adil@xavansolutions.com</a> · WhatsApp <a href="https://wa.me/923706710778">+92 370 6710778</a></p></main>`;
 writeFileSync(homePath, homeHtml
   .replace('<div id="root"></div>', `<div id="root">${homeSnapshot}</div>`)
   .replace("</noscript>", `${homeBlogLinks}</noscript>`));

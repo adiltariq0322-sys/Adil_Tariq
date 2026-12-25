@@ -15,6 +15,7 @@ import Skills from "@/components/portfolio/Skills";
 import FAQ from "@/components/portfolio/FAQ";
 import LatestBlog from "@/components/portfolio/LatestBlog";
 import ServicesByIndustry from "@/components/portfolio/ServicesByIndustry";
+import WaysIn from "@/components/portfolio/WaysIn";
 import Contact from "@/components/portfolio/Contact";
 import Footer from "@/components/portfolio/Footer";
 import ParallaxSection from "@/components/portfolio/ParallaxSection";
@@ -96,7 +97,10 @@ const Index = () => {
           <ServicesByIndustry />
         </SectionReveal>
 
-        <CtaBand headline="Found your industry?" sub="See a sample first, or book a private consultation and judge a demo crafted for your brand." />
+        <SectionDivider />
+        <SectionReveal variant="fade-up">
+          <WaysIn />
+        </SectionReveal>
 
         <SectionDivider />
         <SectionReveal variant="fade-up">
