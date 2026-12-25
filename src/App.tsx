@@ -54,7 +54,7 @@ const Sonner = lazy(() => import("@/components/ui/sonner").then(m => ({ default:
 // per buyer pain (seo-for-dentists, missed-call-text-back, ...).
 // Service slugs only — the full services.json (56KB) loads with the lazy
 // ServicePage chunk, not in the homepage bundle.
-const SERVICE_SLUGS = ["seo-for-dentists","missed-call-text-back","ai-receptionist-cost","dental-answering-service","ai-receptionist-for-small-business","ai-receptionist-for-plumbers","ai-receptionist-for-hvac","after-hours-answering-service","ai-receptionist-canada","ai-receptionist-australia","restaurant-website-design","dental-website-design","ai-ugc-video-ads","ai-seo","local-seo","ai-receptionist-vs-answering-service","ai-receptionist-for-med-spas","ai-receptionist-for-law-firms"];
+const SERVICE_SLUGS = ["seo-for-dentists","missed-call-text-back","ai-receptionist-cost","dental-answering-service","ai-receptionist-for-small-business","ai-receptionist-for-plumbers","ai-receptionist-for-hvac","after-hours-answering-service","ai-receptionist-canada","ai-receptionist-australia","restaurant-website-design","dental-website-design","ai-ugc-video-ads","ai-seo","local-seo","ai-receptionist-vs-answering-service","ai-receptionist-for-med-spas","ai-receptionist-for-law-firms","ai-lead-follow-up"];
 import { faqs as homepageFaqs } from "./components/portfolio/FAQ.tsx";
 
 const queryClient = new QueryClient();

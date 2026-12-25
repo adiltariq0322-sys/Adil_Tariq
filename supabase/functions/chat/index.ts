@@ -81,6 +81,7 @@ General technical/mentor questions are **not** restricted to the KB — answer t
 ### Pages to send people to (always link the matching page)
 - **Med spas:** AI receptionist for med spas — consult booking, no-show reminders, after-hours answering: [xavansolutions.com/ai-receptionist-for-med-spas](https://xavansolutions.com/ai-receptionist-for-med-spas)
 - **Law firms:** AI receptionist for law firms — 24/7 intake, conflict-check details captured, never gives legal advice: [xavansolutions.com/ai-receptionist-for-law-firms](https://xavansolutions.com/ai-receptionist-for-law-firms)
+- **AI lead follow-up (speed to lead):** ad, form, DM and missed-call enquiries answered in seconds to minutes, qualified and booked, polite day 1/3/7 follow-up, reminders that handle confirm/cancel/reschedule replies with waitlist refill. Warm opted-in leads only, consent and TCPA/A2P agreed before US texting. Part of the Front Desk System (receptionist + lead follow-up + reminders + review requests, one monthly report: enquiries, bookings, average first-reply time, no-shows). Built on published plans: chatbot/WhatsApp agent $750 setup + $99/month, missed-call text-back $99-$149/month, receptionist plans $497+$199 / $997+$349 / $1,500+$549: [xavansolutions.com/ai-lead-follow-up](https://xavansolutions.com/ai-lead-follow-up). Never promise a booking or revenue guarantee; the 2007 MIT/InsideSales five-minute finding is about contact and qualification, not revenue.
 - **Missed-call calculator:** free tool — enter calls per day, missed %, and booking value to estimate monthly revenue lost to missed calls: [xavansolutions.com/missed-call-calculator](https://xavansolutions.com/missed-call-calculator)
 - **Restaurants:** blog "AI phone answering for restaurants: stop losing Friday-night calls": [xavansolutions.com/blog/ai-phone-answering-for-restaurants](https://xavansolutions.com/blog/ai-phone-answering-for-restaurants)
 - **AI SEO / Xavan AI Visibility Audit:** "Does your business appear when customers ask AI?" The named audit is $350 one-time: 20–40 buyer questions sampled 5–10 times each across ChatGPT, Perplexity and Google AI to measure share of voice and citation share, a six-gap diagnosis (visibility, narrative, topic, format, web mentions, demand), and a reputation-roots review (reviews, credentials, case studies, testimonials on-site vs off-site), ending in a prioritised 30/60/90 fix list: [xavansolutions.com/ai-seo](https://xavansolutions.com/ai-seo). Ongoing AI SEO is $297/month for one topic cluster, re-sampled monthly. AI answers are probabilistic, so never promise a ranking, mention or citation.
@@ -139,42 +140,84 @@ serve(async (req) => {
       .filter((m: any) => (m?.role === "user" || m?.role === "assistant" || m?.role === "system") && typeof m?.content === "string")
       .slice(-40)
       .map((m: any) => ({ role: m.role, content: m.content.slice(0, 6000) }));
+    const GROQ_API_KEY = Deno.env.get("GROQ_API_KEY");
     const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
-    if (!OPENROUTER_API_KEY) throw new Error("OPENROUTER_API_KEY is not configured");
+    if (!GROQ_API_KEY && !OPENROUTER_API_KEY) {
+      throw new Error("No AI provider key configured (set GROQ_API_KEY secret)");
+    }
 
-    const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${OPENROUTER_API_KEY}`,
-        "HTTP-Referer": "https://xavansolutions.com/",
-        "X-Title": "Xavan Solutions",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "openai/gpt-4o-mini",
-        messages: [
-          { role: "system", content: systemPrompt },
-          ...messages,
-        ],
-        stream: true,
-        temperature: 0.3,
-        max_tokens: 500,
-      }),
-    });
+    const payload = [
+      { role: "system", content: systemPrompt },
+      ...messages,
+    ];
 
-    if (!response.ok) {
-      const t = await response.text();
-      console.error("OpenRouter error:", response.status, t);
-      if (response.status === 429) {
-        return new Response(JSON.stringify({ error: "Rate limited, please try again later." }), {
-          status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    // Primary: Groq (free tier, fast). Fallback: OpenRouter if Groq key
+    // is missing or Groq returns an error (rate limit / outage).
+    const callGroq = () =>
+      fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${GROQ_API_KEY}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "openai/gpt-oss-120b",
+          messages: payload,
+          stream: true,
+          temperature: 0.3,
+          max_completion_tokens: 500,
+          reasoning_effort: "low",
+        }),
+      });
+
+    const callOpenRouter = () =>
+      fetch("https://openrouter.ai/api/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${OPENROUTER_API_KEY}`,
+          "HTTP-Referer": "https://xavansolutions.com/",
+          "X-Title": "Xavan Solutions",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "openai/gpt-4o-mini",
+          messages: payload,
+          stream: true,
+          temperature: 0.3,
+          max_tokens: 500,
+        }),
+      });
+
+    let response: Response | null = null;
+    if (GROQ_API_KEY) {
+      response = await callGroq();
+      if (!response.ok) {
+        const t = await response.text();
+        console.error("Groq error:", response.status, t);
+        response = null;
+      }
+    }
+    if (!response && OPENROUTER_API_KEY) {
+      response = await callOpenRouter();
+      if (!response.ok) {
+        const t = await response.text();
+        console.error("OpenRouter error:", response.status, t);
+        if (response.status === 429) {
+          return new Response(JSON.stringify({ error: "Rate limited, please try again later." }), {
+            status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
+        if (response.status === 402) {
+          return new Response(JSON.stringify({ error: "AI service credits exhausted. Please try again later." }), {
+            status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
+          });
+        }
+        return new Response(JSON.stringify({ error: "AI service error" }), {
+          status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      if (response.status === 402) {
-        return new Response(JSON.stringify({ error: "AI service credits exhausted. Please try again later." }), {
-          status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" },
-        });
-      }
+    }
+    if (!response) {
       return new Response(JSON.stringify({ error: "AI service error" }), {
         status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

@@ -112,6 +112,7 @@
     ],
     "pricing": "Missed-call text-back is $99–$149/month depending on call volume and your phone setup, confirmed on a free 15-minute call — full pricing at /pricing.",
     "related": [
+      "ai-lead-follow-up",
       "ai-receptionist-for-small-business",
       "ai-receptionist-cost",
       "after-hours-answering-service"
@@ -199,6 +200,10 @@
       {
         "label": "Reducing no-shows with reminders",
         "slug": "ai-appointment-reminders-for-small-business"
+      },
+      {
+        "slug": "always-on-ai-agent-small-business-lead-follow-up",
+        "label": "Always-on lead follow-up, explained"
       }
     ],
     "description": "An AI answering service for dental practices: answers every call, books appointments, handles after-hours emergencies calmly, and hands over to your team.",
@@ -240,6 +245,7 @@
     ],
     "pricing": "AI receptionist plans: Starter $497 setup + $199/month (answers calls, takes messages, minutes capped), Standard $997 setup + $349/month (adds calendar booking), Pro $1,500 setup + $549/month (multi-location, CRM). Final price confirmed on a free 15-minute call — full pricing at /pricing.",
     "related": [
+      "ai-lead-follow-up",
       "seo-for-dentists",
       "ai-receptionist-for-small-business",
       "ai-receptionist-cost",
@@ -251,7 +257,21 @@
       "We set it up with your treatments, hours and booking rules",
       "Go live on your existing number; your team keeps full control"
     ],
-    "title": "Dental Answering Service — Never Miss a Patient Call | Xavan Solutions"
+    "title": "Dental Answering Service — Never Miss a Patient Call | Xavan Solutions",
+    "spotlight": {
+      "eyebrow": "Lead follow-up + reminders",
+      "title": "Enquiries answered in seconds, reminders that handle replies",
+      "body": [
+        "Calls are only half the front desk. A new-patient enquiry from an ad or your website form in the evening usually waits until the practice opens, and by then the patient has booked elsewhere. With AI lead follow-up, that enquiry is answered within seconds to minutes, qualified with questions you approve, and followed up politely on day 1, day 3 and day 7 if there is no reply — warm, opted-in leads only, with consent captured and opt-outs honoured. Appointments are booked into your calendar, and urgent messages are flagged to your team immediately under escalation rules you set.",
+        "Reminders work the same way: a confirm, cancel or reschedule reply is read and acted on, freed slots are offered to your waitlist, and anything sensitive goes to your team with the full thread. It is all one Front Desk System — receptionist, lead follow-up, reminders and review requests — with one monthly report of enquiries, bookings, average first-reply time and no-shows, in your own numbers."
+      ],
+      "points": [
+        "First reply in seconds to minutes, evenings and weekends included",
+        "Day 1, day 3 and day 7 follow-up for enquiries that have not replied, stopping on reply",
+        "Reminder replies handled: confirm, cancel, reschedule and waitlist refill",
+        "Consent, TCPA-aware wording and A2P 10DLC registration agreed before US texting begins"
+      ]
+    }
   },
   {
     "blogLinks": [
@@ -1093,6 +1113,7 @@
       }
     ],
     "related": [
+      "ai-lead-follow-up",
       "dental-answering-service",
       "missed-call-text-back",
       "ai-receptionist-cost",
@@ -1106,8 +1127,26 @@
       {
         "slug": "ai-appointment-reminders-for-small-business",
         "label": "Reducing no-shows with reminders"
+      },
+      {
+        "slug": "always-on-ai-agent-small-business-lead-follow-up",
+        "label": "Always-on lead follow-up, explained"
       }
-    ]
+    ],
+    "spotlight": {
+      "eyebrow": "Lead follow-up + reminders",
+      "title": "Enquiries answered in seconds, reminders that handle replies",
+      "body": [
+        "Calls are only half the front desk. A consultation enquiry from an ad, your website form or Instagram at 9pm usually waits until morning, and by then she has booked with the clinic that replied first. With AI lead follow-up, that enquiry is answered within seconds to minutes, qualified with questions you approve, and followed up politely on day 1, day 3 and day 7 if there is no reply — warm, opted-in leads only, with consent captured and opt-outs honoured. Consultations are booked into your calendar with your deposit and cancellation rules explained exactly as you write them.",
+        "Reminders work the same way: a confirm, cancel or reschedule reply is read and acted on, freed slots are offered to your waitlist, and anything sensitive goes to your team with the full thread. It is all one Front Desk System — receptionist, lead follow-up, reminders and review requests — with one monthly report of enquiries, bookings, average first-reply time and no-shows, in your own numbers."
+      ],
+      "points": [
+        "First reply in seconds to minutes, evenings and weekends included",
+        "Day 1, day 3 and day 7 follow-up for enquiries that have not replied, stopping on reply",
+        "Reminder replies handled: confirm, cancel, reschedule and waitlist refill",
+        "Consent, TCPA-aware wording and A2P 10DLC registration agreed before US texting begins"
+      ]
+    }
   },
   {
     "slug": "ai-receptionist-for-law-firms",
@@ -1157,6 +1196,7 @@
       }
     ],
     "related": [
+      "ai-lead-follow-up",
       "after-hours-answering-service",
       "missed-call-text-back",
       "ai-receptionist-vs-answering-service",
@@ -1170,6 +1210,111 @@
       {
         "slug": "missed-call-text-back-for-small-business",
         "label": "Missed-call text back, explained"
+      },
+      {
+        "slug": "always-on-ai-agent-small-business-lead-follow-up",
+        "label": "Always-on lead follow-up, explained"
+      },
+      {
+        "slug": "ai-appointment-reminders-for-small-business",
+        "label": "Reducing no-shows with reminders"
+      }
+    ],
+    "spotlight": {
+      "eyebrow": "Lead follow-up + reminders",
+      "title": "Enquiries answered in seconds, reminders that handle replies",
+      "body": [
+        "Calls are only half the front desk. An intake enquiry from an ad or your website form at night usually waits until office hours, and by then the caller has instructed another firm. With AI lead follow-up, that enquiry is answered within seconds to minutes, qualified with questions you approve, and followed up politely on day 1, day 3 and day 7 if there is no reply — warm, opted-in leads only, with consent captured and opt-outs honoured. Intake details and conflict-check fields are captured cleanly for your team, urgent matters are flagged immediately, and no legal advice is ever given.",
+        "Reminders work the same way: a confirm, cancel or reschedule reply is read and acted on, freed slots are offered to your waitlist, and anything sensitive goes to your team with the full thread. It is all one Front Desk System — receptionist, lead follow-up, reminders and review requests — with one monthly report of enquiries, bookings, average first-reply time and no-shows, in your own numbers."
+      ],
+      "points": [
+        "First reply in seconds to minutes, evenings and weekends included",
+        "Day 1, day 3 and day 7 follow-up for enquiries that have not replied, stopping on reply",
+        "Reminder replies handled: confirm, cancel, reschedule and waitlist refill",
+        "Consent, TCPA-aware wording and A2P 10DLC registration agreed before US texting begins"
+      ]
+    }
+  },
+  {
+    "slug": "ai-lead-follow-up",
+    "title": "AI Lead Follow-Up & Speed-to-Lead Automation | Xavan Solutions",
+    "description": "AI lead follow-up that answers ad, form, DM and missed-call enquiries in seconds to minutes, qualifies and books them, and follows up politely until they reply — warm, opted-in leads only.",
+    "h1": "AI lead follow-up: every enquiry answered in seconds, not hours",
+    "intro": [
+      "Direct answer: Xavan Solutions builds AI lead follow-up (speed-to-lead automation) that replies to a new enquiry from your ads, website form, Instagram or WhatsApp messages and missed calls within seconds to minutes, qualifies it, books it into your calendar where you want that, and follows up politely on day 1, day 3 and day 7 if there is no reply. It works only on warm leads — people who contacted you first or opted in — and hands anything sensitive or unusual to your team with a clear summary.",
+      "Most enquiries are not lost on price. They are lost in the gap between the enquiry and the first reply, while your front desk is with the client in front of them. A lead who hears back while they are still deciding rarely needs convincing; a lead who hears back the next morning has usually booked with whoever answered first."
+    ],
+    "spotlight": {
+      "eyebrow": "One system, one name",
+      "title": "The Front Desk System: receptionist, lead follow-up and reminders together",
+      "body": [
+        "Lead follow-up is not a separate gadget. It is one part of the Front Desk System our team builds as a single, composed setup: an AI receptionist that answers every call, instant lead follow-up for ad, form and message enquiries, appointment reminders that handle confirm, cancel and reschedule replies, and review requests after the visit. One system, one monthly report — enquiries received, bookings made, average first-reply time and no-shows — so you see exactly what your front desk handled, with real numbers from your own business and never invented ones.",
+        "If you already use a platform such as GoHighLevel, Boulevard or Clio, that is fine. A platform gives you the tool; our team does the setup, trains it on your services, prices and policies, writes the escalation rules, and tunes it monthly. The difference in price is a difference in work done for you, stated plainly before you commit."
+      ],
+      "points": [
+        "AI receptionist: every call answered, evenings and weekends included",
+        "AI lead follow-up: ad, form, DM and missed-call enquiries answered in seconds to minutes",
+        "Reminders with reply handling: confirm, cancel and reschedule read and acted on, freed slots offered to your waitlist",
+        "Monthly report: enquiries, bookings, average first-reply time and no-shows — your numbers, labelled as yours"
+      ]
+    },
+    "painPoints": [
+      "Ad and form enquiries sit unanswered for hours while the front desk is busy",
+      "Evening and weekend messages are answered the next working day, if at all",
+      "Nobody follows up the enquiry that did not book, so paid leads quietly expire",
+      "Reminder replies — confirm, cancel, reschedule — land in an inbox nobody clears in time"
+    ],
+    "included": [
+      "Instant first reply to ad, website form, Instagram, WhatsApp and missed-call enquiries, in your voice and from information you approve",
+      "Qualification questions you choose: service, location, timing and anything else your team needs before booking",
+      "Booking into your calendar, or a clean hand-over summary when a human should take it",
+      "Polite follow-up sequence on day 1, day 3 and day 7 for enquiries that have not replied, stopping the moment they do",
+      "Appointment reminders that read confirm, cancel and reschedule replies and offer freed slots to your waitlist",
+      "Human alert rules: urgent, sensitive or unusual enquiries flagged to your team immediately"
+    ],
+    "steps": [
+      "Instant reply: the enquiry is answered within seconds to minutes, day or night, with your approved greeting and questions",
+      "Qualify and book: answers are collected, a time is offered from your real availability, and the booking is confirmed to the client",
+      "Follow up, then hand over: no reply means a polite day 1, day 3 and day 7 follow-up; a reply, a booking or anything sensitive goes straight to your team with the full thread"
+    ],
+    "pricing": "AI lead follow-up is built as part of the Front Desk System on our published plans, never as a surprise add-on: chatbot and WhatsApp agent $750 setup + $99/month, missed-call text-back $99-$149/month, AI receptionist Starter $497 setup + $199/month, Standard $997 setup + $349/month with calendar booking and reminders, Pro $1,500 setup + $549/month multi-location with CRM. Which parts you need is confirmed on a free 15-minute call and sent in writing — full pricing at /pricing.",
+    "faqs": [
+      {
+        "q": "How fast is the first reply, honestly?",
+        "a": "The system is designed to reply within seconds to minutes of the enquiry arriving, including evenings and weekends. Your monthly report shows the actual average first-reply time from your own enquiries, so the number you judge us on is measured, not promised."
+      },
+      {
+        "q": "Does faster follow-up really change results?",
+        "a": "The best-known study here is the 2007 MIT and InsideSales research, which found that responding within five minutes rather than thirty made a lead far more likely to be contacted and qualified. That is a contact and qualification finding from 2007, not a revenue guarantee, and we present it that way. The direction is consistent: the first composed reply usually wins the booking conversation."
+      },
+      {
+        "q": "Will it message people who never contacted us?",
+        "a": "No. The system works only on warm leads — people who enquired, called, messaged or opted in first. Consent is captured before follow-up messaging, opt-outs are honoured immediately, and US texting is set up with A2P 10DLC registration and TCPA-aware wording agreed with you before anything is sent."
+      },
+      {
+        "q": "What happens when someone replies to a reminder?",
+        "a": "The reply is read, not left in an inbox. Confirm keeps the booking, cancel frees the slot and offers it to your waitlist, and reschedule is handled against your real availability or handed to your team with the thread, following rules you approve."
+      },
+      {
+        "q": "We already have GoHighLevel or a similar platform. Why you?",
+        "a": "Keep it. A platform gives you the tool; our team does the done-for-you setup, trains it on your services, prices and policies, writes escalation rules and tunes it monthly with a report. If the platform alone is serving you well, we will say so on the call."
+      }
+    ],
+    "related": [
+      "missed-call-text-back",
+      "ai-receptionist-for-med-spas",
+      "ai-receptionist-for-law-firms",
+      "dental-answering-service",
+      "ai-receptionist-cost"
+    ],
+    "blogLinks": [
+      {
+        "slug": "always-on-ai-agent-small-business-lead-follow-up",
+        "label": "Always-on lead follow-up, explained"
+      },
+      {
+        "slug": "ai-appointment-reminders-for-small-business",
+        "label": "Reducing no-shows with reminders"
       }
     ]
   }

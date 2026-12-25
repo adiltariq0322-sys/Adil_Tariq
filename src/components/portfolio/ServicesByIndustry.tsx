@@ -24,6 +24,7 @@ const LABELS: Record<string, string> = {
   "ai-ugc-video-ads": "AI UGC video ads",
   "ai-receptionist-for-med-spas": "AI receptionist for med spas",
   "ai-receptionist-for-law-firms": "AI receptionist for law firms",
+  "ai-lead-follow-up": "AI lead follow-up (speed to lead)",
 };
 
 const ServicesByIndustry = memo(() => (

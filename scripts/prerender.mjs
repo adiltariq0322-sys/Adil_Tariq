@@ -397,7 +397,7 @@ const sitemapUrls = [
   { loc: `${SITE}/integrations`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
   { loc: `${SITE}/bilingual-ai-receptionist`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
   { loc: `${SITE}/case-studies`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
-  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: ["ai-seo", "ai-receptionist-for-small-business", "ai-receptionist-cost"].includes(p.slug) ? "2026-12-20" : "2026-12-19", changefreq: "monthly", priority: "0.8" })),
+  ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: ["ai-lead-follow-up", "ai-receptionist-for-med-spas", "dental-answering-service", "ai-receptionist-for-law-firms", "missed-call-text-back"].includes(p.slug) ? "2026-12-25" : ["ai-seo", "ai-receptionist-for-small-business", "ai-receptionist-cost"].includes(p.slug) ? "2026-12-20" : "2026-12-19", changefreq: "monthly", priority: "0.8" })),
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date, changefreq: "monthly", priority: "0.7" })),
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls

@@ -13,6 +13,9 @@ const Footer = memo(() => (
       >
         Xavan Solutions
         <span className="block mt-1 max-w-md text-[10px] sm:text-xs font-body font-normal text-muted-foreground">Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</span>
+        <span className="block mt-2 max-w-md text-[10px] sm:text-xs font-body font-normal text-muted-foreground">
+          5 No. Stop, Kahna Nau, Lahore, Pakistan · <a href="tel:+923706710778" className="hover:text-foreground transition-colors">+92 370 6710778</a> · <a href="mailto:adil@xavansolutions.com" className="hover:text-foreground transition-colors">adil@xavansolutions.com</a>
+        </span>
       </motion.p>
 
       <div className="flex items-center gap-3 sm:gap-4">
@@ -54,6 +57,7 @@ const Footer = memo(() => (
         ["AI receptionist for growing brands", "/ai-receptionist-for-small-business"],
         ["AI receptionist cost", "/ai-receptionist-cost"],
         ["Missed call text back", "/missed-call-text-back"],
+        ["AI lead follow-up", "/ai-lead-follow-up"],
         ["After-hours answering", "/after-hours-answering-service"],
         ["SEO for dentists", "/seo-for-dentists"],
         ["Dental answering service", "/dental-answering-service"],
