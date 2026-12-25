@@ -142,7 +142,7 @@ const Index = () => {
       </>
     </main>
     <div className={`fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-border bg-background/95 backdrop-blur px-4 py-3 flex gap-3 transition-transform duration-300 ${showSticky ? "translate-y-0" : "translate-y-full pointer-events-none"}`}>
-      <a href="#contact" data-cta="book-consultation" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm bg-primary text-primary-foreground font-heading font-semibold text-sm">Book a Consultation</a>
+      <a href="#contact" data-cta="book-consultation" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm bg-primary text-primary-foreground font-heading font-semibold text-sm">Book a Private Consultation</a>
       <a href="/demo" data-cta="see-sample" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm border border-secondary/50 font-heading font-semibold text-sm text-foreground">See a Sample</a>
     </div>
     {/* Chatbot + WhatsApp now mount site-wide in App.tsx

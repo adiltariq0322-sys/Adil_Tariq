@@ -100,13 +100,13 @@ const Hero = memo(() => {
               transition={{ delay: 0.8, duration: 0.55 }}
             >
               {[
-                ["Published pricing", "No hidden numbers"],
-                ["Tailored demo", "Crafted for your brand"],
-                ["Agency team", "Design, build & support"],
+                ["3 years", "Founder experience"],
+                ["3 real clients", "Their words, linked below"],
+                ["24/7", "Agents answer & book"],
               ].map(([label, value]) => (
                 <div key={label}>
-                  <p className="text-xs text-muted-foreground">{label}</p>
-                  <p className="mt-1 text-sm font-heading font-semibold text-foreground">{value}</p>
+                  <p className="text-xl sm:text-2xl font-heading font-bold text-foreground">{label}</p>
+                  <p className="mt-1 text-xs sm:text-sm text-muted-foreground">{value}</p>
                 </div>
               ))}
             </motion.div>

@@ -142,7 +142,7 @@ const Navbar = memo(() => {
             onClick={(e) => handleHashClick(e, "#contact")}
             className="group inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-foreground px-5 font-heading text-sm font-semibold text-background outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0"
           >
-            Book a Consultation
+            Book a Private Consultation
             <ArrowRight
               size={15}
               strokeWidth={2.25}

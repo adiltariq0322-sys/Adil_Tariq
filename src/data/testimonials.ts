@@ -10,6 +10,8 @@ export interface Testimonial {
   href?: string;
   linkLabel?: string;
   note?: string;
+  // Case line: problem -> what Xavan built -> honest result, no invented metrics.
+  caseLine?: string;
 }
 
 export const TESTIMONIALS: Testimonial[] = [
@@ -20,6 +22,7 @@ export const TESTIMONIALS: Testimonial[] = [
     business: "Azeem Inspiration Institute",
     href: "https://www.azeeminspirationinstitute.com/",
     linkLabel: "azeeminspirationinstitute.com",
+    caseLine: "Paper registers → Smart School System live: QR attendance, fees and a parent dashboard.",
   },
   {
     quote:
@@ -28,6 +31,7 @@ export const TESTIMONIALS: Testimonial[] = [
     business: "evershines.shop",
     href: "https://www.evershines.shop",
     linkLabel: "evershines.shop",
+    caseLine: "No online storefront → e-commerce store built and run day to day by our team.",
   },
   {
     quote:
@@ -35,5 +39,6 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Ar. Raza Usman",
     business: "360 ArkiDesign",
     note: "Video work by Xavan Solutions",
+    caseLine: "Portfolio needed film-quality presentation → property video delivered by Xavan.",
   },
 ];

@@ -112,6 +112,7 @@ General technical/mentor questions are **not** restricted to the KB — answer t
   - AI receptionist for med spas: [xavansolutions.com/ai-receptionist-for-med-spas](https://xavansolutions.com/ai-receptionist-for-med-spas)
   - AI receptionist for law firms: [xavansolutions.com/ai-receptionist-for-law-firms](https://xavansolutions.com/ai-receptionist-for-law-firms)
   - AI lead follow-up (speed to lead): [xavansolutions.com/ai-lead-follow-up](https://xavansolutions.com/ai-lead-follow-up)
+- **Proof (verified only):** founder 3 years experience; 3 real client testimonials on the homepage with links (Azeem Inspiration Institute — Smart School System live pilot, QR attendance/fees/parent dashboard; EverShine evershines.shop — store built and run by our team; 360 ArkiDesign — video work). Never invent client counts, ratings or revenue results.
 - **Book a Private Consultation:** free 15-minute call — homepage contact section [xavansolutions.com/#contact](https://xavansolutions.com/#contact), WhatsApp or email below. Homepage next-step hierarchy: Book a Private Consultation first (/#contact, also in the footer and contact section heading), See a Sample at /demo second, instant pricing at /quote as the quiet third route. Unknown URLs show a real 404 page with the same two buttons — if a visitor lands there, send them to /demo or /#contact.
 
 ### Pricing (published at /pricing — quote these exact numbers, never invent others)

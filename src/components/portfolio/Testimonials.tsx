@@ -43,6 +43,11 @@ const Testimonials = memo(() => (
             <blockquote className="text-sm sm:text-base text-foreground/90 leading-relaxed mb-6 flex-1">
               &ldquo;{t.quote}&rdquo;
             </blockquote>
+            {t.caseLine && (
+              <p className="text-xs sm:text-sm text-muted-foreground border-t border-border/60 pt-4 mb-4">
+                <span className="font-heading font-semibold text-secondary">The work: </span>{t.caseLine}
+              </p>
+            )}
             <figcaption>
               <p className="font-heading font-semibold text-sm sm:text-base text-foreground">
                 {t.name}

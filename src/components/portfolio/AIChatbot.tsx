@@ -16,7 +16,8 @@ const quickReplies = [
   { label: "💼 What services do you offer?", message: "What services do you offer?" },
   { label: "🚀 How can AI help my business?", message: "How can AI help my business?" },
   { label: "📂 Show me your projects", message: "Show me your projects" },
-  { label: "💰 Get Instant Pricing", message: "I'd like to get instant pricing for a project." },
+  { label: "📅 Book a Private Consultation", message: "How do I book a private consultation?" },
+  { label: "👀 See a Sample", message: "Where can I see a sample?" },
   { label: "🤖 Explain RAG simply", message: "Can you explain RAG simply?" },
 ];
 

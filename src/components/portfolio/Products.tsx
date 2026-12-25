@@ -44,7 +44,7 @@ const products: Product[] = [
     name: "Smart School Management System",
     tagline: "QR gate attendance, fees, results and a parent dashboard — no app for parents to install",
     description:
-      "Built for small and mid-size schools still running on paper registers. Every student gets a QR card on admission; one scan at the gate marks attendance with the time, and the principal sees arrivals live. Parents open one link — no app install — and see their child's attendance, pending fee, result grade and daily homework diary. Live pilot at Azeem Inspiration Institute, Lahore — book a guided demo and see it with your own school's workflow.",
+      "Built for growing schools still running on paper registers. Every student gets a QR card on admission; one scan at the gate marks attendance with the time, and the principal sees arrivals live. Parents open one link — no app install — and see their child's attendance, pending fee, result grade and daily homework diary. Live pilot at Azeem Inspiration Institute, Lahore — book a guided demo and see it with your own school's workflow.",
     features: [
       {
         icon: QrCode,
@@ -91,7 +91,7 @@ const products: Product[] = [
     pricingNote: "First month free for the first schools · setup includes data import, QR cards & training",
     badges: ["English + Urdu", "Parents need no app", "Live pilot in Lahore"],
     demoUrl: "/quote",
-    demoLabel: "Book a Live Demo",
+    demoLabel: "Book a Private Consultation",
     icon: GraduationCap,
   },
 ];
