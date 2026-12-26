@@ -258,12 +258,13 @@
       "seo-for-dentists",
       "ai-receptionist-for-small-business",
       "ai-receptionist-cost",
-      "dental-website-design"
+      "dental-website-design",
+      "patient-reactivation"
     ],
     "slug": "dental-answering-service",
     "label": "AI receptionist for dental clinics",
     "group": "Industries",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-26",
     "steps": [
       "Free demo tuned to a dental practice — hear how it handles a booking",
       "We set it up with your treatments, hours and booking rules",
@@ -283,7 +284,25 @@
         "Reminder replies handled: confirm, cancel, reschedule and waitlist refill",
         "Consent, TCPA-aware wording and A2P 10DLC registration agreed before US texting begins"
       ]
-    }
+    },
+    "sections": [
+      {
+        "eyebrow": "The list you already own",
+        "title": "Lapsed patients and overdue recalls, worked for you",
+        "body": [
+          "Most practices sit on hundreds of lapsed patients, overdue recalls and unfinished treatment plans that nobody contacts. Our fixed-scope Reactivation Sprint cleans that list, checks consent and suppressions, segments patients by recency, and sends a short, batched SMS and email sequence — neutral wording with no treatment details, and a close-out report by segment. No bought lists and no booking guarantee."
+        ],
+        "points": [
+          "Most recent lapsed patients contacted first, not one big blast",
+          "Neutral messages: name, practice and a reason to return",
+          "Sent, replied, booked and opted out reported by segment"
+        ],
+        "link": {
+          "href": "/patient-reactivation",
+          "label": "See the Reactivation Sprint: pricing shape, honest numbers and consent rules"
+        }
+      }
+    ]
   },
   {
     "blogLinks": [
@@ -1117,7 +1136,7 @@
     "slug": "ai-receptionist-for-med-spas",
     "label": "AI receptionist for med spas",
     "group": "Industries",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-26",
     "title": "AI Receptionist for Med Spas — Every Consult Call Answered | Xavan Solutions",
     "description": "An AI receptionist for med spas that answers every call, books consultations, sends reminders and covers after hours — so consult enquiries stop leaking to the next clinic.",
     "h1": "An AI receptionist for med spas, so no consult call goes unanswered",
@@ -1168,7 +1187,8 @@
       "dental-answering-service",
       "missed-call-text-back",
       "ai-receptionist-cost",
-      "local-seo"
+      "local-seo",
+      "patient-reactivation"
     ],
     "blogLinks": [
       {
@@ -1197,13 +1217,31 @@
         "Reminder replies handled: confirm, cancel, reschedule and waitlist refill",
         "Consent, TCPA-aware wording and A2P 10DLC registration agreed before US texting begins"
       ]
-    }
+    },
+    "sections": [
+      {
+        "eyebrow": "The list you already own",
+        "title": "Cycle-due clients and unconverted consults, worked for you",
+        "body": [
+          "Treatments repeat on a cycle, but rebooking usually depends on the client remembering. Our fixed-scope Reactivation Sprint cleans your dormant list, checks consent, segments clients by how recently they visited, and sends a short, batched SMS and email sequence to cycle-due clients and consultations that never became treatment — with a close-out report by segment and no booking guarantee."
+        ],
+        "points": [
+          "Cycle-due reminders that do not rely on the client remembering",
+          "Unconverted consultations followed up politely, in batches",
+          "Consent-checked, neutral wording, opt-outs reported openly"
+        ],
+        "link": {
+          "href": "/patient-reactivation",
+          "label": "See the Reactivation Sprint: pricing shape, honest numbers and consent rules"
+        }
+      }
+    ]
   },
   {
     "slug": "ai-receptionist-for-law-firms",
     "label": "AI receptionist for law firms",
     "group": "Industries",
-    "updatedAt": "2026-12-25",
+    "updatedAt": "2026-12-26",
     "title": "AI Receptionist for Law Firms — 24/7 Intake, No Missed Calls | Xavan Solutions",
     "description": "An AI receptionist for law firms that answers every call, captures intake details and conflict-check fields, and hands urgent matters to your team — without giving legal advice.",
     "h1": "An AI receptionist for law firms, so intake never waits for office hours",
@@ -1254,7 +1292,8 @@
       "after-hours-answering-service",
       "missed-call-text-back",
       "ai-receptionist-vs-answering-service",
-      "ai-receptionist-cost"
+      "ai-receptionist-cost",
+      "patient-reactivation"
     ],
     "blogLinks": [
       {
@@ -1287,7 +1326,25 @@
         "Reminder replies handled: confirm, cancel, reschedule and waitlist refill",
         "Consent, TCPA-aware wording and A2P 10DLC registration agreed before US texting begins"
       ]
-    }
+    },
+    "sections": [
+      {
+        "eyebrow": "The list you already own",
+        "title": "Past clients and old enquiries, worked for you",
+        "body": [
+          "Past clients and enquiries that never became a matter are a list your firm already owns. Our fixed-scope Reactivation Sprint cleans it, checks consent and suppressions, segments it by recency, and sends a short, batched email and SMS sequence in wording your firm approves — never legal advice, never a fee quote outside your approved script, and a close-out report by segment."
+        ],
+        "points": [
+          "Old enquiries followed up instead of quietly expiring",
+          "Firm-approved wording only; advice stays with your lawyers",
+          "Consent-checked sending with opt-outs honoured immediately"
+        ],
+        "link": {
+          "href": "/patient-reactivation",
+          "label": "See the Reactivation Sprint: pricing shape, honest numbers and consent rules"
+        }
+      }
+    ]
   },
   {
     "slug": "ai-lead-follow-up",
@@ -1362,12 +1419,145 @@
       "ai-receptionist-for-med-spas",
       "ai-receptionist-for-law-firms",
       "dental-answering-service",
-      "ai-receptionist-cost"
+      "ai-receptionist-cost",
+      "patient-reactivation"
     ],
     "blogLinks": [
       {
         "slug": "always-on-ai-agent-small-business-lead-follow-up",
         "label": "Always-on lead follow-up, explained"
+      },
+      {
+        "slug": "ai-appointment-reminders-for-small-business",
+        "label": "Reducing no-shows with reminders"
+      }
+    ]
+  },
+  {
+    "slug": "patient-reactivation",
+    "label": "Patient & client reactivation",
+    "group": "Systems",
+    "updatedAt": "2026-12-26",
+    "title": "Patient Reactivation Service — Reactivation Sprint | Xavan Solutions",
+    "description": "A fixed-scope Reactivation Sprint that works the dormant list you already own: cleaned, consent-checked, segmented by recency, messaged in batches, reported honestly.",
+    "h1": "Patient reactivation: work the list you already own",
+    "intro": [
+      "Direct answer: Xavan Solutions runs a fixed-scope Reactivation Sprint for dental practices, med spas and law firms — we clean the dormant list you already own, check consent and suppressions, segment it by how recently each person visited or enquired, send a short three-touch SMS and email sequence in careful batches, and hand you a close-out report by segment: sent, replied, booked and opted out. No bought lists, no booking guarantee, and no fantasy percentages.",
+      "An AI receptionist is inbound: it answers people who contact you first. Reactivation is outbound: it goes back to people who already know you — lapsed dental patients and overdue recalls, med-spa clients due for their next treatment cycle, consultations that never became treatment, and old leads that went quiet. That list is usually worth more than a month of ads, and in most practices nobody is working it."
+    ],
+    "spotlight": {
+      "eyebrow": "Inbound vs outbound",
+      "title": "Your receptionist answers new enquiries. The Sprint works your dormant list.",
+      "body": [
+        "Most front-desk systems only handle people who contact the business first. The Reactivation Sprint is the opposite direction, sold as one fixed-scope campaign rather than another monthly plan: segment and rank the list first, message second, report honestly at the end."
+      ],
+      "points": [
+        "Dental: lapsed patients, overdue recalls and unfinished treatment plans",
+        "Med spas: clients due for their next cycle, and consultations that never booked treatment",
+        "Law firms: past clients and old enquiries that never became a matter",
+        "Any appointment business: old leads that enquired once and went quiet"
+      ]
+    },
+    "painPoints": [
+      "Hundreds of past patients or clients sit in your system and nobody contacts them",
+      "Consultations that did not convert are never followed up after the first week",
+      "Cycle-based treatments rely on the client remembering to rebook",
+      "A past blast burned the list because everyone was messaged at once, with no consent check"
+    ],
+    "included": [
+      "List clean-up: duplicates removed, bad numbers and addresses flagged, tagged list handed back to you",
+      "Consent and suppression check before anything is sent — opt-outs and do-not-contact records excluded",
+      "Segments by recency, so your most recent lapsed patients are contacted first, not buried in one blast",
+      "A three-touch SMS and email sequence in your voice, approved by you before sending",
+      "Batched, daytime sending so replies do not bury your front desk and opt-out rates stay visible",
+      "Close-out report by segment: sent, replied, booked and opted out — your real numbers, labelled as yours"
+    ],
+    "steps": [
+      "List and consent check: we review list size, recency and consent records together, then confirm the fixed sprint scope and price in writing",
+      "Segment and approve: the list is cleaned and segmented by recency, and you approve every message before it is sent",
+      "Batched sending, then the report: touches go out in batches, replies and bookings are handed to your team, and you receive the close-out report by segment"
+    ],
+    "pricing": "The Reactivation Sprint is a fixed-scope, one-time campaign, priced after a list-size and consent check — not a monthly plan and not priced per booking. Book a free 15-minute consultation, bring your approximate dormant-list size, and the fixed price is confirmed in writing before any work starts. There is no booking guarantee: anyone who guarantees a number of bookings from a dormant list is guessing with your list.",
+    "sections": [
+      {
+        "eyebrow": "Honest numbers",
+        "title": "What reactivation really returns — a published campaign, not a headline",
+        "body": [
+          "Agency headlines claim 35–40% of lapsed patients book. Treat those as unverified. One operator published his own real dental campaign (Xaharo, 3 December 2026): 2,191 lapsed patients were texted and 21 booked — about 1% overall. Split by recency, patients seen within the previous three years booked at about 4.5%, while those not seen for over eight years booked at about 0.4%. About 1 in 5 recipients replied STOP, mostly to the first text, which is exactly why we segment, batch and report opt-outs openly instead of blasting the whole list at once.",
+          "The honest expectation we will set with you: start with the most recent segment, expect a low single-digit percentage to book, and judge the sprint on measured cost per booking from your own report — not on a percentage promised in advance."
+        ],
+        "points": [
+          "Recent segment first: last 6–18 months before older names are touched",
+          "Low single-digit booking expectation, stated before you pay",
+          "Opt-outs counted and reported by segment, never hidden"
+        ]
+      },
+      {
+        "eyebrow": "Consent first",
+        "title": "Is texting old patients legal? Only with consent — so we check it first",
+        "body": [
+          "Outbound messaging is stricter than answering enquiries. In the USA, SMS reactivation needs consent on record, A2P 10DLC registration before texting, and immediate honouring of opt-outs. AI voice calls are treated as artificial voices under the TCPA (FCC ruling, February 2024), so outbound voice is used only where prior express written consent exists — otherwise the sprint is SMS and email, and contacts without texting consent get an email first. We never use bought, rented or scraped lists.",
+          "Messages stay neutral: your name, your practice, and a simple reason to return — never treatment details. We make no HIPAA claim; if your practice needs a signed business associate agreement or a specific compliance setup, raise it on the consultation and we will tell you plainly what we can and cannot sign before you commit."
+        ],
+        "points": [
+          "Consent and suppression checked before the first message",
+          "Voice only with prior express written consent; SMS and email otherwise",
+          "No bought, rented or scraped lists — your list only",
+          "Neutral wording: no treatment details in any message"
+        ]
+      },
+      {
+        "eyebrow": "After the visit",
+        "title": "Review requests, done the compliant way — no gating, ever",
+        "body": [
+          "The same system can ask for reviews after a visit, and we do it the way Google and the FTC require: every client gets the same neutral request and the same Google review link, with no screening question in front of it, no incentive, and private feedback offered alongside the link — never instead of it. Filtering happy clients to Google and unhappy ones to a private form is review gating; it can get reviews removed and the profile penalised, so we refuse to build it.",
+          "Timing is restrained: one request after the visit, then at most a day-3 and a day-7 nudge, stopping the moment someone replies or opts out. Drafted replies to reviews never confirm that someone is a patient or client."
+        ],
+        "points": [
+          "Same neutral request and same Google link for every client",
+          "No gating, no screening question, no incentive",
+          "Day-3 and day-7 nudges at most, then it stops",
+          "Review replies never confirm patient or client status"
+        ],
+        "link": {
+          "href": "/blog/automate-google-review-replies",
+          "label": "Read: automating Google review replies without sounding like a robot"
+        }
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much does the Reactivation Sprint cost?",
+        "a": "It is a fixed-scope, one-time campaign priced after we check your list size and consent records together on a free 15-minute consultation. The fixed price is confirmed in writing before work starts. It is not a monthly plan and not priced per booking."
+      },
+      {
+        "q": "How many bookings will we get?",
+        "a": "Nobody honest can guarantee that. A published real campaign texted 2,191 lapsed dental patients and 21 booked, about 1% overall and about 4.5% among those seen within three years. We start with your most recent segment, set a low single-digit expectation, and report your actual sent, replied, booked and opted-out numbers by segment."
+      },
+      {
+        "q": "Is it legal to text patients who have not visited in years?",
+        "a": "Only with the right consent. We check consent and suppression records before sending, register for A2P 10DLC before US texting, honour opt-outs immediately, and use email first where texting consent is not on record. Outbound AI voice is used only with prior express written consent, because AI voices count as artificial voices under the TCPA."
+      },
+      {
+        "q": "Can you use a list we buy or rent?",
+        "a": "No. The sprint works only on the list you already own — past patients, clients and enquiries. Bought or scraped lists have no consent, burn sender reputation, and put your number and profile at risk."
+      },
+      {
+        "q": "Do you gate reviews so only happy clients reach Google?",
+        "a": "No, and you should not let anyone do that for you. Every client receives the same neutral request and the same Google link, with no screening and no incentive. Review gating breaks Google policy and FTC rules and can cost you your reviews."
+      }
+    ],
+    "related": [
+      "ai-lead-follow-up",
+      "ai-receptionist-for-med-spas",
+      "dental-answering-service",
+      "ai-receptionist-for-law-firms",
+      "missed-call-text-back"
+    ],
+    "blogLinks": [
+      {
+        "slug": "automate-google-review-replies",
+        "label": "Automating Google review replies"
       },
       {
         "slug": "ai-appointment-reminders-for-small-business",

@@ -21,7 +21,7 @@
     "slug": "dental-answering-service",
     "label": "AI receptionist for dental clinics",
     "group": "Industries",
-    "updatedAt": "2026-12-25"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "ai-receptionist-for-small-business",
@@ -99,18 +99,24 @@
     "slug": "ai-receptionist-for-med-spas",
     "label": "AI receptionist for med spas",
     "group": "Industries",
-    "updatedAt": "2026-12-25"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "ai-receptionist-for-law-firms",
     "label": "AI receptionist for law firms",
     "group": "Industries",
-    "updatedAt": "2026-12-25"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "ai-lead-follow-up",
     "label": "AI lead follow-up (speed to lead)",
     "group": "Systems",
     "updatedAt": "2026-12-25"
+  },
+  {
+    "slug": "patient-reactivation",
+    "label": "Patient & client reactivation",
+    "group": "Systems",
+    "updatedAt": "2026-12-26"
   }
 ]

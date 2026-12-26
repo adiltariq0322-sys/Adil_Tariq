@@ -32,6 +32,13 @@ export interface ServicePageData {
     body: string[];
     points?: string[];
   };
+  sections?: {
+    eyebrow: string;
+    title: string;
+    body: string[];
+    points?: string[];
+    link?: { href: string; label: string };
+  }[];
 }
 
 export const servicePages = servicesData as ServicePageData[];
@@ -73,14 +80,14 @@ const ServicePage = ({ slug }: { slug: string }) => {
             </p>
           ))}
           <div className="flex flex-wrap gap-3 mt-8">
-            <Link to="/quote" target="_blank" rel="noopener noreferrer" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
-              Get a free demo <ArrowRight size={16} />
+            <Link to="/#contact" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
+              Book a Private Consultation <ArrowRight size={16} />
             </Link>
             <Link
-              to="/quote" target="_blank" rel="noopener noreferrer"
+              to="/demo"
               className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors"
             >
-              See instant pricing
+              See a Sample
             </Link>
             {page.demoLink && (
               <a
@@ -121,6 +128,39 @@ const ServicePage = ({ slug }: { slug: string }) => {
           </section>
         )}
 
+        {page.sections?.map((section) => (
+          <motion.section
+            key={section.title}
+            className="glass-card rounded-3xl p-6 sm:p-8 mt-10"
+            aria-label={section.title}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+          >
+            <p className="text-xs font-heading font-semibold uppercase tracking-[0.22em] text-secondary">{section.eyebrow}</p>
+            <h2 className="font-heading font-bold text-2xl sm:text-3xl leading-tight mt-3">{section.title}</h2>
+            {section.body.map((para) => (
+              <p key={para.slice(0, 40)} className="text-muted-foreground mt-4 leading-relaxed">{para}</p>
+            ))}
+            {section.points && (
+              <ul className="mt-6 space-y-3">
+                {section.points.map((point) => (
+                  <li key={point} className="flex gap-3 text-muted-foreground leading-relaxed">
+                    <CheckCircle2 size={18} className="text-secondary shrink-0 mt-1" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {section.link && (
+              <Link to={section.link.href} className="inline-flex items-center gap-2 text-sm font-heading font-semibold text-secondary hover:underline mt-6">
+                {section.link.label} <ArrowRight size={16} />
+              </Link>
+            )}
+          </motion.section>
+        ))}
+
         <section className="mt-14">
           <h2 className="font-heading font-bold text-2xl sm:text-3xl">Sound familiar?</h2>
           <ul className="mt-5 space-y-3">
@@ -160,9 +200,14 @@ const ServicePage = ({ slug }: { slug: string }) => {
         <section className="glass-card rounded-2xl p-6 sm:p-8 mt-14">
           <h2 className="font-heading font-bold text-2xl">Pricing, plainly</h2>
           <p className="text-muted-foreground mt-3 leading-relaxed">{page.pricing}</p>
-          <Link to="/quote" target="_blank" rel="noopener noreferrer" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold mt-6">
-            See instant pricing <ArrowRight size={16} />
-          </Link>
+          <div className="flex flex-wrap gap-3 mt-6">
+            <Link to="/#contact" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
+              Book a Private Consultation <ArrowRight size={16} />
+            </Link>
+            <Link to="/demo" className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors">
+              See a Sample
+            </Link>
+          </div>
         </section>
 
         <section className="mt-14">

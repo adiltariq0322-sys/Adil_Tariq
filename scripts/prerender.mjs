@@ -317,6 +317,14 @@ for (const p of servicePages) {
             : "") +
           `</section>`
         : "") +
+      (p.sections?.length
+        ? p.sections.map((sec) =>
+            `<section><p>${esc(sec.eyebrow)}</p><h2>${esc(sec.title)}</h2>` +
+            sec.body.map((t) => `<p>${esc(t)}</p>`).join("") +
+            (sec.points?.length ? `<ul>${sec.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "") +
+            (sec.link ? `<p><a href="${sec.link.href}">${esc(sec.link.label)}</a></p>` : "") +
+            `</section>`).join("")
+        : "") +
       `<h2>Sound familiar?</h2><ul>${p.painPoints.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
       `<h2>What you get</h2><ul>${p.included.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` +
       `<h2>How it works</h2><ol>${p.steps.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` +
@@ -325,7 +333,7 @@ for (const p of servicePages) {
       p.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("") +
       `<h2>Related</h2><ul>${relatedLinks}</ul>` +
       (p.demoLink ? `<p><a href="${p.demoLink.href}" target="_blank" rel="noopener noreferrer">${esc(p.demoLink.label)}</a></p>` : "") +
-      `<p><a href="/quote">Get a free demo — instant pricing</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
+      `<p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
     jsonLd: [
       {
         "@context": "https://schema.org",
