@@ -49,6 +49,44 @@ export const ADVISE_RECOMMENDATION: Record<string, string> = {
   "No-shows and late cancellations": "Start with smart reminders + waitlist refill — cancelled slots get offered automatically.",
 };
 
+// Step 3 personalization (2026-12-27): instead of the same generic size
+// question for everyone, frame it around their category, the pain volume
+// they just told us, and timing — while still capturing clinic size.
+export function step3Copy(need: string, detail: string): { question: string; sub: string; labels: Record<string, string> } {
+  switch (need) {
+    case "Missed calls answered":
+      return {
+        question: `${detail} missed calls — how many locations need that cover?`,
+        sub: "At that volume, every week without text-back is patients booking elsewhere. We can demo the rescue flow on your own number first.",
+        labels: { "1 location": "1 location — one front desk to rescue", "2–3 locations": "2–3 locations — cover every front desk", "4+ locations": "4+ locations — one system, every site" },
+      };
+    case "More bookings + follow-up":
+      return {
+        question: "How many locations should reply in seconds, not hours?",
+        sub: `You said: ${detail}. Speed-to-lead is the fix — instant reply, booking, reminders. How wide should we roll it out?`,
+        labels: { "1 location": "1 location — start with this clinic", "2–3 locations": "2–3 locations — same follow-up everywhere", "4+ locations": "4+ locations — one follow-up engine" },
+      };
+    case "Bring back past patients":
+      return {
+        question: "How many locations will those returning patients book into?",
+        sub: `With ${detail.toLowerCase()}, even a small response fills real slots. Tell us the footprint and we scope the sprint.`,
+        labels: { "1 location": "1 location — fill this calendar", "2–3 locations": "2–3 locations — segment by site", "4+ locations": "4+ locations — phased by location" },
+      };
+    case "Clinic website / Google visibility":
+      return {
+        question: "How many locations need to be found first?",
+        sub: `Starting point: ${detail}. Visibility compounds over months, so the sooner the base is fixed, the sooner patients find you.`,
+        labels: { "1 location": "1 location — one strong local presence", "2–3 locations": "2–3 locations — a page and profile per site", "4+ locations": "4+ locations — location system, not thin pages" },
+      };
+    default:
+      return {
+        question: "How many locations are we solving this for?",
+        sub: detail ? `Biggest headache: ${detail.toLowerCase()}. We will recommend the first fix for your size — no generic package.` : "We will recommend the first fix for your size — no generic package.",
+        labels: { "1 location": "1 location", "2–3 locations": "2–3 locations", "4+ locations": "4+ locations" },
+      };
+  }
+}
+
 type ContactType = "whatsapp" | "email";
 
 const validContact = (type: ContactType, value: string) =>
@@ -143,7 +181,8 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
   const detailStep = INTAKE_DETAILS[need];
   const options = step === 1 ? INTAKE_NEEDS : step === 2 ? (detailStep?.options ?? []) : INTAKE_SIZES;
   const selected = step === 1 ? need : step === 2 ? detail : size;
-  const stepQuestion = step === 1 ? "What does your clinic need most?" : step === 2 ? (detailStep?.question ?? "") : "How big is your clinic?";
+  const step3 = step3Copy(need, detail);
+  const stepQuestion = step === 1 ? "What does your clinic need most?" : step === 2 ? (detailStep?.question ?? "") : step3.question;
 
   return (
     <form onSubmit={submit} aria-label="Clinic intake, 4 quick steps" className={embedded ? "" : ""}>
@@ -161,11 +200,12 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
               <h3 ref={headingRef} tabIndex={-1} className="mt-5 text-lg sm:text-xl font-heading font-bold outline-none">
                 {stepQuestion}
               </h3>
+              {step === 3 && <p className="mt-1.5 text-sm text-muted-foreground">{step3.sub}</p>}
               <div className="mt-4 grid gap-2.5" role="radiogroup" aria-label={step === 1 ? "Clinic need" : step === 2 ? "Clinic detail" : "Clinic size"}>
                 {options.map((option) => (
                   <button key={option} type="button" role="radio" aria-checked={selected === option} onClick={() => choose(option)}
                     className={`min-h-[52px] w-full rounded-lg border px-4 py-3 text-left text-sm sm:text-base font-medium transition-colors flex items-center justify-between gap-3 ${selected === option ? "border-neon-emerald bg-neon-emerald/10 text-foreground" : "border-border bg-background/50 text-muted-foreground hover:border-neon-emerald/60 hover:text-foreground"}`}>
-                    {option}<ArrowRight size={17} className="shrink-0 text-neon-emerald" aria-hidden="true" />
+                    {step === 3 ? (step3.labels[option] ?? option) : option}<ArrowRight size={17} className="shrink-0 text-neon-emerald" aria-hidden="true" />
                   </button>
                 ))}
               </div>

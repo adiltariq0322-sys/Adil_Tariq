@@ -14,8 +14,8 @@ describe("ClinicIntakeForm", () => {
     fireEvent.click(screen.getByText("Missed calls answered"));
     await waitFor(() => expect(screen.getByText("How many calls does your front desk miss in a week?")).toBeTruthy());
     fireEvent.click(screen.getByText("15–30 a week"));
-    await waitFor(() => expect(screen.getByText("How big is your clinic?")).toBeTruthy());
-    fireEvent.click(screen.getByText("2–3 locations"));
+    await waitFor(() => expect(screen.getByText(/15–30 a week missed calls — how many locations/)).toBeTruthy());
+    fireEvent.click(screen.getByText(/2–3 locations — cover every front desk/));
     await waitFor(() => expect(screen.getByText("Where should we reply?")).toBeTruthy());
     expect(screen.getByText(/Step 4 of 4/)).toBeTruthy();
     fireEvent.change(screen.getByLabelText(/WhatsApp number/), { target: { value: "+1 555 000 1234" } });
@@ -32,7 +32,7 @@ describe("ClinicIntakeForm", () => {
     fireEvent.click(screen.getByText("Not sure — advise me"));
     await waitFor(() => expect(screen.getByText("What is your biggest headache right now?")).toBeTruthy());
     fireEvent.click(screen.getByText("Calls go unanswered"));
-    await waitFor(() => screen.getByText("1 location"));
+    await waitFor(() => expect(screen.getByText(/How many locations are we solving this for/)).toBeTruthy());
     fireEvent.click(screen.getByText("1 location"));
     await waitFor(() => screen.getByText("Where should we reply?"));
     fireEvent.click(screen.getByText("Email"));
