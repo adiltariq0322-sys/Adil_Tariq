@@ -24,7 +24,7 @@ export const faqs = [
   },
   {
     q: "How do we start working together?",
-    a: "Use the contact form on the website or message us on WhatsApp. You'll get a free demo and a custom quote within 2 days.",
+    a: "Tap \u201cStart in 20 seconds\u201d on any page — 3 quick questions (what your clinic needs, its size, then where to reply), or message us on WhatsApp. You'll get a free demo and a custom quote within 2 days.",
   },
   {
     q: "Which languages does the website support?",

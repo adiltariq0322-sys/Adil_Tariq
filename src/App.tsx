@@ -31,6 +31,7 @@ const CaseStudiesPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({
 // a full-page chat, so the floating widgets are skipped there.
 const AIChatbot = lazy(() => import("@/components/portfolio/AIChatbot"));
 const WhatsAppButton = lazy(() => import("@/components/portfolio/WhatsAppButton"));
+const ClinicIntakeWidget = lazy(() => import("@/components/portfolio/ClinicIntake"));
 
 function GlobalContactWidgets() {
   const { pathname } = useLocation();
@@ -43,6 +44,7 @@ function GlobalContactWidgets() {
   return (
     <Suspense fallback={null}>
       <WhatsAppButton />
+      <ClinicIntakeWidget />
       <AIChatbot />
     </Suspense>
   );
