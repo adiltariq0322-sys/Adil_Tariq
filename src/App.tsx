@@ -92,7 +92,16 @@ function ScrollToHash() {
     prevPathname.current = pathname;
 
     if (!hash) {
-      if (routeChanged) window.scrollTo({ top: 0, behavior: "instant" });
+      // Fresh open / refresh must start at the top (Adil, 2026-12-27:
+      // site opened at the bottom, hero not visible). Disable browser
+      // scroll restoration, which was restoring the previous bottom
+      // position, and jump instantly — never smooth.
+      if ("scrollRestoration" in window.history) {
+        window.history.scrollRestoration = "manual";
+      }
+      if (isFirstLoad || routeChanged) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
       return;
     }
     if (!isFirstLoad && !routeChanged) return; // same-page anchor: browser handles it

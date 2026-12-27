@@ -62,13 +62,13 @@ const Hero = memo(() => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.65, duration: 0.55 }}
             >
-              <Button asChild size="lg" className="group min-h-12 rounded-sm font-heading font-semibold">
-                <a href="#contact" data-cta="book-consultation">
-                  Book a Private Consultation
+              <Button asChild size="lg" className="group min-h-14 px-8 text-base rounded-full font-heading font-bold shadow-elegant">
+                <a href="/contact" data-cta="book-clinic-demo">
+                  Book a Clinic Demo · Start in 20s
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               </Button>
-              <Button asChild size="lg" variant="outline" className="min-h-12 rounded-sm border-secondary/45 bg-background/40 text-foreground hover:bg-secondary/10 hover:text-secondary">
+              <Button asChild size="lg" variant="ghost" className="min-h-12 rounded-full text-muted-foreground underline underline-offset-4 hover:text-foreground">
                 <a href="/demo" data-cta="see-sample">
                   See a Sample
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
