@@ -33,7 +33,17 @@ function RichText({ text }: { text: string }) {
         let html = line.replace(/\*\*(.+?)\*\*/g, '<strong class="text-secondary">$1</strong>');
         html = html.replace(
           /\[([^\]]+)\]\(([^)]+)\)/g,
-          '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-secondary underline underline-offset-2 hover:text-foreground transition-colors">$1</a>'
+          (_match, label: string, href: string) => {
+            const sameTab =
+              href.startsWith("#") ||
+              href.startsWith("mailto:") ||
+              href.startsWith("tel:") ||
+              ((href.startsWith("/") || href.startsWith("https://xavansolutions.com/")) &&
+                !href.startsWith("/demo") &&
+                !href.startsWith("https://xavansolutions.com/demo"));
+            const newTab = sameTab ? "" : ' target="_blank" rel="noopener noreferrer"';
+            return `<a href="${href}"${newTab} class="text-secondary underline underline-offset-2 hover:text-foreground transition-colors">${label}</a>`;
+          }
         );
         if (!html.trim()) return <br key={i} />;
         return <p key={i} dangerouslySetInnerHTML={{ __html: html }} />;

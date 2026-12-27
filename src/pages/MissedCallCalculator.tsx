@@ -195,11 +195,11 @@ const MissedCallCalculator = () => {
               size the problem with your numbers, not ours.
             </p>
             <div className="flex flex-wrap gap-3 mt-6">
-              <Link to="/quote" target="_blank" rel="noopener noreferrer" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
+              <Link to="/quote" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
                 Stop the leak <ArrowRight size={16} />
               </Link>
               <Link
-                to="/pricing" target="_blank" rel="noopener noreferrer"
+                to="/pricing"
                 className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors"
               >
                 See pricing
@@ -213,7 +213,7 @@ const MissedCallCalculator = () => {
           <p className="text-muted-foreground mt-4 leading-relaxed">
             Our AI receptionist starts at $497 setup + $199/month, and missed-call text-back
             at $99–$149/month — full numbers on the{" "}
-            <Link to="/pricing" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">pricing page</Link>.
+            <Link to="/pricing" className="text-secondary hover:underline">pricing page</Link>.
             If your estimate above is bigger than that, one recovered booking a month can
             cover the service. Run your own numbers again with a lower booking percentage —
             the honest version is the one to decide on.
@@ -227,7 +227,7 @@ const MissedCallCalculator = () => {
               ["AI receptionist cost, explained", "/ai-receptionist-cost"],
             ].map(([label, href]) => (
               <li key={href}>
-                <Link to={href} target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">
+                <Link to={href} className="text-secondary hover:underline">
                   {label}
                 </Link>
               </li>

@@ -22,7 +22,7 @@ const CtaBand = memo(({ headline, sub }: { headline: string; sub: string }) => (
             <a href="#contact" data-cta="book-consultation">Book a Private Consultation <ArrowRight className="transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
           </Button>
           <Button asChild size="lg" variant="outline" className="min-h-12 rounded-sm border-secondary/45 bg-background/40 text-foreground hover:bg-secondary/10 hover:text-secondary">
-            <a href="/demo" data-cta="see-sample">See a Sample</a>
+            <a href="/demo" target="_blank" rel="noopener noreferrer" data-cta="see-sample">See a Sample</a>
           </Button>
         </div>
         <a href="/quote" data-cta="instant-pricing" className="text-center text-xs sm:text-sm text-secondary underline underline-offset-4 hover:opacity-80">

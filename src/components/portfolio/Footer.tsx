@@ -39,7 +39,7 @@ const Footer = memo(() => (
             Book a Private Consultation
           </a>
           <a
-            href="/demo"
+            href="/demo" target="_blank" rel="noopener noreferrer"
             data-cta="see-sample"
             className="min-h-11 inline-flex items-center rounded-sm border border-secondary/50 px-5 font-heading font-semibold text-sm text-foreground"
           >
@@ -79,7 +79,7 @@ const Footer = memo(() => (
           <ul className="space-y-2">
             {COMPANY_LINKS.map(([label, href]) => (
               <li key={href}>
-                <a href={href} className={linkClass}>
+                <a href={href} {...(href === "/demo" ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={linkClass}>
                   {label}
                 </a>
               </li>

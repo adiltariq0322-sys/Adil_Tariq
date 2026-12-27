@@ -69,7 +69,7 @@ const Hero = memo(() => {
                 </a>
               </Button>
               <Button asChild size="lg" variant="ghost" className="min-h-12 rounded-full text-muted-foreground underline underline-offset-4 hover:text-foreground">
-                <a href="/demo" data-cta="see-sample">
+                <a href="/demo" target="_blank" rel="noopener noreferrer" data-cta="see-sample">
                   See a Sample
                   <ArrowRight className="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                 </a>

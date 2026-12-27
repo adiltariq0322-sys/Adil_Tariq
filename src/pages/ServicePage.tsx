@@ -84,7 +84,7 @@ const ServicePage = ({ slug }: { slug: string }) => {
               Book a Private Consultation <ArrowRight size={16} />
             </Link>
             <Link
-              to="/demo"
+              to="/demo" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors"
             >
               See a Sample
@@ -204,7 +204,7 @@ const ServicePage = ({ slug }: { slug: string }) => {
             <Link to="/contact" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
               Book a Private Consultation <ArrowRight size={16} />
             </Link>
-            <Link to="/demo" className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors">
+            <Link to="/demo" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors">
               See a Sample
             </Link>
           </div>
@@ -227,14 +227,14 @@ const ServicePage = ({ slug }: { slug: string }) => {
           <ul className="mt-4 space-y-2">
             {related.map((r) => (
               <li key={r.slug}>
-                <Link to={`/${r.slug}`} target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">
+                <Link to={`/${r.slug}`} className="text-secondary hover:underline">
                   {r.h1}
                 </Link>
               </li>
             ))}
             {page.blogLinks.map((b) => (
               <li key={b.slug}>
-                <Link to={`/blog/${b.slug}`} target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">
+                <Link to={`/blog/${b.slug}`} className="text-secondary hover:underline">
                   {b.label}
                 </Link>
               </li>

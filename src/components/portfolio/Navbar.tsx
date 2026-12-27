@@ -82,9 +82,6 @@ const Navbar = memo(() => {
       >
         <a
           href="/"
-          {...(location.pathname !== "/"
-            ? { target: "_blank", rel: "noopener noreferrer" }
-            : {})}
           onClick={handleLogoClick}
           aria-label="Xavan Solutions — home"
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-md font-heading text-[17px] font-bold tracking-tight text-foreground outline-none transition-opacity hover:opacity-85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -106,9 +103,6 @@ const Navbar = memo(() => {
             <a
               key={link.href}
               href={link.href}
-              {...(link.href.startsWith("/") && location.pathname !== link.href
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
               onClick={(e) => handleHashClick(e, link.href)}
               aria-current={isActive(link.href) ? "page" : undefined}
               className={`group relative whitespace-nowrap rounded-full px-3.5 py-2 font-heading text-sm font-medium outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring ${
@@ -130,7 +124,7 @@ const Navbar = memo(() => {
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <LanguageSwitcher />
           <a
-            href="/demo"
+            href="/demo" target="_blank" rel="noopener noreferrer"
             data-cta="see-sample"
             className="inline-flex h-10 items-center whitespace-nowrap rounded-full border border-border px-4 font-heading text-sm font-semibold text-foreground outline-none transition-colors duration-200 hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
@@ -178,9 +172,6 @@ const Navbar = memo(() => {
                 <a
                   key={link.href}
                   href={link.href}
-                  {...(link.href.startsWith("/") && location.pathname !== link.href
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
                   onClick={(e) => handleHashClick(e, link.href)}
                   aria-current={isActive(link.href) ? "page" : undefined}
                   className={`flex min-h-[44px] items-center rounded-xl px-3.5 font-heading text-[15px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring ${
@@ -202,7 +193,7 @@ const Navbar = memo(() => {
                 <ArrowRight size={16} strokeWidth={2.25} />
               </a>
               <a
-                href="/demo"
+                href="/demo" target="_blank" rel="noopener noreferrer"
                 data-cta="see-sample"
                 onClick={closeMenu}
                 className="flex h-12 items-center justify-center rounded-full border border-border font-heading text-[15px] font-semibold text-foreground outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring"

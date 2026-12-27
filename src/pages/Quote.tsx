@@ -283,7 +283,7 @@ const Quote = () => {
             {(service.id === "voice" || service.id === "chatbot") && (
               <p className="text-sm mt-5">
                 Prefer proof before price?{" "}
-                <Link to="/demo" className="font-heading font-semibold text-secondary underline underline-offset-4 hover:opacity-80">
+                <Link to="/demo" target="_blank" rel="noopener noreferrer" className="font-heading font-semibold text-secondary underline underline-offset-4 hover:opacity-80">
                   Try the sample demo first
                 </Link>
                 .

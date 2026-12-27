@@ -49,7 +49,7 @@ const Contact = memo(() => {
                     <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-neon-emerald" />
                   </div>
                   {item.href ? (
-                    <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    <a href={item.href} {...(item.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="text-xs sm:text-sm text-muted-foreground hover:text-foreground transition-colors">
                       {item.label}
                     </a>
                   ) : (
@@ -69,7 +69,7 @@ const Contact = memo(() => {
                 <MessageCircle size={18} /> Chat on WhatsApp
               </a>
               <a
-                href="/quote" target="_blank" rel="noopener noreferrer"
+                href="/quote"
                 className="inline-flex items-center rounded-md border border-secondary/40 px-5 py-2.5 text-sm sm:text-base font-heading font-semibold text-secondary hover:bg-secondary/10 transition-colors"
               >
                 See instant pricing

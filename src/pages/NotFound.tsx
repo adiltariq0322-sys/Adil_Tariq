@@ -30,7 +30,7 @@ const NotFound = () => {
             Book a Private Consultation
           </a>
           <a
-            href="/demo"
+            href="/demo" target="_blank" rel="noopener noreferrer"
             data-cta="see-sample"
             className="min-h-11 inline-flex items-center rounded-sm border border-secondary/50 px-5 font-heading font-semibold text-sm text-foreground"
           >

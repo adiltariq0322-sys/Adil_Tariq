@@ -98,7 +98,7 @@ const Pricing = () => {
           Real starting prices, in writing. Your final price is confirmed on a free 15-minute call
           and sent to you in writing afterwards — no obligation. Email{" "}
           <a href="mailto:adil@xavansolutions.com" className="text-secondary hover:underline">adil@xavansolutions.com</a>.
-          Prefer to see it first? <Link to="/demo" className="text-secondary hover:underline underline-offset-4">Try the sample demo</Link> or
+          Prefer to see it first? <Link to="/demo" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline underline-offset-4">Try the sample demo</Link> or
           read <Link to="/case-studies" className="text-secondary hover:underline underline-offset-4">real client work, labelled honestly</Link>.
         </p>
         {PRICING_GROUPS.map((group) => (

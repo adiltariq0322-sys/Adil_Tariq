@@ -65,7 +65,7 @@ function Shell({
             WhatsApp agent $750 setup + $99/month.
           </p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <Link to="/quote" target="_blank" rel="noopener noreferrer" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
+            <Link to="/quote" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
               Get Instant Pricing <ArrowRight size={16} />
             </Link>
             <a
@@ -173,7 +173,7 @@ export function DemoPage() {
             A live voice demo number is arranged on your private consultation, configured with
             your own greeting and services — so you judge the real thing, not a generic recording.
             Starter is $497 setup + $199/month; full numbers are on the{" "}
-            <Link to="/pricing" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">pricing page</Link>.
+            <Link to="/pricing" className="text-secondary hover:underline">pricing page</Link>.
           </span>
         </p>
       </Section>
@@ -183,7 +183,7 @@ export function DemoPage() {
           <Calculator size={18} className="text-secondary shrink-0 mt-1" />
           <span>
             The{" "}
-            <Link to="/missed-call-calculator" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">
+            <Link to="/missed-call-calculator" className="text-secondary hover:underline">
               missed-call calculator
             </Link>{" "}
             estimates what unanswered calls cost you each month, from your own calls-per-day and
@@ -266,7 +266,7 @@ export function IntegrationsPage() {
             account and plan. Bring your stack to a private consultation; our team confirms what
             connects, what needs a workaround, and what it costs, in writing, before you commit.
             Full pricing is on the{" "}
-            <Link to="/pricing" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">pricing page</Link>.
+            <Link to="/pricing" className="text-secondary hover:underline">pricing page</Link>.
           </span>
         </p>
       </Section>
@@ -326,7 +326,7 @@ export function BilingualPage() {
           <span>
             Pricing is the same published pricing — AI receptionist from $497 setup + $199/month,
             chatbot and WhatsApp agent $750 setup + $99/month, on the{" "}
-            <Link to="/pricing" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">pricing page</Link>.
+            <Link to="/pricing" className="text-secondary hover:underline">pricing page</Link>.
             Try the{" "}
             <Link to="/demo" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">sample demo</Link>{" "}
             first, then hear your own bilingual version on a private consultation.
@@ -429,9 +429,9 @@ export function CaseStudiesPage() {
           Start with the{" "}
           <Link to="/demo" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">sample demo</Link>,
           check the{" "}
-          <Link to="/integrations" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">integrations</Link>{" "}
+          <Link to="/integrations" className="text-secondary hover:underline">integrations</Link>{" "}
           against your own stack, and see{" "}
-          <Link to="/pricing" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">published pricing</Link>{" "}
+          <Link to="/pricing" className="text-secondary hover:underline">published pricing</Link>{" "}
           before any call. You can also find Xavan Solutions listed on{" "}
           <a href="https://clutch.co/profile/xavan-solutions" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">Clutch</a>.
           Then our team builds the demo on your own services and booking rules.

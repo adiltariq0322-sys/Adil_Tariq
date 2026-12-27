@@ -165,7 +165,7 @@ const FAQ = memo(() => (
       </div>
       <p className="text-center mt-10 text-sm text-muted-foreground">
         Still unsure?{" "}
-        <a href="/demo" data-cta="see-sample" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
+        <a href="/demo" target="_blank" rel="noopener noreferrer" data-cta="see-sample" className="font-heading font-semibold text-secondary hover:underline underline-offset-4">
           See a sample
         </a>{" "}
         or{" "}

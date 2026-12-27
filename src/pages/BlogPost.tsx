@@ -93,7 +93,7 @@ const markdownComponents = {
     </span>
   ),
   a: ({ href, children }: { href?: string; children?: React.ReactNode }) => {
-    const sameTab = !href || href.startsWith("/") || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:");
+    const sameTab = !href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || ((href.startsWith("/") || href.startsWith("https://xavansolutions.com/")) && !href.startsWith("/demo") && !href.startsWith("https://xavansolutions.com/demo"));
     return (
       <a
         href={href}
@@ -137,7 +137,7 @@ const CtaButtons = ({ stacked = false }: { stacked?: boolean }) => (
       Book a Private Consultation <ArrowRight size={15} />
     </Link>
     <Link
-      to="/demo"
+      to="/demo" target="_blank" rel="noopener noreferrer"
       data-cta="see-sample"
       className="inline-flex items-center justify-center rounded-md border border-secondary/40 px-5 py-2.5 text-sm font-heading font-semibold text-secondary hover:bg-secondary/10 transition-colors"
     >

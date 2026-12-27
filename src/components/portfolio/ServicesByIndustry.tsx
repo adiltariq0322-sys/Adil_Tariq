@@ -12,13 +12,13 @@ const ServicesByIndustry = memo(() => (
       <p className="text-muted-foreground mt-3 max-w-2xl leading-relaxed">
         Pick your business type. Each page explains the problem, what you get, and the price — no searching.
         Full numbers are on the{" "}
-        <Link to="/pricing" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">pricing page</Link>.
+        <Link to="/pricing" className="text-secondary hover:underline">pricing page</Link>.
       </p>
       <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-8">
         {(servicesData as { slug: string; h1: string; label?: string }[]).map((p) => (
           <li key={p.slug}>
             <Link
-              to={`/${p.slug}`} target="_blank" rel="noopener noreferrer"
+              to={`/${p.slug}`}
               className="glass-card rounded-2xl px-5 py-4 flex items-center justify-between gap-3 text-sm font-heading font-semibold hover:border-secondary transition-colors"
             >
               <span>{p.label ?? p.h1}</span>
@@ -28,7 +28,7 @@ const ServicesByIndustry = memo(() => (
         ))}
         <li>
           <Link
-            to="/missed-call-calculator" target="_blank" rel="noopener noreferrer"
+            to="/missed-call-calculator"
             className="glass-card rounded-2xl px-5 py-4 flex items-center justify-between gap-3 text-sm font-heading font-semibold hover:border-secondary transition-colors"
           >
             <span>Missed call calculator (free tool)</span>
