@@ -30,7 +30,7 @@ const AiSkinSpecialist = () => {
   const consultRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    document.title = "AI Skin Specialist — Voice, Image & Video Consultation | Xavan Solutions";
+    document.title = "AI Skin Specialist | Xavan Solutions";
     const desc = document.querySelector('meta[name="description"]');
     const content =
       "AI-powered skin consultation assistant. Upload an image, record voice, or submit video for skin condition analysis with confidence scores.";
@@ -50,7 +50,7 @@ const AiSkinSpecialist = () => {
       }
       el.setAttribute("content", value);
     };
-    const pageTitle = "AI Skin Specialist — Voice, Image & Video Consultation | Xavan Solutions";
+    const pageTitle = "AI Skin Specialist | Xavan Solutions";
     setMetaBy("property", "og:title", pageTitle);
     setMetaBy("property", "og:description", content);
     setMetaBy("property", "og:url", "https://xavansolutions.com/ai-skin-specialist");
@@ -154,7 +154,7 @@ const AiSkinSpecialist = () => {
             See instant pricing
           </a>
           <a
-            href="/#contact"
+            href="/contact"
             className="inline-flex items-center rounded-full border border-white/15 bg-white/[0.02] px-6 py-2.5 text-sm font-semibold text-foreground hover:bg-white/10 transition"
           >
             Get in touch

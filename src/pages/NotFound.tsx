@@ -23,7 +23,7 @@ const NotFound = () => {
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <a
-            href="/#contact"
+            href="/contact"
             data-cta="book-consultation"
             className="min-h-11 inline-flex items-center rounded-sm bg-primary px-5 font-heading font-semibold text-sm text-primary-foreground"
           >

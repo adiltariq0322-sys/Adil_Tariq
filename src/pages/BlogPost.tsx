@@ -12,6 +12,7 @@ import Footer from "@/components/portfolio/Footer";
 import ParticleField from "@/components/portfolio/ParticleField";
 import portrait from "@/assets/adil-tariq-portrait.webp";
 import { blogPosts, getPost } from "@/data/blog";
+import { blogSeoTitles, blogServiceCluster } from "@/data/blogClusters";
 
 // Blog template (2026-12-25): BeingGuru skeleton (answer-first, question
 // headings, table/checklist, last-updated, author box, share) + Xeven
@@ -132,7 +133,7 @@ const markdownComponents = {
 
 const CtaButtons = ({ stacked = false }: { stacked?: boolean }) => (
   <div className={`flex ${stacked ? "flex-col" : "flex-wrap"} gap-3`}>
-    <Link to="/#contact" data-cta="book-consultation" className="btn-neon inline-flex items-center justify-center gap-2 text-sm font-heading font-semibold">
+    <Link to="/contact" data-cta="book-consultation" className="btn-neon inline-flex items-center justify-center gap-2 text-sm font-heading font-semibold">
       Book a Private Consultation <ArrowRight size={15} />
     </Link>
     <Link
@@ -174,7 +175,11 @@ const BlogPost = () => {
     window.scrollTo(0, 0);
     if (!post) return;
     const url = `https://xavansolutions.com/blog/${post.slug}`;
-    document.title = `${post.title} | Xavan Solutions`;
+    // Title tag = primary search phrase only (before the colon) so it
+    // fits the SERP; the H1 keeps the full editorial title. Mirrors
+    // scripts/prerender.mjs seoTitle().
+    const seoTitle = `${blogSeoTitles[post.slug] ?? post.title.split(":")[0].trim()} | Xavan Solutions`;
+    document.title = seoTitle;
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector(`meta[name="${name}"]`);
       if (!el) {
@@ -194,12 +199,12 @@ const BlogPost = () => {
       }
       el.setAttribute("content", content);
     };
-    setOg("og:title", `${post.title} | Xavan Solutions`);
+    setOg("og:title", seoTitle);
     setOg("og:description", post.excerpt);
     setOg("og:url", url);
     setOg("og:type", "article");
     setOg("og:image", `https://xavansolutions.com${post.image}`);
-    setMeta("twitter:title", `${post.title} | Xavan Solutions`);
+    setMeta("twitter:title", seoTitle);
     setMeta("twitter:description", post.excerpt);
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute("href", url);
@@ -410,7 +415,9 @@ const BlogPost = () => {
                   <p className="text-muted-foreground mt-2 leading-relaxed text-sm sm:text-base">
                     Founder of Xavan Solutions, a growing AI agency. Our team builds AI voice receptionists,
                     chat agents, signature websites and follow-up automation for distinguished businesses —
-                    with published pricing and a tailored demo before any commitment.
+                    with published pricing and a tailored demo before any commitment. Founder credentials
+                    include the Microsoft Azure Essentials Professional Certificate, Deloitte Data Analytics
+                    (Forage) and Claude Code 101 (Claude Academy, December 2026).
                   </p>
                   <div className="mt-4"><CtaButtons /></div>
                 </div>
@@ -454,6 +461,11 @@ const BlogPost = () => {
                 <Link to="/pricing" className="inline-block mt-3 text-sm text-secondary underline underline-offset-4 hover:opacity-80">
                   See all published prices
                 </Link>
+                {blogServiceCluster[post.slug] && (
+                  <Link to={blogServiceCluster[post.slug].href} className="block mt-2 text-sm text-secondary underline underline-offset-4 hover:opacity-80">
+                    {blogServiceCluster[post.slug].label}
+                  </Link>
+                )}
               </div>
             </div>
           </aside>

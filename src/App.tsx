@@ -18,6 +18,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
 const Quote = lazy(() => import("./pages/Quote.tsx"));
 const ServicePage = lazy(() => import("./pages/ServicePage.tsx"));
 const Pricing = lazy(() => import("./pages/Pricing.tsx"));
+const ContactPage = lazy(() => import("./pages/ContactPage.tsx"));
 const MissedCallCalculator = lazy(() => import("./pages/MissedCallCalculator.tsx"));
 const DemoPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ default: m.DemoPage })));
 const IntegrationsPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ default: m.IntegrationsPage })));
@@ -216,6 +217,7 @@ const App = () => (
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/quote" element={<Quote />} />
               <Route path="/pricing" element={<Pricing />} />
+              <Route path="/contact" element={<ContactPage />} />
               <Route path="/missed-call-calculator" element={<MissedCallCalculator />} />
               <Route path="/demo" element={<DemoPage />} />
               <Route path="/integrations" element={<IntegrationsPage />} />

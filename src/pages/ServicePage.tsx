@@ -80,7 +80,7 @@ const ServicePage = ({ slug }: { slug: string }) => {
             </p>
           ))}
           <div className="flex flex-wrap gap-3 mt-8">
-            <Link to="/#contact" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
+            <Link to="/contact" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
               Book a Private Consultation <ArrowRight size={16} />
             </Link>
             <Link
@@ -201,7 +201,7 @@ const ServicePage = ({ slug }: { slug: string }) => {
           <h2 className="font-heading font-bold text-2xl">Pricing, plainly</h2>
           <p className="text-muted-foreground mt-3 leading-relaxed">{page.pricing}</p>
           <div className="flex flex-wrap gap-3 mt-6">
-            <Link to="/#contact" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
+            <Link to="/contact" className="btn-neon inline-flex items-center gap-2 text-sm font-heading font-semibold">
               Book a Private Consultation <ArrowRight size={16} />
             </Link>
             <Link to="/demo" className="inline-flex items-center gap-2 text-sm font-heading font-semibold border border-border rounded-full px-5 py-2.5 hover:border-secondary transition-colors">

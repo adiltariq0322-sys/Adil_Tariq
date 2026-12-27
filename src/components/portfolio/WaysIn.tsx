@@ -64,7 +64,7 @@ const WaysIn = () => (
             ))}
           </ul>
           <div className="mt-auto pt-5 flex flex-wrap gap-2.5">
-            <Link to="/#contact" data-cta="book-consultation" className="btn-neon inline-flex items-center gap-1.5 text-sm font-heading font-semibold">
+            <Link to="/contact" data-cta="book-consultation" className="btn-neon inline-flex items-center gap-1.5 text-sm font-heading font-semibold">
               Book a Private Consultation <ArrowRight size={14} />
             </Link>
             <Link to="/demo" data-cta="see-sample" className="inline-flex items-center rounded-md border border-secondary/40 px-4 py-2 text-sm font-heading font-semibold text-secondary hover:bg-secondary/10 transition-colors">

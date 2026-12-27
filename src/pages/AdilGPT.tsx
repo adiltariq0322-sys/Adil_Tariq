@@ -836,11 +836,11 @@ const AdilGPT = () => {
                   Let's build intelligent AI solutions together.
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <Link to="/#contact" className="btn-neon inline-flex items-center gap-2 text-sm">
+                  <Link to="/contact" className="btn-neon inline-flex items-center gap-2 text-sm">
                     <Mail size={16} /> Hire Me
                   </Link>
                   <Link
-                    to="/#contact"
+                    to="/contact"
                     className="inline-flex items-center gap-2 text-sm px-5 py-2.5 rounded-xl border border-border text-foreground hover:border-neon-gold/50 hover:text-neon-gold transition-colors"
                   >
                     Contact Me

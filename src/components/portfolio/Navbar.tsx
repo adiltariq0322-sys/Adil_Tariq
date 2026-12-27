@@ -18,7 +18,7 @@ const menuLinks = [
   { label: "About", href: "#about" },
   ...links,
   { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const Navbar = memo(() => {
@@ -137,9 +137,8 @@ const Navbar = memo(() => {
             See a Sample
           </a>
           <a
-            href="#contact"
+            href="/contact"
             data-cta="book-consultation"
-            onClick={(e) => handleHashClick(e, "#contact")}
             className="group inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-foreground px-5 font-heading text-sm font-semibold text-background outline-none transition-[transform,background-color] duration-200 hover:-translate-y-px hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0"
           >
             Book a Private Consultation
@@ -194,9 +193,9 @@ const Navbar = memo(() => {
                 </a>
               ))}
               <a
-                href="#contact"
+                href="/contact"
                 data-cta="book-consultation"
-                onClick={(e) => handleHashClick(e, "#contact")}
+                onClick={closeMenu}
                 className="mt-3 flex h-12 items-center justify-center gap-1.5 rounded-full bg-foreground font-heading text-[15px] font-semibold text-background outline-none transition-colors hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Book a Private Consultation

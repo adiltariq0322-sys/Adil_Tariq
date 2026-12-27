@@ -81,6 +81,58 @@ function mdToHtml(md) {
 const metaDescription = (s) =>
   s.length <= 160 ? s : s.slice(0, 157).replace(/\s+\S*$/, "") + "…";
 
+
+// Semantic-cluster map: blog (informational) -> service page (commercial
+// intent), one intent per page (Lectures 11/15). Same map as
+// src/data/blogClusters.ts — validate-content.mjs checks they match.
+const blogServiceCluster = {
+  "what-is-a-rag-chatbot": { href: "/ai-receptionist-for-small-business", label: "AI receptionist & chat agents for your business" },
+  "ai-voice-receptionist": { href: "/ai-receptionist-for-small-business", label: "AI receptionist for small business" },
+  "whatsapp-ai-agent": { href: "/ai-lead-follow-up", label: "AI lead follow-up & speed-to-lead automation" },
+  "automate-with-n8n": { href: "/ai-lead-follow-up", label: "AI lead follow-up automation" },
+  "businesses-in-chatgpt": { href: "/ai-seo", label: "AI SEO — get found in AI answers" },
+  "gemini-tasks-ai-calling-your-business": { href: "/ai-receptionist-for-small-business", label: "AI receptionist for small business" },
+  "two-thirds-of-small-businesses-now-use-ai": { href: "/ai-receptionist-cost", label: "How much does an AI receptionist cost?" },
+  "ai-shopping-agents-checkout": { href: "/ai-seo", label: "AI SEO — get found in AI answers" },
+  "google-ai-answers-your-brand-search": { href: "/ai-seo", label: "AI SEO — get found in AI answers" },
+  "chatgpt-ads-go-global-early-roi-warning": { href: "/ai-ugc-video-ads", label: "AI UGC video ads, done for you" },
+  "gartner-only-4-percent-ai-roi-small-business": { href: "/ai-receptionist-cost", label: "How much does an AI receptionist cost?" },
+  "smart-school-website-admissions-automation": { href: "/case-studies", label: "Case studies — real work, labelled honestly" },
+  "chatgptforce-voice-crm-small-business": { href: "/ai-lead-follow-up", label: "AI lead follow-up & speed-to-lead automation" },
+  "half-of-small-business-ai-tasks-now-autonomous": { href: "/ai-lead-follow-up", label: "AI lead follow-up automation" },
+  "school-management-system-pakistan-parent-dashboard": { href: "/case-studies", label: "Case studies — real work, labelled honestly" },
+  "always-on-ai-agent-small-business-lead-follow-up": { href: "/ai-lead-follow-up", label: "AI lead follow-up & speed-to-lead automation" },
+  "ai-receptionist-for-dental-clinic": { href: "/dental-answering-service", label: "Dental answering service" },
+  "ai-receptionist-for-hvac-plumbing-companies": { href: "/ai-receptionist-for-hvac", label: "AI receptionist for HVAC companies" },
+  "ai-receptionist-for-salons": { href: "/ai-receptionist-for-med-spas", label: "AI receptionist for med spas" },
+  "automate-google-review-replies": { href: "/local-seo", label: "Local SEO services" },
+  "missed-call-text-back-for-small-business": { href: "/missed-call-text-back", label: "Missed call text back" },
+  "ai-appointment-reminders-for-small-business": { href: "/patient-reactivation", label: "Patient reactivation service" },
+  "ai-agent-setup-for-small-business": { href: "/ai-receptionist-for-small-business", label: "AI receptionist for small business" },
+  "ai-phone-answering-for-restaurants": { href: "/restaurant-website-design", label: "Restaurant website design" },
+  "ai-receptionist-for-auto-repair-shops": { href: "/missed-call-text-back", label: "Missed call text back" },
+  "3d-walkthrough-website-for-listings": { href: "/ai-ugc-video-ads", label: "AI video ads, done for you" },
+  "ai-receptionist-for-gyms": { href: "/ai-receptionist-for-small-business", label: "AI receptionist for small business" },
+};
+// Title tag = primary search phrase (before the colon) + brand, so it
+// fits the SERP instead of truncating mid-phrase (Lecture 12). The H1
+// keeps the full editorial title.
+const blogSeoTitles = {
+  "ai-shopping-agents-checkout": "AI Shopping Agents & Checkout",
+  "automate-google-review-replies": "Automate Google Review Replies with AI",
+  "businesses-in-chatgpt": "Businesses in ChatGPT",
+  "chatgpt-ads-go-global-early-roi-warning": "ChatGPT Ads Go Global",
+  "chatgptforce-voice-crm-small-business": "ChatGPTforce Voice CRM",
+  "gartner-only-4-percent-ai-roi-small-business": "Only 4% Got the Expected AI ROI",
+  "gemini-tasks-ai-calling-your-business": "Google Gemini Tasks AI Calling",
+  "google-ai-answers-your-brand-search": "Google AI Answers Your Brand Search",
+  "half-of-small-business-ai-tasks-now-autonomous": "Half of Small-Business AI Is Autonomous",
+  "smart-school-website-admissions-automation": "Smart School Website & Admissions",
+  "two-thirds-of-small-businesses-now-use-ai": "Two-Thirds of Businesses Use AI",
+  "what-is-a-rag-chatbot": "What Is a RAG Chatbot?",
+};
+const seoTitle = (title, slug) => `${blogSeoTitles[slug] ?? title.split(":")[0].trim()} | Xavan Solutions`;
+
 function renderPage({ path, title, description: rawDescription, snapshot, jsonLd, ogType = "website", image }) {
   const description = metaDescription(rawDescription);
   let html = template;
@@ -124,9 +176,24 @@ const written = [];
 // Static routes (titles mirror each page's document.title)
 written.push(renderPage({
   path: "/quote",
-  title: "Get Instant Pricing — Websites, AI Agents & Automation | Xavan Solutions",
+  title: "Get Instant Pricing | Xavan Solutions",
   description: "Instant pricing for business websites, AI voice receptionists, chatbots and automation for distinguished businesses in the USA, Canada, Australia and worldwide. Free 15-minute call.",
-  snapshot: `<h1>Get Instant Pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for distinguished businesses in the USA, Canada, Australia and worldwide. See instant pricing, then book a free 15-minute call.</p><p><a href="/pricing">See all prices</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
+  snapshot: `<h1>Get Instant Pricing</h1><p>Websites, AI voice receptionists, chatbots and business automation for distinguished businesses in the USA, Canada, Australia and worldwide. Pick a service and see a starting price right away — no email wall, no "contact us for pricing". Your final price is confirmed on a free 15-minute call and sent to you in writing afterwards.</p><h2>Published starting prices</h2><ul><li>AI receptionist: Starter $497 setup + $199/month, Standard $997 + $349/month with calendar booking, Pro $1,500 + $549/month multi-location with CRM.</li><li>Business website: 5 pages $1,200, 10 pages with booking $2,500, custom or store $4,500.</li><li>Chatbot / WhatsApp agent: $750 setup + $99/month. Missed-call text-back: $99–$149/month.</li><li>Local SEO: $497/month Starter, $897/month Growth. AI Visibility Audit $350 one-time, ongoing AI SEO $297/month — no ranking or citation guaranteed.</li></ul><h2>How the quote works</h2><p>Choose the system you need, answer a few plain questions about your business, and see the starting price instantly. Then book a private consultation: our team shows you a sample first, confirms the exact scope for your prices, policies and booking rules, and puts the final number in writing before you commit to anything.</p><p><a href="/pricing">See all prices</a> · <a href="/demo">See a Sample</a> · <a href="/missed-call-calculator">Missed call calculator</a> · <a href="/">Home</a> · <a href="/blog">Blog</a></p>`,
+}));
+// /contact — own intent (contact / book clinic consultation), kept separate
+// from the homepage #contact section. Mirror title/meta in ContactPage.tsx.
+written.push(renderPage({
+  path: "/contact",
+  title: "Contact Xavan Solutions — Book a Clinic Consultation",
+  description: "Contact Xavan Solutions in 3 taps: what your dental or aesthetic clinic needs, its size, then WhatsApp or email. Reply within 24 hours, free 15-minute call.",
+  jsonLd: {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: "Contact Xavan Solutions",
+    url: "https://xavansolutions.com/contact",
+    about: { "@type": "Organization", name: "Xavan Solutions", url: "https://xavansolutions.com", email: "adil@xavansolutions.com", telephone: "+92 370 6710778" },
+  },
+  snapshot: `<h1>Contact Xavan Solutions</h1><p>Dental and aesthetic clinics: tell us in 3 taps what your clinic needs most, how big it is, and where to reply — WhatsApp or email, asked last so the form takes about 20 seconds. Reply within 24 hours, free 15-minute call, no obligation. Prefer direct contact? Email <a href="mailto:adil@xavansolutions.com">adil@xavansolutions.com</a> or message us on <a href="https://wa.me/923706710778">WhatsApp</a>.</p><h2>The 3 questions</h2><ol><li>What does your clinic need most? Missed calls answered, more bookings + follow-up, bring back past patients, clinic website / Google visibility, or not sure — advise me.</li><li>How big is your clinic? 1 location, 2–3 locations, or 4+ locations.</li><li>Where should we reply? WhatsApp number or email, with your name or clinic optional.</li></ol><h2>What happens next</h2><p>We reply within 24 hours on the channel you leave. On a free 15-minute call we look at your clinic's missed calls, bookings and follow-up, show a sample built around your services, and put the exact scope and final price in writing before you commit.</p><h2>Explore before you contact us</h2><ul><li><a href="/dental-answering-service">Dental answering service</a></li><li><a href="/ai-receptionist-for-med-spas">AI receptionist for med spas</a></li><li><a href="/patient-reactivation">Patient reactivation</a></li><li><a href="/pricing">Pricing, published plainly</a></li><li><a href="/demo">See a sample</a></li></ul><p>Xavan Solutions, Lahore, Pakistan — working remotely with clinics in the USA and worldwide.</p>`,
 }));
 written.push(renderPage({
   path: "/blog",
@@ -138,19 +205,19 @@ written.push(renderPage({
   path: "/adilgpt",
   title: "AdilGPT — Production-Ready AI Assistant | Xavan Solutions",
   description: "AdilGPT is a production-ready AI assistant case study by Adil Tariq (Xavan Solutions) — RAG chatbots and AI agents for distinguished businesses.",
-  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>A production-ready AI assistant case study. RAG chatbots and AI agents built for distinguished businesses in the USA, Canada, Australia and worldwide.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
+  snapshot: `<h1>AdilGPT — Production-Ready AI Assistant</h1><p>AdilGPT is a production-ready AI assistant case study by Adil Tariq, founder of Xavan Solutions: a FastAPI backend, LangGraph agent orchestration, multi-LLM routing across Gemini, Groq and Mistral, a full RAG pipeline over ChromaDB, JWT authentication, long-term memory and streaming responses.</p><h2>The problem it solves</h2><p>Most AI demos never reach production — they lack auth, streaming, memory, retrieval or deployment. AdilGPT is the reference architecture for shipping a real AI product end to end, and the same patterns sit behind the chat agents our team builds for distinguished businesses.</p><h2>What is inside</h2><ul><li>Multi-LLM support (Gemini, Groq, Mistral) with LangGraph tool routing</li><li>RAG over your own documents — PDF, DOCX and TXT ingestion into ChromaDB</li><li>JWT authentication, per-user long-term memory, SSE streaming responses</li><li>Docker deployment, security headers and rate limiting</li></ul><h2>Why it matters for your business</h2><p>A customer-facing chat agent needs exactly this grounding: answers from your own prices, policies and FAQs, a human hand-off when a question needs one, and records your team can trust. That is the <a href="/ai-receptionist-for-small-business">AI receptionist and chat agent</a> service, and the <a href="/blog/what-is-a-rag-chatbot">RAG chatbot guide</a> explains the retrieval part in plain English.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/case-studies">Case studies</a> · <a href="/blog">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/ai-skin-specialist",
-  title: "AI Skin Specialist — Voice, Image & Video Consultation | Xavan Solutions",
+  title: "AI Skin Specialist | Xavan Solutions",
   description: "AI Skin Specialist case study: voice, image and video skin consultation built by Adil Tariq (Xavan Solutions).",
-  snapshot: `<h1>AI Skin Specialist — Voice, Image &amp; Video Consultation</h1><p>An AI consultation case study using voice, image and video.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
+  snapshot: `<h1>AI Skin Specialist — Voice, Image &amp; Video Consultation</h1><p>AI Skin Specialist is a multimodal consultation case study by Xavan Solutions: a visitor uploads an image, records a voice note or submits a short video, and the Python backend runs skin-condition classification with a Groq-powered language model to produce symptoms, causes, precautions, next steps and a downloadable report — with confidence scores shown, not hidden.</p><h2>Honest limits</h2><p>It is an educational triage layer, never a substitute for a dermatologist, and it says so in the product. That honesty is deliberate: AI that states its confidence and its limits is AI a business can safely put in front of customers.</p><h2>What it proves</h2><ul><li>Voice, image and video input in one consultation flow</li><li>Streaming chat grounded in the analysis, not generic answers</li><li>Printable report and local consultation history</li><li>Responsive SaaS-style interface with a configurable backend</li></ul><p>The same multimodal pattern — see, listen, answer, hand over to a human — powers our <a href="/ai-receptionist-for-med-spas">AI receptionist for med spas</a> and <a href="/dental-answering-service">dental answering service</a>.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/case-studies">Case studies</a> · <a href="/blog">Blog</a></p>`,
 }));
 written.push(renderPage({
   path: "/noir-pantry",
   title: "Noir Pantry — AI Shopping Agent Case Study | Xavan Solutions",
   description: "Noir Pantry case study: an AI shopping agent built by Adil Tariq (Xavan Solutions) for distinguished e-commerce brands.",
-  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>An AI shopping agent case study for distinguished e-commerce brands.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/blog">Blog</a></p>`,
+  snapshot: `<h1>Noir Pantry — AI Shopping Agent Case Study</h1><p>Noir Pantry is an AI shopping agent case study by Xavan Solutions: shoppers describe what they want in plain language, upload a photo, or ask follow-up questions, and a LangChain tool-calling agent searches a structured SQLite catalogue, checks ratings, describes products from images and completes a confirmation-gated checkout.</p><h2>The problem it solves</h2><p>Traditional storefronts push the work onto the customer: search, filter, compare, repeat. A shopping agent reverses that — the customer states the need once and the agent does the finding, while session memory keeps the conversation coherent.</p><h2>What is inside</h2><ul><li>Conversational product discovery with filtered catalogue search</li><li>Photo search with a vision model, with an off-topic image guard</li><li>Ratings and review aggregation before checkout</li><li>Confirmation-gated checkout and a password-protected admin orders view</li></ul><p>For distinguished e-commerce brands, the commercial version of this pattern is <a href="/ai-lead-follow-up">AI lead follow-up</a> plus <a href="/ai-seo">AI SEO</a>, so AI answers can find and recommend your products. The <a href="/blog/ai-shopping-agents-checkout">AI shopping agents guide</a> covers where checkout by agent is heading.</p><p><a href="/quote">Get Instant Pricing</a> · <a href="/case-studies">Case studies</a> · <a href="/blog">Blog</a></p>`,
 }));
 
 
@@ -211,7 +278,7 @@ written.push(renderPage({
 // snapshot mirrors src/pages/MissedCallCalculator.tsx incl. FAQ schema.
 written.push(renderPage({
   path: "/missed-call-calculator",
-  title: "Missed Call Calculator — What Unanswered Calls Cost You | Xavan Solutions",
+  title: "Missed Call Calculator | Xavan Solutions",
   description: "Free missed call calculator: enter your calls per day, missed-call rate and average job value to estimate the revenue unanswered calls cost your business each month.",
   snapshot:
     `<h1>Missed call calculator: what unanswered calls cost you</h1>` +
@@ -242,7 +309,7 @@ written.push(renderPage({
 // Spanish voice tested before go-live; no invented numbers or logos.
 written.push(renderPage({
   path: "/demo",
-  title: "AI Receptionist Demo — Try the Sample Before You Buy | Xavan Solutions",
+  title: "AI Receptionist Demo | Xavan Solutions",
   description: "Try a clearly labelled sample restaurant booking assistant, run the missed-call calculator with your own numbers, and hear how an AI receptionist answers and books — before you pay anything.",
   snapshot:
     `<h1>AI receptionist demo: hear it before you commit</h1>` +
@@ -255,7 +322,7 @@ written.push(renderPage({
 }));
 written.push(renderPage({
   path: "/integrations",
-  title: "Integrations — WhatsApp, Google Calendar, n8n, Zapier & More | Xavan Solutions",
+  title: "Integrations | Xavan Solutions",
   description: "Named integrations for Xavan AI receptionists and chat agents: WhatsApp, website chat, Google Calendar booking, and automation through n8n, Make and Zapier — confirmed for your stack before quoting.",
   snapshot:
     `<h1>Integrations: where your bookings and enquiries land</h1>` +
@@ -371,11 +438,11 @@ posts.forEach((p, i) => {
   const relatedHtml = `<h2>Related posts</h2><ul>${related.map((r) => `<li><a href="/blog/${r.slug}">${esc(r.title)}</a></li>`).join("")}</ul>`;
   written.push(renderPage({
     path: `/blog/${p.slug}`,
-    title: `${p.title} | Xavan Solutions`,
+    title: seoTitle(p.title, p.slug),
     description: p.excerpt,
     image: p.image,
     ogType: "article",
-    snapshot: `<article><nav><a href="/">Home</a> / <a href="/blog">Blog</a>${p.category ? ` / ${esc(p.category)}` : ""}</nav><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Adil Tariq${p.updated && p.updated !== p.date ? ` · Last updated <time datetime="${p.updated}">${p.updated}</time>` : ""}</p><h2>The short answer</h2><p>${esc(p.answer || p.excerpt)}</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a></p>${content}<h2>Written by Adil Tariq</h2><p>Founder of Xavan Solutions, a growing AI agency building AI voice receptionists, chat agents, signature websites and follow-up automation for distinguished businesses.</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · <a href="/pricing">See all published prices</a></p>${relatedHtml}<p><a href="/blog">All articles</a></p></article>`,
+    snapshot: `<article><nav><a href="/">Home</a> / <a href="/blog">Blog</a>${p.category ? ` / ${esc(p.category)}` : ""}</nav><h1>${esc(p.title)}</h1><p><time datetime="${p.date}">${p.date}</time> · Adil Tariq${p.updated && p.updated !== p.date ? ` · Last updated <time datetime="${p.updated}">${p.updated}</time>` : ""}</p><h2>The short answer</h2><p>${esc(p.answer || p.excerpt)}</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a></p>${content}<h2>Written by Adil Tariq</h2><p>Founder of Xavan Solutions, a growing AI agency building AI voice receptionists, chat agents, signature websites and follow-up automation for distinguished businesses. Founder credentials include the Microsoft Azure Essentials Professional Certificate, Deloitte Data Analytics (Forage) and Claude Code 101 (Claude Academy, December 2026).</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · <a href="/pricing">See all published prices</a></p>${blogServiceCluster[p.slug] ? `<h2>The service behind this guide</h2><p><a href="${blogServiceCluster[p.slug].href}">${esc(blogServiceCluster[p.slug].label)}</a> — published pricing, sample first, no obligation.</p>` : ""}${relatedHtml}<p><a href="/blog">All articles</a></p></article>`,
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -404,7 +471,7 @@ const homeBlogLinks = `<p><a href="/pricing">Pricing</a> · <a href="/local-seo"
 // React replaces it on load.
 // Testimonials mirror src/data/testimonials.ts (2026-12-18, permission
 // confirmed; 360 ArkiDesign video work only, no website link).
-const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · <a href="/quote">Instant pricing</a></p><p>Founder credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python.</p><h2>Real clients. Real words.</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><h2>Choose the system you need</h2><p>AI voice receptionists and chat agents that answer and book every enquiry, business websites that turn searches into calls, and automation that follows up before leads go cold. AI Receptionist from $497 setup + $199/month; full numbers on the <a href="/pricing">pricing page</a>.</p><h2>Find your industry</h2><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.label)}</a></li>`).join("")}</ul><h2>Three ways in — pick yours</h2><ol><li>You run on appointments — dental clinics, med spas and law firms: an AI receptionist answers, books and reminds, after hours too.</li><li>Your team is on the job, not the phone — HVAC, plumbing and restaurants: overflow answering and missed-call text-back so jobs stop leaking.</li><li>You sell online and need leads followed up — instant lead follow-up, AI search visibility and video ads, measured by bookings and sales.</li></ol><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a></p><h2>Four simple steps</h2><ol><li>Book a private consultation — a free 15-minute call about your business and the calls or enquiries you are losing.</li><li>See a sample first — a working demo on your own services, prices and booking rules before you commit.</li><li>We build and test your system with you, then connect it to your calendar and tools.</li><li>It answers, books and follows up around the clock, with a monthly report in plain numbers.</li></ol><h2>Questions, answered simply</h2><h3>What services does Xavan Solutions offer?</h3><p>Our core services are AI voice receptionists and chat agents, business websites, and business automation. Around that core we also deliver local and AI SEO, Flutter mobile apps, integrations and UGC video ads.</p><h3>How do we start working together?</h3><p>Use the contact form on the website or message us on WhatsApp. You’ll get a free demo and a custom quote within 2 days.</p><h3>How can I contact Xavan Solutions?</h3><p>Email adil@xavansolutions.com, WhatsApp 0370 6710778, or use the contact form on this page — you’ll get a reply within 24 hours.</p><h2>Book a Private Consultation</h2><p>Free 15-minute call, reply within 24 hours. <a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · Email <a href="mailto:adil@xavansolutions.com">adil@xavansolutions.com</a> · WhatsApp <a href="https://wa.me/923706710778">+92 370 6710778</a></p></main>`;
+const homeSnapshot = `<main data-prerender><h1>We help distinguished businesses get found, get calls and grow.</h1><p>Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation.</p><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · <a href="/quote">Instant pricing</a></p><p>Founder credentials: Adil Tariq holds the Microsoft Azure Essentials Professional Certificate (Microsoft + LinkedIn Learning, December 2026), Deloitte Data Analytics Forage Virtual Experience Program (December 2026), and DigiSkills certificates in Cloud Computing, Data Analytics and Business Intelligence, and Artificial Intelligence using Python. He also completed Claude Code 101 (Claude Academy course completion badge, December 2026 — <a href="https://academy.claude.com/verify/1947df2c160ddabd959584f116726051" target="_blank" rel="noopener noreferrer">verify badge</a>).</p><h2>Real clients. Real words.</h2><blockquote><p>"I had tried one or two other people before, but I was never satisfied with the work. Adil built it for the first time and, Mashallah, I liked it very much — it gave a truly professional feeling. I will keep working with him going forward."</p><p>Muhammad Azeem, Azeem Inspiration Institute — <a href="https://www.azeeminspirationinstitute.com/" target="_blank" rel="noopener noreferrer">azeeminspirationinstitute.com</a></p></blockquote><blockquote><p>"Since Adil built our store, Mashallah, our growth has started and keeps improving, step by step."</p><p>EverShine — <a href="https://www.evershines.shop" target="_blank" rel="noopener noreferrer">evershines.shop</a></p></blockquote><blockquote><p>"The video quality Adil delivered — Mashallah, I have not found this quality anywhere else. I liked it very much."</p><p>Ar. Raza Usman, 360 ArkiDesign — video work by Xavan Solutions</p></blockquote><h2>Choose the system you need</h2><p>AI voice receptionists and chat agents that answer and book every enquiry, business websites that turn searches into calls, and automation that follows up before leads go cold. AI Receptionist from $497 setup + $199/month; full numbers on the <a href="/pricing">pricing page</a>.</p><h2>Find your industry</h2><ul>${servicePages.map((p) => `<li><a href="/${p.slug}">${esc(p.label)}</a></li>`).join("")}</ul><h2>Three ways in — pick yours</h2><ol><li>You run on appointments — dental clinics, med spas and law firms: an AI receptionist answers, books and reminds, after hours too.</li><li>Your team is on the job, not the phone — HVAC, plumbing and restaurants: overflow answering and missed-call text-back so jobs stop leaking.</li><li>You sell online and need leads followed up — instant lead follow-up, AI search visibility and video ads, measured by bookings and sales.</li></ol><p><a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a></p><h2>Four simple steps</h2><ol><li>Book a private consultation — a free 15-minute call about your business and the calls or enquiries you are losing.</li><li>See a sample first — a working demo on your own services, prices and booking rules before you commit.</li><li>We build and test your system with you, then connect it to your calendar and tools.</li><li>It answers, books and follows up around the clock, with a monthly report in plain numbers.</li></ol><h2>Questions, answered simply</h2><h3>What services does Xavan Solutions offer?</h3><p>Our core services are AI voice receptionists and chat agents, business websites, and business automation. Around that core we also deliver local and AI SEO, Flutter mobile apps, integrations and UGC video ads.</p><h3>How do we start working together?</h3><p>Use the contact form on the website or message us on WhatsApp. You’ll get a free demo and a custom quote within 2 days.</p><h3>How can I contact Xavan Solutions?</h3><p>Email adil@xavansolutions.com, WhatsApp 0370 6710778, or use the contact form on this page — you’ll get a reply within 24 hours.</p><h2>Book a Private Consultation</h2><p>Free 15-minute call, reply within 24 hours. <a href="/#contact">Book a Private Consultation</a> · <a href="/demo">See a Sample</a> · Email <a href="mailto:adil@xavansolutions.com">adil@xavansolutions.com</a> · WhatsApp <a href="https://wa.me/923706710778">+92 370 6710778</a></p></main>`;
 writeFileSync(homePath, homeHtml
   .replace('<div id="root"></div>', `<div id="root">${homeSnapshot}</div>`)
   .replace("</noscript>", `${homeBlogLinks}</noscript>`));
@@ -426,12 +493,16 @@ const sitemapUrls = [
   { loc: `${SITE}/`, lastmod: latestPostDate, changefreq: "weekly", priority: "1.0" },
   { loc: `${SITE}/quote`, lastmod: latestPostDate, changefreq: "monthly", priority: "0.9" },
   { loc: `${SITE}/pricing`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.9" },
+  { loc: `${SITE}/contact`, lastmod: "2026-12-27", changefreq: "monthly", priority: "0.9" },
   { loc: `${SITE}/blog`, lastmod: latestPostDate, changefreq: "weekly", priority: "0.9" },
   { loc: `${SITE}/missed-call-calculator`, lastmod: "2026-12-19", changefreq: "monthly", priority: "0.8" },
   { loc: `${SITE}/demo`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.9" },
   { loc: `${SITE}/integrations`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
   { loc: `${SITE}/bilingual-ai-receptionist`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
   { loc: `${SITE}/case-studies`, lastmod: "2026-12-20", changefreq: "monthly", priority: "0.8" },
+  { loc: `${SITE}/adilgpt`, lastmod: "2026-12-26", changefreq: "monthly", priority: "0.6" },
+  { loc: `${SITE}/ai-skin-specialist`, lastmod: "2026-12-26", changefreq: "monthly", priority: "0.6" },
+  { loc: `${SITE}/noir-pantry`, lastmod: "2026-12-26", changefreq: "monthly", priority: "0.6" },
   ...servicePages.map((p) => ({ loc: `${SITE}/${p.slug}`, lastmod: p.updatedAt, changefreq: "monthly", priority: "0.8" })),
   ...posts.map((p) => ({ loc: `${SITE}/blog/${p.slug}`, lastmod: p.date, changefreq: "monthly", priority: "0.7" })),
 ];
