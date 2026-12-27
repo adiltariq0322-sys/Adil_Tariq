@@ -101,6 +101,115 @@ const SLOT_ASK: Record<DemoLang, (issue: "sunday" | "outside") => string> = {
     : "Sorry — that time is outside clinic hours. We're open Monday to Saturday, 9am to 7pm, with the last appointment at 6:30pm. Would a sample slot at 11am or 5pm work instead?",
 };
 
+// ---- Booking state machine validation (transcript bugs 2026-12-27) ----
+// The LLM must never confirm without service+day+time+name+phone, a bare
+// "yes" is ambiguous, typo days (tomorow/mondya) still count, and a second
+// booking starts fresh (phone is never silently reused).
+export type BookingState = { service?: string; day?: string; time?: string; name?: string; phone?: string; confirmed?: boolean };
+export const emptyBooking = (): BookingState => ({});
+
+const DAY_WORDS: Record<string, string> = {
+  today: "today", aaj: "today", aj: "today",
+  tomorrow: "tomorrow", tomorow: "tomorrow", tommorow: "tomorrow", tomarrow: "tomorrow", kal: "tomorrow",
+  monday: "Monday", mondya: "Monday", mondey: "Monday", peer: "Monday",
+  tuesday: "Tuesday", tuesdy: "Tuesday", tusday: "Tuesday", mangal: "Tuesday",
+  wednesday: "Wednesday", wednsday: "Wednesday", wensday: "Wednesday", budh: "Wednesday",
+  thursday: "Thursday", thursdy: "Thursday", thusday: "Thursday", jumerat: "Thursday",
+  friday: "Friday", fridy: "Friday", jumma: "Friday",
+  saturday: "Saturday", saturdy: "Saturday", saterday: "Saturday", hafta: "Saturday",
+  sunday: "Sunday", sundy: "Sunday", itwaar: "Sunday", itwar: "Sunday",
+};
+const SERVICE_WORDS: Record<string, string> = {
+  cleaning: "cleaning", safai: "cleaning", whitening: "whitening", botox: "Botox",
+  filler: "filler", invisalign: "Invisalign", checkup: "check-up", "check-up": "check-up", xray: "check-up + X-ray", "x-ray": "check-up + X-ray",
+};
+
+export function extractBooking(text: string, prev: BookingState): BookingState {
+  const t = text.toLowerCase();
+  let next: BookingState = { ...prev };
+  // Second booking after a confirmation starts completely fresh.
+  if (prev.confirmed && /book|appointment|chahiye|another|dusri|doosri|ek aur/.test(t)) {
+    next = emptyBooking();
+  }
+  for (const [w, day] of Object.entries(DAY_WORDS)) {
+    if (new RegExp(`\\b${w}\\b`).test(t)) { next.day = day; break; }
+  }
+  for (const [w, svc] of Object.entries(SERVICE_WORDS)) {
+    if (t.includes(w)) { next.service = svc; break; }
+  }
+  const tm = t.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm|bajay|baje)\b/) || t.match(/\b(\d{1,2}):(\d{2})\b/);
+  if (tm) next.time = tm[0].trim();
+  const nm = text.match(/my name is ([A-Za-z]+)|mera naam ([A-Za-z]+)|naam ([A-Za-z]+) hai|i am ([A-Za-z]+)|main ([A-Za-z]+) hoon/i);
+  if (nm) next.name = nm.slice(1).find(Boolean);
+  const phones = text.match(/\+?\d[\d\s()\-]{8,}\d/g) ?? [];
+  for (const c of phones) {
+    const d = c.replace(/\D/g, "");
+    if (d.length >= 10 && d.length <= 15) next.phone = d;
+  }
+  return next;
+}
+
+export const missingBookingFields = (b: BookingState): string[] =>
+  (["service", "day", "time", "name", "phone"] as const).filter((f) => !b[f]);
+
+export const isBareYes = (text: string) =>
+  /^(yes|yeah|yep|ok|okay|haan|han|ji|jee|theek hai|thik hai|confirm|confirm kar do|kar do|done)[.! ]*$/i.test(text.trim());
+
+export const looksConfirmed = (text: string) =>
+  /confirmed|booking is done|booked|appointment is set|scheduled for|confirm kar di|booking ho gayi|tentatively scheduled/i.test(text);
+
+const FIELD_ASK: Record<DemoLang, Record<string, string>> = {
+  "roman-urdu": {
+    service: "Booking confirm karne se pehle, konsi service chahiye — cleaning, whitening, Botox ya check-up?",
+    day: "Booking confirm karne se pehle din bata dein — aaj, kal, ya konsa din?",
+    time: "Booking confirm karne se pehle waqt bata dein — clinic subah 9 se shaam 7 tak khuli hai.",
+    name: "Booking confirm karne se pehle apna naam bata dein.",
+    phone: "Booking confirm karne se pehle apna mukammal phone number country code ke saath bhej dein.",
+    yes: "Ji, kis cheez ke liye haan? Kya aap appointment book karna chahte hain, ya koi sawal hai — price, timing ya service?",
+  },
+  english: {
+    service: "Before I can confirm, which service would you like — cleaning, whitening, Botox or a check-up?",
+    day: "Before I can confirm, which day works — today, tomorrow, or a specific day?",
+    time: "Before I can confirm, what time suits you? The clinic is open 9am to 7pm.",
+    name: "Before I can confirm, may I have your name?",
+    phone: "Before I can confirm, please send your complete phone number including country code.",
+    yes: "Yes to what, exactly? Would you like to book an appointment, or ask about prices, hours or a service?",
+  },
+  urdu: {
+    service: "کنفرم کرنے سے پہلے بتائیں کون سی سروس چاہیے — کلیننگ، وائٹننگ، بوٹوکس یا چیک اپ؟",
+    day: "کنفرم کرنے سے پہلے دن بتا دیں — آج، کل، یا کون سا دن؟",
+    time: "کنفرم کرنے سے پہلے وقت بتا دیں — کلینک صبح 9 سے شام 7 تک کھلا ہے۔",
+    name: "کنفرم کرنے سے پہلے اپنا نام بتا دیں۔",
+    phone: "کنفرم کرنے سے پہلے اپنا مکمل فون نمبر کنٹری کوڈ کے ساتھ بھیج دیں۔",
+    yes: "جی، کس چیز کے لیے ہاں؟ کیا آپ اپائنٹمنٹ بک کرنا چاہتے ہیں یا کوئی سوال ہے؟",
+  },
+  hindi: {
+    service: "कन्फर्म करने से पहले बताएं कौन सी सेवा चाहिए — क्लीनिंग, व्हाइटनिंग, बोटॉक्स या चेक-अप?",
+    day: "कन्फर्म करने से पहले दिन बताएं — आज, कल, या कौन सा दिन?",
+    time: "कन्फर्म करने से पहले समय बताएं — क्लीनिक सुबह 9 से शाम 7 तक खुला है।",
+    name: "कन्फर्म करने से पहले अपना नाम बताएं।",
+    phone: "कन्फर्म करने से पहले अपना पूरा फोन नंबर कंट्री कोड के साथ भेजें।",
+    yes: "जी, किस चीज़ के लिए हाँ? क्या आप अपॉइंटमेंट बुक करना चाहते हैं या कोई सवाल है?",
+  },
+  spanish: {
+    service: "Antes de confirmar, ¿qué servicio desea: limpieza, blanqueamiento, Botox o revisión?",
+    day: "Antes de confirmar, ¿qué día le funciona: hoy, mañana u otro día?",
+    time: "Antes de confirmar, ¿a qué hora? La clínica abre de 9am a 7pm.",
+    name: "Antes de confirmar, ¿me dice su nombre?",
+    phone: "Antes de confirmar, envíe su número completo con código de país.",
+    yes: "¿Sí a qué, exactamente? ¿Quiere reservar una cita o preguntar por precios, horarios o un servicio?",
+  },
+};
+export const askForField = (lang: DemoLang, field: string) => FIELD_ASK[lang][field] ?? FIELD_ASK[lang].yes;
+
+const BUSY_MSG: Record<DemoLang, string> = {
+  "roman-urdu": "Maazrat, system is waqt busy hai — maine dobara koshish bhi ki. Ek lamha ruk kar apna message phir bhej dein, ya WhatsApp par humari team se baat kar lein.",
+  english: "Sorry — the demo is busy right now even after a retry. Please send your message again in a moment, or message our team on WhatsApp.",
+  urdu: "معذرت، سسٹم اس وقت مصروف ہے — دوبارہ کوشش بھی کی۔ ایک لمحہ رک کر پیغام پھر بھیج دیں۔",
+  hindi: "माफ़ कीजिए, सिस्टम अभी व्यस्त है — दोबारा कोशिश भी की। एक पल रुककर संदेश फिर भेजें।",
+  spanish: "Lo siento, el sistema está ocupado ahora mismo incluso tras reintentar. Envíe su mensaje de nuevo en un momento.",
+};
+
 function renderRich(text: string) {
   return text.split("\n").map((line, i) => {
     const html = line
@@ -118,6 +227,7 @@ export default function ClinicDemoChat() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const bookingRef = useRef<BookingState>(emptyBooking());
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -138,11 +248,20 @@ export default function ClinicDemoChat() {
       setMessages([...history, { role: "assistant", content: SLOT_ASK[detectDemoLang(text)](issue) }]);
       return;
     }
+    bookingRef.current = extractBooking(text, bookingRef.current);
+    if (isBareYes(text)) {
+      const missing = missingBookingFields(bookingRef.current);
+      const inBooking = Boolean(bookingRef.current.service || bookingRef.current.day || bookingRef.current.time);
+      if (!inBooking || missing.length > 0) {
+        const field = inBooking ? missing[0] : "yes";
+        setMessages([...history, { role: "assistant", content: askForField(detectDemoLang(text), field) }]);
+        return;
+      }
+    }
     setMessages(history);
     setBusy(true);
     let soFar = "";
-    try {
-      const resp = await fetch(CHAT_URL, {
+    const attempt = async (): Promise<Response> => fetch(CHAT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -155,6 +274,12 @@ export default function ClinicDemoChat() {
           }),
         }),
       });
+    try {
+      let resp = await attempt();
+      if (!resp.ok) {
+        await new Promise((r) => setTimeout(r, 900));
+        resp = await attempt();
+      }
       if (!resp.ok || !resp.body) throw new Error("chat unavailable");
       const reader = resp.body.getReader();
       const decoder = new TextDecoder();
@@ -178,10 +303,20 @@ export default function ClinicDemoChat() {
         }
       }
       if (!soFar.trim()) throw new Error("empty");
+      // State-machine gate: never let a confirmation through incomplete.
+      if (looksConfirmed(soFar)) {
+        const missing = missingBookingFields(bookingRef.current);
+        if (missing.length > 0) {
+          soFar = askForField(detectDemoLang(text), missing[0]);
+          setMessages([...history, { role: "assistant", content: soFar }]);
+        } else {
+          bookingRef.current = { ...bookingRef.current, confirmed: true };
+        }
+      }
     } catch {
       setMessages([...history, {
         role: "assistant",
-        content: "Sorry — the demo brain is busy for a moment. Please try again, or message our team on WhatsApp and we'll show you live.",
+        content: BUSY_MSG[detectDemoLang(text)],
       }]);
     } finally {
       setBusy(false);
@@ -203,7 +338,7 @@ export default function ClinicDemoChat() {
         </div>
         <button
           type="button"
-          onClick={() => { setMessages([{ role: "assistant", content: WELCOME }]); setInput(""); }}
+          onClick={() => { setMessages([{ role: "assistant", content: WELCOME }]); setInput(""); bookingRef.current = emptyBooking(); }}
           className="ml-auto inline-flex items-center gap-1.5 text-xs font-heading font-semibold text-muted-foreground hover:text-foreground min-h-[44px] px-2"
           aria-label="Restart demo chat"
         >

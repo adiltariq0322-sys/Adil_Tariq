@@ -44,3 +44,31 @@ describe("clinic demo slot guard", () => {
     expect(slotIssue("How much is a cleaning?")).toBeNull();
   });
 });
+
+import { extractBooking, missingBookingFields, isBareYes, looksConfirmed, emptyBooking } from "@/components/portfolio/ClinicDemoChat";
+describe("booking state machine", () => {
+  it("bare yes is ambiguous, not a confirmation", () => {
+    expect(isBareYes("yes")).toBe(true);
+    expect(isBareYes("haan")).toBe(true);
+    expect(isBareYes("yes book cleaning tomorrow")).toBe(false);
+  });
+  it("typo days still count", () => {
+    expect(extractBooking("cleaning tomorow", emptyBooking()).day).toBe("tomorrow");
+    expect(extractBooking("mondya ko appointment", emptyBooking()).day).toBe("Monday");
+    expect(extractBooking("kal safai chahiye", emptyBooking())).toMatchObject({ day: "tomorrow", service: "cleaning" });
+  });
+  it("confirm requires service day time name phone", () => {
+    const partial = extractBooking("book cleaning tomorrow 5pm", emptyBooking());
+    expect(missingBookingFields(partial)).toEqual(["name", "phone"]);
+    const full = extractBooking("my name is Sara, phone +1 555 123 4567", partial);
+    expect(missingBookingFields(full)).toEqual([]);
+    expect(looksConfirmed("Your booking is confirmed")).toBe(true);
+  });
+  it("second booking resets phone instead of reusing it", () => {
+    const done = { service: "cleaning", day: "tomorrow", time: "5pm", name: "Sara", phone: "15551234567", confirmed: true };
+    const second = extractBooking("book whitening on Monday", done);
+    expect(second.phone).toBeUndefined();
+    expect(second.name).toBeUndefined();
+    expect(missingBookingFields(second)).toContain("phone");
+  });
+});
