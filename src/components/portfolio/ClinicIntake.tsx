@@ -34,9 +34,18 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
   const [sent, setSent] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => { headingRef.current?.focus(); }, [step, sent]);
+  const interactedRef = useRef(false);
+  // Never focus on first mount: the embedded form sits near the footer, and
+  // focusing its heading scrolls the whole page to the bottom on open
+  // (mobile + desktop). Only move focus after the visitor picks a step,
+  // and even then without scrolling.
+  useEffect(() => {
+    if (!interactedRef.current) return;
+    headingRef.current?.focus({ preventScroll: true });
+  }, [step, sent]);
 
   const choose = (value: string) => {
+    interactedRef.current = true;
     if (step === 1) setNeed(value); else setSize(value);
     window.setTimeout(() => setStep((s) => Math.min(3, s + 1)), 180);
   };
