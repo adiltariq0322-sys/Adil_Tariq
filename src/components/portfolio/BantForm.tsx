@@ -159,7 +159,7 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
       if (!resp.ok || (data as { error?: string })?.error) {
         throw new Error((data as { error?: string })?.error || "Failed to send");
       }
-      toast({ title: "Request sent — instant confirmation on its way." });
+      toast({ title: (data as { autoReply?: string })?.autoReply === "sent" ? "Request sent — instant confirmation on its way." : "Request sent — our team is notified and will reply personally." });
       setSubmitted(true);
     } catch (err) {
       console.error("BANT form error:", err);

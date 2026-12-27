@@ -195,8 +195,10 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
       )}
       <p className="mt-2 text-sm text-muted-foreground">
         {contactType === "email" && autoReply === "sent"
-          ? "Instant auto-reply sent to your email, and our team has been notified right now."
-          : "Our team has been notified right now. Want to talk sooner?"}
+          ? "Instant auto-reply sent to your email (check spam/promotions if you don't see it), and our team has been notified right now."
+          : contactType === "email" && autoReply === "failed"
+            ? "Our team has been notified right now and will reply to your email personally. Want to talk sooner?"
+            : "Our team has been notified right now. Want to talk sooner?"}
       </p>
       <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-neon mt-5 inline-flex items-center gap-2 min-h-[44px]">
         <MessageCircle size={18} /> Continue on WhatsApp

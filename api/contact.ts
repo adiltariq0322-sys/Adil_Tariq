@@ -161,6 +161,13 @@ export default async function handler(req: any, res: any) {
   // 2) Instant auto-reply to the lead (email leads). Non-blocking: a
   // failure here never loses the lead, it is reported in the response.
   let autoReply: "sent" | "failed" | "not_applicable" = "not_applicable";
+  // Sanitized Resend error (status + name/message, never the API key) so a
+  // failed confirmation is diagnosable from the response/logs. Known cause
+  // 2026-12-27: FROM is still onboarding@resend.dev (sandbox), which Resend
+  // only delivers to the account owner's own address — every other lead's
+  // auto-reply is rejected until xavansolutions.com is verified in Resend
+  // and RESEND_FROM_EMAIL is set to an @xavansolutions.com sender.
+  let autoReplyError = "";
   if (leadEmail) {
     try {
       const ar = await sendEmail({
@@ -179,10 +186,32 @@ export default async function handler(req: any, res: any) {
         text: `Thanks${name ? `, ${name}` : ""} — we got your message instantly. This is an automatic confirmation from Xavan Solutions; our team has just been notified and will reply personally as soon as possible. Faster: WhatsApp https://wa.me/${ADIL_WHATSAPP} · Live demo: https://xavansolutions.com/demo`,
       });
       autoReply = ar.ok ? "sent" : "failed";
-      if (!ar.ok) console.error("Auto-reply failed:", ar.status, ar.data);
+      if (!ar.ok) {
+        autoReplyError = `${ar.status} ${ar.data?.name ?? ""} ${ar.data?.message ?? ""}`.trim().slice(0, 300);
+        console.error("Auto-reply failed:", autoReplyError);
+      }
     } catch (err) {
       autoReply = "failed";
+      autoReplyError = err instanceof Error ? err.message.slice(0, 300) : "request failed";
       console.error("Auto-reply request failed:", err);
+    }
+  }
+
+  // 2b) If the lead's instant confirmation could not be sent, alert Adil
+  // immediately (this alert goes to the account owner, so it delivers even
+  // while the sender domain is unverified) — the lead must never sit in
+  // silence thinking nobody replied. Adil replies manually from the alert.
+  if (leadEmail && autoReply === "failed") {
+    try {
+      await sendEmail({
+        from: FROM_EMAIL,
+        to: [TO_EMAIL],
+        reply_to: leadEmail,
+        subject: `⚠️ Auto-reply FAILED — reply manually to ${leadEmail}`,
+        text: `The instant confirmation to this lead could not be sent, so they have received NOTHING yet. Please reply to them manually now.\n\nLead: ${leadName} <${leadEmail}>\nSubject: ${leadSubject}\n\n${leadMessage}\n\nResend error: ${autoReplyError || "unknown"}\nLikely fix: verify xavansolutions.com in Resend (DNS records at Hostinger), then set RESEND_FROM_EMAIL to an @xavansolutions.com sender in Vercel and redeploy. Until then onboarding@resend.dev only delivers to the Resend account owner.`,
+      });
+    } catch (err) {
+      console.error("Auto-reply failure alert failed:", err);
     }
   }
 
@@ -232,5 +261,5 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  return res.status(200).json({ success: true, id: notify.data.id, notified: true, autoReply, whatsapp });
+  return res.status(200).json({ success: true, id: notify.data.id, notified: true, autoReply, ...(autoReplyError ? { autoReplyError } : {}), whatsapp });
 }
