@@ -12,15 +12,17 @@ describe("ClinicIntakeForm", () => {
     expect(screen.getByText("What does your clinic need most?")).toBeTruthy();
     expect(screen.queryByLabelText(/WhatsApp number/)).toBeNull();
     fireEvent.click(screen.getByText("Missed calls answered"));
+    await waitFor(() => expect(screen.getByText("How many calls does your front desk miss in a week?")).toBeTruthy());
+    fireEvent.click(screen.getByText("15–30 a week"));
     await waitFor(() => expect(screen.getByText("How big is your clinic?")).toBeTruthy());
     fireEvent.click(screen.getByText("2–3 locations"));
     await waitFor(() => expect(screen.getByText("Where should we reply?")).toBeTruthy());
-    expect(screen.getByText(/Step 3 of 3/)).toBeTruthy();
+    expect(screen.getByText(/Step 4 of 4/)).toBeTruthy();
     fireEvent.change(screen.getByLabelText(/WhatsApp number/), { target: { value: "+1 555 000 1234" } });
     fireEvent.click(screen.getByText(/Send — instant confirmation/));
     await waitFor(() => expect(screen.getByText(/Got it/)).toBeTruthy());
     const body = JSON.parse(((fetchMock.mock.calls as any)[0][1]).body);
-    expect(body).toMatchObject({ kind: "clinic-intake", need: "Missed calls answered", size: "2–3 locations", contactType: "whatsapp" });
+    expect(body).toMatchObject({ kind: "clinic-intake", need: "Missed calls answered", detail: "15–30 a week", size: "2–3 locations", contactType: "whatsapp" });
   });
 
   it("rejects an invalid email before sending", async () => {
@@ -28,6 +30,8 @@ describe("ClinicIntakeForm", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<ClinicIntakeForm embedded />);
     fireEvent.click(screen.getByText("Not sure — advise me"));
+    await waitFor(() => expect(screen.getByText("What is your biggest headache right now?")).toBeTruthy());
+    fireEvent.click(screen.getByText("Calls go unanswered"));
     await waitFor(() => screen.getByText("1 location"));
     fireEvent.click(screen.getByText("1 location"));
     await waitFor(() => screen.getByText("Where should we reply?"));

@@ -57,7 +57,7 @@ A: Adil Tariq has 3 years of experience building RAG and agentic AI systems. His
 A: 17 projects are shown on the site, including a smart school management system with QR-card attendance, AdilGPT, an AI skin specialist, an AI customer support agent, and websites for SOLSTICE ESTATES, EverShine, Azeem Inspiration Institute, NICE Fast Food & Broast, Aurelle Restaurant and Marbrook Estates.
 
 **Q: How can I contact Xavan Solutions?**
-A: Email adil@xavansolutions.com, call 03706710778, or use the 3-step intake at https://xavansolutions.com/contact — you get an instant confirmation and the team is notified immediately.
+A: Email adil@xavansolutions.com, call 03706710778, or use the 4-step intake at https://xavansolutions.com/contact — you get an instant confirmation and the team is notified immediately.
 
 **Q: What is AdilGPT?**
 A: AdilGPT is a production-ready AI assistant built with FastAPI, LangGraph, LangChain, Gemini, Groq and Mistral AI, with RAG, JWT authentication, long-term memory and streaming responses.
@@ -132,7 +132,7 @@ A: Usually not. Most businesses keep their existing number and forward unanswere
 - [Core Services](https://xavansolutions.com/#services): AI receptionists and chat agents, business websites, and automation first, with supporting services around the core
 - [Projects](https://xavansolutions.com/#projects): Case studies with metrics and outcomes
 - [Skills](https://xavansolutions.com/#skills): Tech stack and tooling
-- [Contact](https://xavansolutions.com/contact): 3-step clinic intake (need, clinic size, WhatsApp/email last), WhatsApp, email
+- [Contact](https://xavansolutions.com/contact): 4-step clinic intake (need, clinic size, WhatsApp/email last), WhatsApp, email
 - Service pages (one per buyer need):
   - [AI receptionist for growing brands](https://xavansolutions.com/ai-receptionist-for-small-business): Answers every call, books appointments, takes messages 24/7. Even part-time phone cover usually runs well past $199 a month; Starter is $497 setup + $199/month and Standard is $997 setup + $349/month with calendar booking.
   - [How much does an AI receptionist cost?](https://xavansolutions.com/ai-receptionist-cost): DIY software vs done-for-you pricing, from $497 setup + $199/month and $300/month

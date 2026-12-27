@@ -33,7 +33,7 @@ const Contact = memo(() => {
             className="space-y-6 sm:space-y-8"
           >
             <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
-              Answer 3 quick questions — what your clinic needs, its size, then where to reply. No long form, no obligation, instant confirmation.
+              Answer 4 quick questions — what your clinic needs, its size, then where to reply. No long form, no obligation, instant confirmation.
             </p>
 
             <div className="space-y-3 sm:space-y-4">
@@ -85,7 +85,7 @@ const Contact = memo(() => {
             className="glass-card p-5 sm:p-6 md:p-8"
           >
             <p className="text-xs uppercase tracking-[0.2em] text-neon-emerald font-semibold">Dental & aesthetic clinics</p>
-            <h3 className="mt-1 mb-4 text-xl font-heading font-bold">Tell us in 3 taps</h3>
+            <h3 className="mt-1 mb-4 text-xl font-heading font-bold">Tell us in 4 taps</h3>
             <ClinicIntakeForm embedded />
           </motion.div>
         </div>

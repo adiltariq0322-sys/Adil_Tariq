@@ -13,12 +13,20 @@
 // Key rotated 2026-11-19 (new "portfolio-contact-form" key, 0322 account);
 // this redeploy picks up the updated Vercel env var.
 
-type ContactBody = { name?: unknown; email?: unknown; subject?: unknown; message?: unknown; hearAbout?: unknown; kind?: unknown; need?: unknown; size?: unknown; contactType?: unknown; contact?: unknown; page?: unknown; website?: unknown };
+type ContactBody = { name?: unknown; email?: unknown; subject?: unknown; message?: unknown; hearAbout?: unknown; kind?: unknown; need?: unknown; detail?: unknown; size?: unknown; contactType?: unknown; contact?: unknown; page?: unknown; website?: unknown };
 
 // Clinic intake (2026-12-27): 3-step form sends need/size/contact-last.
 // Allowlisted so only known labels reach the lead email.
 const INTAKE_NEEDS = ["Missed calls answered", "More bookings + follow-up", "Bring back past patients", "Clinic website / Google visibility", "Not sure — advise me"];
 const INTAKE_SIZES = ["1 location", "2–3 locations", "4+ locations"];
+// Category-specific detail per need — must mirror ClinicIntake.tsx.
+const INTAKE_DETAILS: Record<string, string[]> = {
+  "Missed calls answered": ["Under 5 a week", "5–15 a week", "15–30 a week", "30+ a week", "Not sure — we don't track it"],
+  "More bookings + follow-up": ["Google — we reply same day", "Instagram / DMs — replies are slow", "Website forms — often next day", "Referrals only — no system yet", "Enquiries come, but no-shows hurt us"],
+  "Bring back past patients": ["Under 500 patients", "500–2,000 patients", "2,000–5,000 patients", "5,000+ patients", "No list — records are scattered"],
+  "Clinic website / Google visibility": ["No website yet", "Website is old / not booking patients", "Not showing on Google Maps", "Showing, but very few reviews", "Website fine — invisible in AI search"],
+  "Not sure — advise me": ["Empty slots in the calendar", "Calls go unanswered", "Patients don't come back", "New patients can't find us", "No-shows and late cancellations"],
+};
 
 // Self-reported attribution options (AI SEO measurement). Allowlisted so
 // only a known source label can reach the email.
@@ -48,6 +56,7 @@ export default async function handler(req: any, res: any) {
   const isIntake = body.kind === "clinic-intake";
   const intakeNeed = typeof body.need === "string" && INTAKE_NEEDS.includes(body.need) ? body.need : "";
   const intakeSize = typeof body.size === "string" && INTAKE_SIZES.includes(body.size) ? body.size : "";
+  const intakeDetail = typeof body.detail === "string" && intakeNeed && (INTAKE_DETAILS[intakeNeed] ?? []).includes(body.detail) ? body.detail : "";
   const contactType = body.contactType === "email" ? "email" : body.contactType === "whatsapp" ? "whatsapp" : "";
   const contact = typeof body.contact === "string" ? body.contact.trim() : "";
   const page = typeof body.page === "string" && /^\/[a-z0-9\/-]*$/i.test(body.page) ? body.page.slice(0, 120) : "";
@@ -62,6 +71,7 @@ export default async function handler(req: any, res: any) {
   if (isIntake) {
     if (!intakeNeed) bad.push("need");
     if (!intakeSize) bad.push("size");
+    if (!intakeDetail) bad.push("detail");
     if (!contactType) bad.push("contactType");
     if (contactType === "email" && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || contact.length > 255)) bad.push("contact");
     if (contactType === "whatsapp" && (contact.replace(/\D/g, "").length < 7 || contact.replace(/\D/g, "").length > 15)) bad.push("contact");
@@ -78,7 +88,7 @@ export default async function handler(req: any, res: any) {
   const leadEmail = isIntake ? (contactType === "email" ? contact : "") : email;
   const leadSubject = isIntake ? `Clinic intake: ${intakeNeed} (${intakeSize})` : subject;
   const leadMessage = isIntake
-    ? `Need: ${intakeNeed}\nClinic size: ${intakeSize}\nReply via: ${contactType}\nContact: ${contact}${page ? `\nPage: ${page}` : ""}`
+    ? `Need: ${intakeNeed}\nDetail: ${intakeDetail}\nClinic size: ${intakeSize}\nReply via: ${contactType}\nContact: ${contact}${page ? `\nPage: ${page}` : ""}`
     : message;
 
   const html = `
@@ -192,6 +202,7 @@ export default async function handler(req: any, res: any) {
           kind: isIntake ? "clinic-intake" : "contact",
           name: leadName,
           need: intakeNeed || undefined,
+          detail: intakeDetail || undefined,
           size: intakeSize || undefined,
           contactType: isIntake ? contactType : "email",
           contact: isIntake ? contact : leadEmail,

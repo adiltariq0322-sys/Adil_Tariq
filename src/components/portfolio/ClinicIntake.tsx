@@ -15,6 +15,40 @@ export const INTAKE_NEEDS = [
 
 export const INTAKE_SIZES = ["1 location", "2–3 locations", "4+ locations"] as const;
 
+// Category-specific second question per selected need (2026-12-27):
+// the intake qualifies the actual pain, not just clinic size.
+export const INTAKE_DETAILS: Record<string, { question: string; options: string[] }> = {
+  "Missed calls answered": {
+    question: "How many calls does your front desk miss in a week?",
+    options: ["Under 5 a week", "5–15 a week", "15–30 a week", "30+ a week", "Not sure — we don't track it"],
+  },
+  "More bookings + follow-up": {
+    question: "Where do most enquiries come from, and how fast do you reply?",
+    options: ["Google — we reply same day", "Instagram / DMs — replies are slow", "Website forms — often next day", "Referrals only — no system yet", "Enquiries come, but no-shows hurt us"],
+  },
+  "Bring back past patients": {
+    question: "How big is your past-patient list?",
+    options: ["Under 500 patients", "500–2,000 patients", "2,000–5,000 patients", "5,000+ patients", "No list — records are scattered"],
+  },
+  "Clinic website / Google visibility": {
+    question: "What is your situation today?",
+    options: ["No website yet", "Website is old / not booking patients", "Not showing on Google Maps", "Showing, but very few reviews", "Website fine — invisible in AI search"],
+  },
+  "Not sure — advise me": {
+    question: "What is your biggest headache right now?",
+    options: ["Empty slots in the calendar", "Calls go unanswered", "Patients don't come back", "New patients can't find us", "No-shows and late cancellations"],
+  },
+};
+
+// "Not sure" branch: recommend the matching first fix from their headache.
+export const ADVISE_RECOMMENDATION: Record<string, string> = {
+  "Empty slots in the calendar": "Start with patient reactivation + booking follow-up — fill slots from patients you already have.",
+  "Calls go unanswered": "Start with missed-call rescue — every unanswered call gets a text back in seconds.",
+  "Patients don't come back": "Start with the Reactivation Sprint — bring back lapsed patients from your own list.",
+  "New patients can't find us": "Start with clinic website + Google/AI visibility — be found where patients search.",
+  "No-shows and late cancellations": "Start with smart reminders + waitlist refill — cancelled slots get offered automatically.",
+};
+
 type ContactType = "whatsapp" | "email";
 
 const validContact = (type: ContactType, value: string) =>
@@ -25,6 +59,7 @@ const validContact = (type: ContactType, value: string) =>
 export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: boolean; onDone?: () => void }) {
   const [step, setStep] = useState(1);
   const [need, setNeed] = useState("");
+  const [detail, setDetail] = useState("");
   const [size, setSize] = useState("");
   const [contactType, setContactType] = useState<ContactType>("whatsapp");
   const [contact, setContact] = useState("");
@@ -47,8 +82,10 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
 
   const choose = (value: string) => {
     interactedRef.current = true;
-    if (step === 1) setNeed(value); else setSize(value);
-    window.setTimeout(() => setStep((s) => Math.min(3, s + 1)), 180);
+    if (step === 1) { setNeed(value); setDetail(""); }
+    else if (step === 2) setDetail(value);
+    else setSize(value);
+    window.setTimeout(() => setStep((s) => Math.min(4, s + 1)), 180);
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -64,7 +101,7 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           kind: "clinic-intake",
-          need, size, contactType,
+          need, detail, size, contactType,
           contact: contact.trim(),
           name: name.trim(),
           page: window.location.pathname,
@@ -80,12 +117,17 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
     } finally { setSubmitting(false); }
   };
 
-  const waText = encodeURIComponent(`Hi Xavan Solutions, I need: ${need}. Clinic size: ${size}. Please reply here.`);
+  const waText = encodeURIComponent(`Hi Xavan Solutions, I need: ${need}. ${detail}. Clinic size: ${size}. Please reply here.`);
 
   if (sent) return (
     <div className="text-center py-6" role="status">
       <CheckCircle2 className="w-12 h-12 mx-auto text-neon-emerald" />
       <h3 ref={headingRef} tabIndex={-1} className="mt-4 text-xl font-heading font-bold outline-none">Got it — thank you.</h3>
+      {need === "Not sure — advise me" && ADVISE_RECOMMENDATION[detail] && (
+        <p className="mt-3 text-sm rounded-lg border border-neon-emerald/40 bg-neon-emerald/10 px-4 py-3 text-left">
+          <strong>Our first recommendation:</strong> {ADVISE_RECOMMENDATION[detail]}
+        </p>
+      )}
       <p className="mt-2 text-sm text-muted-foreground">
         {contactType === "email" && autoReply === "sent"
           ? "Instant auto-reply sent to your email, and our team has been notified right now."
@@ -98,26 +140,28 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
     </div>
   );
 
-  const options = step === 1 ? INTAKE_NEEDS : INTAKE_SIZES;
-  const selected = step === 1 ? need : size;
+  const detailStep = INTAKE_DETAILS[need];
+  const options = step === 1 ? INTAKE_NEEDS : step === 2 ? (detailStep?.options ?? []) : INTAKE_SIZES;
+  const selected = step === 1 ? need : step === 2 ? detail : size;
+  const stepQuestion = step === 1 ? "What does your clinic need most?" : step === 2 ? (detailStep?.question ?? "") : "How big is your clinic?";
 
   return (
-    <form onSubmit={submit} aria-label="Clinic intake, 3 quick steps" className={embedded ? "" : ""}>
+    <form onSubmit={submit} aria-label="Clinic intake, 4 quick steps" className={embedded ? "" : ""}>
       <div className="flex items-center justify-between text-xs text-muted-foreground">
-        <span>Step {step} of 3{step === 3 ? " — almost done" : ""}</span><span>About 20 seconds</span>
+        <span>Step {step} of 4{step === 4 ? " — almost done" : ""}</span><span>About 20 seconds</span>
       </div>
-      <div className="mt-2 h-1.5 rounded-full bg-muted overflow-hidden" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={3} aria-label={`Step ${step} of 3`}>
-        <motion.div className="h-full bg-neon-emerald rounded-full" animate={{ width: `${(step / 3) * 100}%` }} transition={{ duration: 0.35 }} />
+      <div className="mt-2 h-1.5 rounded-full bg-muted overflow-hidden" role="progressbar" aria-valuenow={step} aria-valuemin={1} aria-valuemax={4} aria-label={`Step ${step} of 4`}>
+        <motion.div className="h-full bg-neon-emerald rounded-full" animate={{ width: `${(step / 4) * 100}%` }} transition={{ duration: 0.35 }} />
       </div>
 
       <AnimatePresence mode="wait">
         <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.22 }}>
-          {step < 3 ? (
+          {step < 4 ? (
             <>
               <h3 ref={headingRef} tabIndex={-1} className="mt-5 text-lg sm:text-xl font-heading font-bold outline-none">
-                {step === 1 ? "What does your clinic need most?" : "How big is your clinic?"}
+                {stepQuestion}
               </h3>
-              <div className="mt-4 grid gap-2.5" role="radiogroup" aria-label={step === 1 ? "Clinic need" : "Clinic size"}>
+              <div className="mt-4 grid gap-2.5" role="radiogroup" aria-label={step === 1 ? "Clinic need" : step === 2 ? "Clinic detail" : "Clinic size"}>
                 {options.map((option) => (
                   <button key={option} type="button" role="radio" aria-checked={selected === option} onClick={() => choose(option)}
                     className={`min-h-[52px] w-full rounded-lg border px-4 py-3 text-left text-sm sm:text-base font-medium transition-colors flex items-center justify-between gap-3 ${selected === option ? "border-neon-emerald bg-neon-emerald/10 text-foreground" : "border-border bg-background/50 text-muted-foreground hover:border-neon-emerald/60 hover:text-foreground"}`}>
@@ -129,7 +173,7 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
           ) : (
             <>
               <h3 ref={headingRef} tabIndex={-1} className="mt-5 text-lg sm:text-xl font-heading font-bold outline-none">Where should we reply?</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{need} · {size}. No spam — instant confirmation, then a personal reply.</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">{need} · {detail} · {size}. No spam — instant confirmation, then a personal reply.</p>
               <div className="mt-4 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Reply channel">
                 {([["whatsapp", "WhatsApp", MessageCircle], ["email", "Email", Mail]] as const).map(([value, label, Icon]) => (
                   <button key={value} type="button" role="radio" aria-checked={contactType === value} onClick={() => setContactType(value)}
@@ -179,7 +223,7 @@ const ClinicIntakeWidget = memo(() => {
     <>
       <motion.button initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} whileTap={{ scale: 0.96 }} onClick={() => setOpen(true)}
         className="fixed bottom-24 sm:bottom-6 left-0 right-0 mx-auto w-fit z-50 min-h-[48px] rounded-full bg-primary text-primary-foreground border border-primary/70 shadow-elegant px-4 sm:px-5 font-heading font-semibold text-sm flex items-center gap-2 whitespace-nowrap"
-        aria-haspopup="dialog" aria-label="Start clinic intake, 3 quick steps">
+        aria-haspopup="dialog" aria-label="Start clinic intake, 4 quick steps">
         <ClipboardList size={18} /><span className="sm:hidden">Book Demo · 20s</span><span className="hidden sm:inline">Book a Clinic Demo · 20s</span>
       </motion.button>
       <AnimatePresence>
@@ -191,7 +235,7 @@ const ClinicIntakeWidget = memo(() => {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs uppercase tracking-[0.2em] text-neon-emerald font-semibold">Dental & aesthetic clinics</p>
-                  <h2 className="mt-1 text-xl font-heading font-bold">Tell us in 3 taps</h2>
+                  <h2 className="mt-1 text-xl font-heading font-bold">Tell us in 4 taps</h2>
                 </div>
                 <button onClick={() => setOpen(false)} aria-label="Close intake" className="min-w-[44px] min-h-[44px] rounded-md border border-border flex items-center justify-center text-muted-foreground hover:text-foreground"><X size={18} /></button>
               </div>

@@ -13,7 +13,7 @@ import { ClinicIntakeForm } from "@/components/portfolio/ClinicIntake";
 // here must mirror the /contact entry in scripts/prerender.mjs.
 export const CONTACT_TITLE = "Contact Xavan Solutions — Book a Clinic Consultation";
 export const CONTACT_DESCRIPTION =
-  "Contact Xavan Solutions in 3 taps: what your dental or aesthetic clinic needs, its size, then WhatsApp or email. Instant confirmation, free 15-minute call.";
+  "Contact Xavan Solutions in 4 taps: what your dental or aesthetic clinic needs, its size, then WhatsApp or email. Instant confirmation, free 15-minute call.";
 
 const NEXT_STEPS = [
   "You get an instant confirmation and our team is notified immediately — no spam, no obligation.",
@@ -50,7 +50,7 @@ const ContactPage = () => {
         <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald font-body">Free 15-minute call · instant confirmation</p>
         <h1 className="mt-3 font-heading font-bold text-4xl sm:text-5xl leading-tight">Contact Xavan Solutions</h1>
         <p className="text-muted-foreground mt-5 leading-relaxed text-base sm:text-lg max-w-3xl">
-          Dental and aesthetic clinics: tell us in 3 taps what your clinic needs most, how big it is,
+          Dental and aesthetic clinics: tell us in 4 taps what your clinic needs most, how big it is,
           and where to reply — WhatsApp or email, asked last so the form takes about 20 seconds.
           Prefer direct contact? Email{" "}
           <a href="mailto:adil@xavansolutions.com" className="text-secondary hover:underline underline-offset-4">adil@xavansolutions.com</a>{" "}
@@ -61,7 +61,7 @@ const ContactPage = () => {
         <div className="grid md:grid-cols-2 gap-8 mt-10 items-start">
           <section aria-label="Clinic intake form" className="glass-card p-5 sm:p-6 md:p-8">
             <p className="text-xs uppercase tracking-[0.2em] text-neon-emerald font-semibold">Dental &amp; aesthetic clinics</p>
-            <h2 className="mt-1 mb-4 text-xl font-heading font-bold">Tell us in 3 taps</h2>
+            <h2 className="mt-1 mb-4 text-xl font-heading font-bold">Tell us in 4 taps</h2>
             <ClinicIntakeForm embedded />
           </section>
 
