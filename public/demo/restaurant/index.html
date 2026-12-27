@@ -68,16 +68,50 @@ function bot(t){setTimeout(()=>add(t,'bot'),350);}
 const QUESTIONS=['Book a table for 20','Private room capacity?','What are your hours?','Menu and prices?','Allergy options?','Parking?'];
 QUESTIONS.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);chips.appendChild(b);});
 add("Hi! I'm the sample booking assistant for The Sample Table. Ask me about private dining, the menu or hours — or tap below to start a booking request.",'bot');
+// Booking state machine: extract what the guest already said (guests, date,
+// time) and ask ONLY for what is still missing — never ask date/guests twice.
+function extract(q){
+  const g=q.match(/\bfor\s+(\d{1,4})\b/)||q.match(/\b(\d{1,4})\s*(guests?|people|persons?|pax)\b/)||q.match(/table for (\d{1,4})/);
+  if(g)booking.guests=g[1];
+  const days={today:'today',aaj:'today',tomorrow:'tomorrow',tomorow:'tomorrow',tommorow:'tomorrow',kal:'tomorrow',monday:'Monday',mondya:'Monday',tuesday:'Tuesday',tuesdy:'Tuesday',wednesday:'Wednesday',wednsday:'Wednesday',thursday:'Thursday',thursdy:'Thursday',friday:'Friday',fridy:'Friday',saturday:'Saturday',saturdy:'Saturday',sunday:'Sunday',sundy:'Sunday'};
+  for(const w in days){if(new RegExp('\\b'+w+'\\b').test(q)){booking.date=days[w];break;}}
+  const dm=q.match(/\b(\d{1,2})\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*/)||q.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+(\d{1,2})/);
+  if(dm)booking.date=dm[0];
+  const tm=q.match(/\b(\d{1,2})(?::(\d{2}))?\s*(am|pm|bajay|baje)\b/);
+  if(tm)booking.time=tm[0];
+  const ph=q.match(/\+?\d[\d\s()\-]{8,}\d/);
+  if(ph&&ph[0].replace(/\D/g,'').length>=10)booking.contact=ph[0].trim();
+  const em=q.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
+  if(em)booking.contact=em[0];
+  const nm=q.match(/my name is ([a-z]+)/)||q.match(/mera naam ([a-z]+)/);
+  if(nm)booking.name=nm[1];
+}
+function nextStep(){
+  if(!booking.date)return 'date';
+  if(!booking.guests)return 'guests';
+  if(!booking.name||!booking.contact)return 'name';
+  return null;
+}
+function askMissing(){
+  step=nextStep();
+  if(step==='date')return "Happy to help"+(booking.guests?" — table for "+booking.guests+" noted":"")+". What date are you thinking?";
+  if(step==='guests')return "Thanks — "+booking.date+" noted. How many guests?";
+  if(step==='name')return "Almost done: "+booking.date+", "+booking.guests+" guests"+(booking.time?", "+booking.time:"")+". Your name and best phone or email, so the restaurant can confirm?";
+  const done="Done — booking request taken: "+booking.date+(booking.time?", "+booking.time:"")+", "+booking.guests+" guests, for "+booking.name+" ("+booking.contact+").\n\nIn your restaurant's version, this request would arrive in your inbox instantly, and the guest gets a confirmation message right away. No waiting till Monday.";
+  booking={};step=null;return done;
+}
 function reply(q){
   q=q.toLowerCase();
-  if(step==='date'){booking.date=q;step='guests';return "Thanks. How many guests?";}
-  if(step==='guests'){booking.guests=q;step='name';return "And your name and best phone or email, so the restaurant can confirm?";}
-  if(step==='name'){booking.name=q;step=null;return "Done — booking request taken: "+booking.date+", "+booking.guests+" guests, for "+booking.name+".\n\nIn your restaurant's version, this request would arrive in your inbox instantly, and the guest gets a confirmation message right away. No waiting till Monday.";}
-  if(/book|reserve|table|party|event|private/.test(q)&&!/capacit|how many|room|minimum|price|cost/.test(q)){step='date';return "Happy to help. What date are you thinking?";}
-  if(/capacit|how many|room|guest/.test(q))return "Our sample private room seats 50, the patio holds 80, and a full buyout takes 120. Want me to start a booking request? Just say 'book'.";
+  const inFlow=step!==null||/book|reserve|table|party|event/.test(q);
+  if(inFlow&&!/capacit|how many|minimum|price|cost|menu|hour|allerg|park/.test(q)){
+    extract(q);
+    if(step==='name'&&!booking.name&&q.length>2&&!/book|reserve/.test(q)){const w=q.replace(/[\w.+-]+@[\w-]+\.[\w.]+/,'').replace(/\+?\d[\d\s()\-]{8,}\d/,'').replace(/[^a-z ]/g,' ').trim().split(/\s+/).filter(Boolean);if(w.length)booking.name=w[0];}
+    return askMissing();
+  }
+  if(/capacit|how many|room|guest/.test(q)&&!/book|reserve/.test(q))return "Our sample private room seats 50, the patio holds 80, and a full buyout takes 120. Want me to start a booking request? Just say 'book'.";
   if(/minimum|price|cost|fee|spend/.test(q))return "Sample minimums: private room $1,500, patio $2,500, full buyout $5,000. Your version would quote your real minimums and menus.";
   if(/hour|open|close|when/.test(q))return "We're open Tue–Sun, 11am–10pm, kitchen till 9:30pm. The assistant answers here 24/7, even when the restaurant is closed.";
-  if(/menu|food|eat|dish|price/.test(q))return "Sample menu: starters $12–18, mains $24–42, family-style banquet menus $45–75 per guest. I can also send the full menu link in a real setup.";
+  if(/menu|food|eat|dish/.test(q))return "Sample menu: starters $12–18, mains $24–42, family-style banquet menus $45–75 per guest. I can also send the full menu link in a real setup.";
   if(/allerg|gluten|vegan|vegetarian|halal/.test(q))return "Yes — vegetarian, vegan and gluten-free options are marked on the menu, and the kitchen can adjust most dishes. Tell me the allergy and I'll note it on the booking.";
   if(/park/.test(q))return "Free parking behind the restaurant, plus street parking out front.";
   if(/cater/.test(q))return "We cater groups from 20 to 500. Say 'book' and I'll take the date and headcount for a quote.";
