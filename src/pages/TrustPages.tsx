@@ -9,6 +9,7 @@ import Navbar from "@/components/portfolio/Navbar";
 import Footer from "@/components/portfolio/Footer";
 import ParticleField from "@/components/portfolio/ParticleField";
 import { TESTIMONIALS } from "@/data/testimonials";
+import ClinicDemoChat from "@/components/portfolio/ClinicDemoChat";
 
 // Trust pages added 2026-12-20 (competitor study: live demo, named
 // integrations, Spanish bilingual, labelled case studies). Honesty rules:
@@ -111,36 +112,30 @@ function Cards({ items }: { items: { title: string; body: string }[] }) {
 export function DemoPage() {
   usePageMeta(
     "AI Receptionist Demo — Try the Sample Before You Buy | Xavan Solutions",
-    "Try a clearly labelled sample restaurant booking assistant, run the missed-call calculator with your own numbers, and hear how an AI receptionist answers and books — before you pay anything.",
+    "Chat live with a real AI clinic receptionist demo — ask prices, hours and booking questions in your own words and language, then run the missed-call calculator before you pay anything.",
     "/demo"
   );
   return (
     <Shell
       eyebrow="Try before you buy"
       icon={<PlayCircle size={16} />}
-      title="AI receptionist demo: hear it before you commit"
-      intro="No sales call needed to judge the quality. Try the sample booking assistant below, run your own numbers through the missed-call calculator, and read exactly how a call flows — then book a private consultation and our team builds the same demo on your own menu, services and booking rules."
+      title="AI clinic chatbot demo: ask it anything, live"
+      intro="No sales call needed to judge the quality. This is a real AI chatbot, not a script — type any question the way your patients would, in English, Roman Urdu or Spanish, and watch it understand and answer. Then book a private consultation and our team builds the same system on your clinic's own services, prices and booking rules."
     >
-      <Section title="Sample demo — restaurant booking assistant">
+      <Section title="Live demo — AI clinic receptionist chatbot">
         <p className="text-muted-foreground mt-4 leading-relaxed">
-          This is a <strong className="text-foreground">SAMPLE demo for a fictional restaurant</strong> —
-          not a real client, and no real bookings are taken. It shows the conversation your
-          guests would have: greeting, table size, date and time, name and phone, confirmation.
-          Your version is trained on your own menu, hours, prices and policies.
+          This is a <strong className="text-foreground">SAMPLE demo for a fictional dental &amp; aesthetic clinic</strong> —
+          not a real client, and no real bookings are taken. It is a real AI: it understands
+          free-text questions, remembers the conversation, answers from the clinic knowledge it
+          was given, and collects booking details step by step. Try asking about cleaning prices,
+          Sunday hours, insurance — or book a sample appointment in your own language.
+          Your version is trained on your own services, hours, prices and policies.
         </p>
-        <div className="glass-card rounded-2xl p-3 sm:p-4 mt-6">
-          <iframe
-            src="/demo/restaurant/index.html"
-            title="Sample restaurant booking assistant demo (fictional restaurant)"
-            className="w-full rounded-xl border border-border"
-            style={{ height: 640 }}
-            loading="lazy"
-          />
-        </div>
+        <ClinicDemoChat />
         <p className="text-muted-foreground text-sm mt-3">
-          Prefer a full screen?{" "}
+          Prefer a restaurant example?{" "}
           <a href="/demo/restaurant/index.html" target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline">
-            Open the sample demo in a new tab
+            Open the sample restaurant booking demo in a new tab
           </a>
           .
         </p>

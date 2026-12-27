@@ -13,7 +13,7 @@ const CtaBand = memo(({ headline, sub }: { headline: string; sub: string }) => (
         <h2 className="font-heading font-bold text-xl sm:text-2xl lg:text-3xl text-foreground leading-tight">{headline}</h2>
         <p className="mt-2 text-sm sm:text-base text-muted-foreground">{sub}</p>
         <p className="mt-3 text-xs sm:text-sm text-muted-foreground">
-          Tailored demo before any commitment · Published pricing · Reply within 24 hours
+          Tailored demo before any commitment · Published pricing · Instant confirmation
         </p>
       </div>
       <div className="flex flex-col gap-3 shrink-0">

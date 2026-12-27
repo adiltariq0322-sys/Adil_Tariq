@@ -1,6 +1,13 @@
 // Contact-form backend on Vercel (replaces the Supabase send-contact-email function,
 // which cannot send: the old Resend account may only email its own address,
 // 0325, while the form sends to 0327).
+// Automation (2026-12-27): every submission instantly (1) emails Adil,
+// (2) auto-replies to the lead by email when they left an email address,
+// and (3) posts the lead to LEAD_WEBHOOK_URL (n8n/Make/Zapier) when that
+// env var is set — that webhook is the WhatsApp-notification/auto-reply
+// hook (WhatsApp Business API via the automation layer). Without the
+// webhook env var, WhatsApp notification is honestly reported as
+// not_configured; the success screen still offers one-tap WhatsApp.
 // Sends the lead to Adil via Resend. The key comes from the RESEND_API_KEY
 // env var (server-side only, never in the repo).
 // Key rotated 2026-11-19 (new "portfolio-contact-form" key, 0322 account);
@@ -18,6 +25,7 @@ const INTAKE_SIZES = ["1 location", "2–3 locations", "4+ locations"];
 const HEAR_ABOUT_OPTIONS = ["ChatGPT", "Perplexity", "Google AI", "Google search", "LinkedIn", "Referral", "Other"];
 
 const TO_EMAIL = "adiltariq0322@gmail.com";
+const ADIL_WHATSAPP = "923706710778";
 
 const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
@@ -106,28 +114,103 @@ export default async function handler(req: any, res: any) {
         </div>
       </div>`;
 
-  let resp: Response;
-  try {
-    resp = await fetch("https://api.resend.com/emails", {
+  const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "Xavan Solutions <onboarding@resend.dev>";
+  const sendEmail = async (payload: Record<string, unknown>) => {
+    const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
-      body: JSON.stringify({
-        from: "Adil Tariq <onboarding@resend.dev>",
-        to: [TO_EMAIL],
-        ...(leadEmail ? { reply_to: leadEmail } : {}),
-        subject: isIntake ? `New Clinic Intake: ${intakeNeed}` : `New Portfolio Inquiry: ${leadSubject}`,
-        html,
-      }),
+      body: JSON.stringify(payload),
+    });
+    const d: any = await r.json().catch(() => ({}));
+    return { ok: r.ok, status: r.status, data: d };
+  };
+
+  // 1) Instant notification to Adil — this one must succeed.
+  let notify: { ok: boolean; status: number; data: any };
+  try {
+    notify = await sendEmail({
+      from: FROM_EMAIL,
+      to: [TO_EMAIL],
+      ...(leadEmail ? { reply_to: leadEmail } : {}),
+      subject: isIntake ? `🔥 Instant lead — Clinic intake: ${intakeNeed} (${intakeSize})` : `🔥 Instant lead — ${leadSubject}`,
+      html,
+      text: `New ${isIntake ? "clinic intake" : "inquiry"} from xavansolutions.com\n\nName: ${leadName}\nReply via: ${isIntake ? `${contactType} ${contact}` : leadEmail}\nSubject: ${leadSubject}\n\n${leadMessage}\n\nReply fast: ${isIntake && contactType === "whatsapp" ? `https://wa.me/${contact.replace(/\D/g, "")}` : leadEmail}`,
     });
   } catch (err) {
     console.error("Resend request failed:", err);
     return res.status(502).json({ error: "Failed to send email" });
   }
-
-  const data: any = await resp.json().catch(() => ({}));
-  if (!resp.ok) {
-    console.error("Resend error:", resp.status, data);
-    return res.status(502).json({ error: "Failed to send email", details: data });
+  if (!notify.ok) {
+    console.error("Resend error:", notify.status, notify.data);
+    return res.status(502).json({ error: "Failed to send email", details: notify.data });
   }
-  return res.status(200).json({ success: true, id: data.id });
+
+  // 2) Instant auto-reply to the lead (email leads). Non-blocking: a
+  // failure here never loses the lead, it is reported in the response.
+  let autoReply: "sent" | "failed" | "not_applicable" = "not_applicable";
+  if (leadEmail) {
+    try {
+      const ar = await sendEmail({
+        from: FROM_EMAIL,
+        to: [leadEmail],
+        reply_to: "adil@xavansolutions.com",
+        subject: "Got it — Xavan Solutions is on it ✅",
+        html: `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#1f2937;line-height:1.65;max-width:560px;margin:0 auto;padding:24px">
+          <h1 style="font-size:20px;margin:0 0 12px">Thanks${name ? `, ${escapeHtml(name)}` : ""} — we got your message instantly.</h1>
+          <p style="margin:0 0 12px">This is an automatic confirmation from <strong>Xavan Solutions</strong>. Our team has just been notified${isIntake ? ` about: <strong>${escapeHtml(intakeNeed)}</strong> (${escapeHtml(intakeSize)})` : ""} and will reply personally as soon as possible — no waiting in silence.</p>
+          <p style="margin:0 0 12px">Want to move faster? Message us on WhatsApp and mention this form:</p>
+          <p style="margin:0 0 20px"><a href="https://wa.me/${ADIL_WHATSAPP}" style="display:inline-block;background:#047857;color:#ffffff;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600">Continue on WhatsApp</a></p>
+          <p style="margin:0 0 6px">While you wait, try the live AI clinic chatbot demo: <a href="https://xavansolutions.com/demo" style="color:#047857;font-weight:600">xavansolutions.com/demo</a></p>
+          <p style="margin:18px 0 0;color:#6b7280;font-size:13px">Xavan Solutions · AI receptionists &amp; chat agents for dental and aesthetic clinics · xavansolutions.com</p>
+        </div>`,
+        text: `Thanks${name ? `, ${name}` : ""} — we got your message instantly. This is an automatic confirmation from Xavan Solutions; our team has just been notified and will reply personally as soon as possible. Faster: WhatsApp https://wa.me/${ADIL_WHATSAPP} · Live demo: https://xavansolutions.com/demo`,
+      });
+      autoReply = ar.ok ? "sent" : "failed";
+      if (!ar.ok) console.error("Auto-reply failed:", ar.status, ar.data);
+    } catch (err) {
+      autoReply = "failed";
+      console.error("Auto-reply request failed:", err);
+    }
+  }
+
+  // 3) Instant webhook for WhatsApp notification to Adil + WhatsApp
+  // auto-reply to the lead, via n8n/Make/Zapier + WhatsApp Business API.
+  // Only runs when LEAD_WEBHOOK_URL is configured in Vercel env.
+  let whatsapp: "sent" | "failed" | "not_configured" = "not_configured";
+  const webhookUrl = process.env.LEAD_WEBHOOK_URL;
+  if (webhookUrl) {
+    try {
+      const wr = await fetch(webhookUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(process.env.LEAD_WEBHOOK_TOKEN ? { Authorization: `Bearer ${process.env.LEAD_WEBHOOK_TOKEN}` } : {}),
+        },
+        body: JSON.stringify({
+          event: "new_lead",
+          source: "xavansolutions.com",
+          kind: isIntake ? "clinic-intake" : "contact",
+          name: leadName,
+          need: intakeNeed || undefined,
+          size: intakeSize || undefined,
+          contactType: isIntake ? contactType : "email",
+          contact: isIntake ? contact : leadEmail,
+          subject: leadSubject,
+          message: leadMessage,
+          page: page || undefined,
+          notifyWhatsApp: ADIL_WHATSAPP,
+          autoReplyWhatsApp: isIntake && contactType === "whatsapp" ? contact.replace(/\D/g, "") : undefined,
+          autoReplyText: `Thanks${name ? ` ${name}` : ""} — Xavan Solutions got your message instantly and our team has been notified. We'll reply personally as soon as possible. Live demo: https://xavansolutions.com/demo`,
+          receivedAt: new Date().toISOString(),
+        }),
+      });
+      whatsapp = wr.ok ? "sent" : "failed";
+      if (!wr.ok) console.error("Lead webhook failed:", wr.status);
+    } catch (err) {
+      whatsapp = "failed";
+      console.error("Lead webhook request failed:", err);
+    }
+  }
+
+  return res.status(200).json({ success: true, id: notify.data.id, notified: true, autoReply, whatsapp });
 }

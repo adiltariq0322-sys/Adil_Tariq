@@ -20,7 +20,7 @@ const Contact = memo(() => {
           transition={{ duration: 0.6 }}
           className="text-center mb-12 sm:mb-16"
         >
-          <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald mb-3 font-body">Free 15-minute call · reply within 24 hours</p>
+          <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald mb-3 font-body">Free 15-minute call · instant confirmation</p>
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold neon-text shimmer-text">Book a Private Consultation</h2>
         </motion.div>
 
@@ -33,7 +33,7 @@ const Contact = memo(() => {
             className="space-y-6 sm:space-y-8"
           >
             <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-relaxed">
-              Answer 3 quick questions — what your clinic needs, its size, then where to reply. No long form, no obligation, reply within 24 hours.
+              Answer 3 quick questions — what your clinic needs, its size, then where to reply. No long form, no obligation, instant confirmation.
             </p>
 
             <div className="space-y-3 sm:space-y-4">

@@ -48,7 +48,7 @@ export const faqs = [
   },
   {
     q: "How can I contact Xavan Solutions?",
-    a: "Email adil@xavansolutions.com, WhatsApp 0370 6710778, or use the contact form on this page — you'll get a reply within 24 hours.",
+    a: "Email adil@xavansolutions.com, WhatsApp 0370 6710778, or use the contact form on this page — you get an instant confirmation and our team is notified immediately.",
   },
   {
     q: "What is AdilGPT?",

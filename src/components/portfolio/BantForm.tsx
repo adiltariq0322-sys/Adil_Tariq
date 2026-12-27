@@ -159,7 +159,7 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
       if (!resp.ok || (data as { error?: string })?.error) {
         throw new Error((data as { error?: string })?.error || "Failed to send");
       }
-      toast({ title: "Request sent. We'll reply within 24 hours." });
+      toast({ title: "Request sent — instant confirmation on its way." });
       setSubmitted(true);
     } catch (err) {
       console.error("BANT form error:", err);
@@ -188,7 +188,7 @@ const BantForm = ({ serviceName, tierName, estimate, defaultNeed = "website" }: 
               Thank you, {name.trim().split(" ")[0] || "friend"}, your request is in.
             </h3>
             <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-              We&apos;ll reply within 24 hours with the next step. The fastest
+              You get an instant confirmation and our team is notified immediately. The fastest
               way forward is a free 15-minute call. Pick a time below and we
               confirm the final price live, never by email.
             </p>

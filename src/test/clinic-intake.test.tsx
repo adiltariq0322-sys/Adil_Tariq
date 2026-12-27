@@ -17,7 +17,7 @@ describe("ClinicIntakeForm", () => {
     await waitFor(() => expect(screen.getByText("Where should we reply?")).toBeTruthy());
     expect(screen.getByText(/Step 3 of 3/)).toBeTruthy();
     fireEvent.change(screen.getByLabelText(/WhatsApp number/), { target: { value: "+1 555 000 1234" } });
-    fireEvent.click(screen.getByText(/Send — reply within 24 hours/));
+    fireEvent.click(screen.getByText(/Send — instant confirmation/));
     await waitFor(() => expect(screen.getByText(/Got it/)).toBeTruthy());
     const body = JSON.parse(((fetchMock.mock.calls as any)[0][1]).body);
     expect(body).toMatchObject({ kind: "clinic-intake", need: "Missed calls answered", size: "2–3 locations", contactType: "whatsapp" });
@@ -33,7 +33,7 @@ describe("ClinicIntakeForm", () => {
     await waitFor(() => screen.getByText("Where should we reply?"));
     fireEvent.click(screen.getByText("Email"));
     fireEvent.change(screen.getByLabelText(/Email address/), { target: { value: "not-an-email" } });
-    fireEvent.click(screen.getByText(/Send — reply within 24 hours/));
+    fireEvent.click(screen.getByText(/Send — instant confirmation/));
     await new Promise((r) => setTimeout(r, 50));
     expect(fetchMock).not.toHaveBeenCalled();
   });

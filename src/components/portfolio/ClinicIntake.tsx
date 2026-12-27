@@ -32,6 +32,7 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
   const [website, setWebsite] = useState(""); // honeypot
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
+  const [autoReply, setAutoReply] = useState<string>("");
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const interactedRef = useRef(false);
@@ -72,6 +73,7 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
       });
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok || data?.error) throw new Error(data?.error || "Failed to send");
+      setAutoReply(typeof data?.autoReply === "string" ? data.autoReply : "");
       setSent(true);
     } catch {
       toast({ title: "Couldn't send", description: "Please try again or message us on WhatsApp.", variant: "destructive" });
@@ -84,7 +86,11 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
     <div className="text-center py-6" role="status">
       <CheckCircle2 className="w-12 h-12 mx-auto text-neon-emerald" />
       <h3 ref={headingRef} tabIndex={-1} className="mt-4 text-xl font-heading font-bold outline-none">Got it — thank you.</h3>
-      <p className="mt-2 text-sm text-muted-foreground">Our team replies within 24 hours on your {contactType === "whatsapp" ? "WhatsApp" : "email"}. Want a faster reply?</p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        {contactType === "email" && autoReply === "sent"
+          ? "Instant auto-reply sent to your email, and our team has been notified right now."
+          : "Our team has been notified right now. Want to talk sooner?"}
+      </p>
       <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`} target="_blank" rel="noopener noreferrer" className="btn-neon mt-5 inline-flex items-center gap-2 min-h-[44px]">
         <MessageCircle size={18} /> Continue on WhatsApp
       </a>
@@ -123,7 +129,7 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
           ) : (
             <>
               <h3 ref={headingRef} tabIndex={-1} className="mt-5 text-lg sm:text-xl font-heading font-bold outline-none">Where should we reply?</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{need} · {size}. No spam — one reply from our team within 24 hours.</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">{need} · {size}. No spam — instant confirmation, then a personal reply.</p>
               <div className="mt-4 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Reply channel">
                 {([["whatsapp", "WhatsApp", MessageCircle], ["email", "Email", Mail]] as const).map(([value, label, Icon]) => (
                   <button key={value} type="button" role="radio" aria-checked={contactType === value} onClick={() => setContactType(value)}
@@ -145,7 +151,7 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
                 className="mt-2 w-full min-h-[48px] rounded-lg border border-border bg-background/60 px-4 text-base focus:border-neon-emerald focus:outline-none" />
               <input value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <button type="submit" disabled={submitting} className="btn-neon mt-5 w-full min-h-[52px] flex items-center justify-center gap-2 disabled:opacity-50">
-                {submitting ? <><Loader2 size={17} className="animate-spin" /> Sending…</> : <>Send — reply within 24 hours <ArrowRight size={17} /></>}
+                {submitting ? <><Loader2 size={17} className="animate-spin" /> Sending…</> : <>Send — instant confirmation <ArrowRight size={17} /></>}
               </button>
             </>
           )}

@@ -47,7 +47,7 @@ const Footer = memo(() => (
           </a>
         </div>
         <p className="text-xs text-muted-foreground">
-          Free 15-minute call · reply within 24 hours ·{" "}
+          Free 15-minute call · instant confirmation ·{" "}
           <a href="mailto:adil@xavansolutions.com" className="hover:text-foreground transition-colors">
             adil@xavansolutions.com
           </a>

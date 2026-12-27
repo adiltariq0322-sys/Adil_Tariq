@@ -486,7 +486,7 @@ const BlogPost = () => {
           </ul>
           <div className="glass-card rounded-2xl p-6 sm:p-8 mt-10 text-center">
             <h2 className="font-heading font-bold text-xl sm:text-2xl">Ready when you are — no searching needed</h2>
-            <p className="text-muted-foreground mt-2">Free 15-minute call, reply within 24 hours.</p>
+            <p className="text-muted-foreground mt-2">Free 15-minute call, instant confirmation.</p>
             <div className="mt-5 flex justify-center"><CtaButtons /></div>
           </div>
         </section>

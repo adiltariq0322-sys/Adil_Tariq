@@ -304,8 +304,7 @@ const Quote = () => {
             </h2>
             <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
               Four quick questions, so the call is about your business, not a
-              sales pitch. Your answers go straight to Adil, and we reply
-              within 24 hours.
+              sales pitch. Your answers go straight to Adil instantly, with an automatic confirmation back to you.
             </p>
             <BantForm
               serviceName={service.name}

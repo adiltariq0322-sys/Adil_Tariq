@@ -13,10 +13,10 @@ import { ClinicIntakeForm } from "@/components/portfolio/ClinicIntake";
 // here must mirror the /contact entry in scripts/prerender.mjs.
 export const CONTACT_TITLE = "Contact Xavan Solutions — Book a Clinic Consultation";
 export const CONTACT_DESCRIPTION =
-  "Contact Xavan Solutions in 3 taps: what your dental or aesthetic clinic needs, its size, then WhatsApp or email. Reply within 24 hours, free 15-minute call.";
+  "Contact Xavan Solutions in 3 taps: what your dental or aesthetic clinic needs, its size, then WhatsApp or email. Instant confirmation, free 15-minute call.";
 
 const NEXT_STEPS = [
-  "We reply within 24 hours on the WhatsApp number or email you leave — no spam, no obligation.",
+  "You get an instant confirmation and our team is notified immediately — no spam, no obligation.",
   "On a free 15-minute call we look at your clinic's missed calls, bookings and follow-up, then show a sample built around your services.",
   "You get the exact scope and final price in writing before you commit to anything.",
 ];
@@ -47,7 +47,7 @@ const ContactPage = () => {
       <ParticleField />
       <Navbar />
       <main className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 pt-28 sm:pt-32 pb-20">
-        <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald font-body">Free 15-minute call · reply within 24 hours</p>
+        <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-neon-emerald font-body">Free 15-minute call · instant confirmation</p>
         <h1 className="mt-3 font-heading font-bold text-4xl sm:text-5xl leading-tight">Contact Xavan Solutions</h1>
         <p className="text-muted-foreground mt-5 leading-relaxed text-base sm:text-lg max-w-3xl">
           Dental and aesthetic clinics: tell us in 3 taps what your clinic needs most, how big it is,
