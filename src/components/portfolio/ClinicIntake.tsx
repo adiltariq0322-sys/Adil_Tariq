@@ -106,6 +106,33 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [autoReply, setAutoReply] = useState<string>("");
+  const [reminderConsent, setReminderConsent] = useState(false);
+  const partialSentRef = useRef<string>("");
+
+  // Abandoned-form capture (consent-first): only if the visitor ticks the
+  // reminder box AND typed a valid contact but has not submitted after
+  // 30s idle, send one partial lead so we can remind them. No consent or
+  // no valid contact = nothing is captured, ever.
+  useEffect(() => {
+    if (sent || submitting || !reminderConsent || step !== 4) return;
+    if (!validContact(contactType, contact)) return;
+    const key = `${contactType}:${contact.trim()}`;
+    if (partialSentRef.current === key) return;
+    const t = window.setTimeout(() => {
+      partialSentRef.current = key;
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+          kind: "clinic-intake-partial", consent: true,
+          need, detail, size, contactType, contact: contact.trim(),
+          name: name.trim(), page: window.location.pathname, website: "",
+        }),
+      }).catch(() => { /* reminder capture is best-effort */ });
+    }, 30000);
+    return () => window.clearTimeout(t);
+  }, [sent, submitting, reminderConsent, step, contactType, contact, need, detail, size, name]);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const interactedRef = useRef(false);
@@ -141,7 +168,7 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
           kind: "clinic-intake",
           need, detail, size, contactType,
           contact: contact.trim(),
-          name: name.trim(),
+          name: name.trim(), consent: reminderConsent,
           page: window.location.pathname,
           website,
         }),
@@ -233,6 +260,10 @@ export function ClinicIntakeForm({ embedded = false, onDone }: { embedded?: bool
               <label className="block mt-3 text-sm text-muted-foreground" htmlFor={embedded ? "intake-name-embedded" : "intake-name-global"}>Your name / clinic <span>(optional)</span></label>
               <input id={embedded ? "intake-name-embedded" : "intake-name-global"} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={100}
                 className="mt-2 w-full min-h-[48px] rounded-lg border border-border bg-background/60 px-4 text-base focus:border-neon-emerald focus:outline-none" />
+              <label className="mt-4 flex items-start gap-2.5 text-sm text-muted-foreground cursor-pointer min-h-[44px]">
+                <input type="checkbox" checked={reminderConsent} onChange={(e) => setReminderConsent(e.target.checked)} className="mt-0.5 w-5 h-5 shrink-0 accent-emerald-600" />
+                <span>If I don't finish, send me one reminder to complete this. <span className="text-xs">(Optional — no spam, stop anytime.)</span></span>
+              </label>
               <input value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
               <button type="submit" disabled={submitting} className="btn-neon mt-5 w-full min-h-[52px] flex items-center justify-center gap-2 disabled:opacity-50">
                 {submitting ? <><Loader2 size={17} className="animate-spin" /> Sending…</> : <>Send — instant confirmation <ArrowRight size={17} /></>}

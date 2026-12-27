@@ -13,7 +13,7 @@
 // Key rotated 2026-11-19 (new "portfolio-contact-form" key, 0322 account);
 // this redeploy picks up the updated Vercel env var.
 
-type ContactBody = { name?: unknown; email?: unknown; subject?: unknown; message?: unknown; hearAbout?: unknown; kind?: unknown; need?: unknown; detail?: unknown; size?: unknown; contactType?: unknown; contact?: unknown; page?: unknown; website?: unknown };
+type ContactBody = { name?: unknown; email?: unknown; subject?: unknown; message?: unknown; hearAbout?: unknown; kind?: unknown; need?: unknown; detail?: unknown; size?: unknown; contactType?: unknown; contact?: unknown; page?: unknown; website?: unknown; consent?: unknown };
 
 // Clinic intake (2026-12-27): 3-step form sends need/size/contact-last.
 // Allowlisted so only known labels reach the lead email.
@@ -53,7 +53,9 @@ export default async function handler(req: any, res: any) {
   const body = (req.body ?? {}) as ContactBody;
   // Honeypot: real visitors never fill the hidden field. Pretend success.
   if (typeof body.website === "string" && body.website.trim()) return res.status(200).json({ success: true });
-  const isIntake = body.kind === "clinic-intake";
+  const isPartial = body.kind === "clinic-intake-partial";
+  const isIntake = body.kind === "clinic-intake" || isPartial;
+  const consent = body.consent === true;
   const intakeNeed = typeof body.need === "string" && INTAKE_NEEDS.includes(body.need) ? body.need : "";
   const intakeSize = typeof body.size === "string" && INTAKE_SIZES.includes(body.size) ? body.size : "";
   const intakeDetail = typeof body.detail === "string" && intakeNeed && (INTAKE_DETAILS[intakeNeed] ?? []).includes(body.detail) ? body.detail : "";
@@ -72,6 +74,7 @@ export default async function handler(req: any, res: any) {
     if (!intakeNeed) bad.push("need");
     if (!intakeSize) bad.push("size");
     if (!intakeDetail) bad.push("detail");
+    if (isPartial && !consent) bad.push("consent");
     if (!contactType) bad.push("contactType");
     if (contactType === "email" && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || contact.length > 255)) bad.push("contact");
     if (contactType === "whatsapp" && (contact.replace(/\D/g, "").length < 7 || contact.replace(/\D/g, "").length > 15)) bad.push("contact");
@@ -86,7 +89,7 @@ export default async function handler(req: any, res: any) {
 
   const leadName = isIntake ? (name || "Clinic intake lead") : name;
   const leadEmail = isIntake ? (contactType === "email" ? contact : "") : email;
-  const leadSubject = isIntake ? `Clinic intake: ${intakeNeed} (${intakeSize})` : subject;
+  const leadSubject = isIntake ? `${isPartial ? "Partial (abandoned) intake" : "Clinic intake"}: ${intakeNeed} (${intakeSize})` : subject;
   const leadMessage = isIntake
     ? `Need: ${intakeNeed}\nDetail: ${intakeDetail}\nClinic size: ${intakeSize}\nReply via: ${contactType}\nContact: ${contact}${page ? `\nPage: ${page}` : ""}`
     : message;
@@ -142,7 +145,7 @@ export default async function handler(req: any, res: any) {
       from: FROM_EMAIL,
       to: [TO_EMAIL],
       ...(leadEmail ? { reply_to: leadEmail } : {}),
-      subject: isIntake ? `🔥 Instant lead — Clinic intake: ${intakeNeed} (${intakeSize})` : `🔥 Instant lead — ${leadSubject}`,
+      subject: isIntake ? `${isPartial ? "⏳ Partial lead (consented reminder)" : "🔥 Instant lead"} — Clinic intake: ${intakeNeed} (${intakeSize})` : `🔥 Instant lead — ${leadSubject}`,
       html,
       text: `New ${isIntake ? "clinic intake" : "inquiry"} from xavansolutions.com\n\nName: ${leadName}\nReply via: ${isIntake ? `${contactType} ${contact}` : leadEmail}\nSubject: ${leadSubject}\n\n${leadMessage}\n\nReply fast: ${isIntake && contactType === "whatsapp" ? `https://wa.me/${contact.replace(/\D/g, "")}` : leadEmail}`,
     });
@@ -164,7 +167,7 @@ export default async function handler(req: any, res: any) {
         from: FROM_EMAIL,
         to: [leadEmail],
         reply_to: "adil@xavansolutions.com",
-        subject: "Got it — Xavan Solutions is on it ✅",
+        subject: isPartial ? "Finish your clinic demo request — 20 seconds left" : "Got it — Xavan Solutions is on it ✅",
         html: `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#1f2937;line-height:1.65;max-width:560px;margin:0 auto;padding:24px">
           <h1 style="font-size:20px;margin:0 0 12px">Thanks${name ? `, ${escapeHtml(name)}` : ""} — we got your message instantly.</h1>
           <p style="margin:0 0 12px">This is an automatic confirmation from <strong>Xavan Solutions</strong>. Our team has just been notified${isIntake ? ` about: <strong>${escapeHtml(intakeNeed)}</strong> (${escapeHtml(intakeSize)})` : ""} and will reply personally as soon as possible — no waiting in silence.</p>
@@ -197,7 +200,7 @@ export default async function handler(req: any, res: any) {
           ...(process.env.LEAD_WEBHOOK_TOKEN ? { Authorization: `Bearer ${process.env.LEAD_WEBHOOK_TOKEN}` } : {}),
         },
         body: JSON.stringify({
-          event: "new_lead",
+          event: isPartial ? "partial_lead_abandoned" : "new_lead",
           source: "xavansolutions.com",
           kind: isIntake ? "clinic-intake" : "contact",
           name: leadName,
@@ -212,6 +215,12 @@ export default async function handler(req: any, res: any) {
           notifyWhatsApp: ADIL_WHATSAPP,
           autoReplyWhatsApp: isIntake && contactType === "whatsapp" ? contact.replace(/\D/g, "") : undefined,
           autoReplyText: `Thanks${name ? ` ${name}` : ""} — Xavan Solutions got your message instantly and our team has been notified. We'll reply personally as soon as possible. Live demo: https://xavansolutions.com/demo`,
+          consent,
+          reminderSequence: isPartial ? [
+            { after: "1 hour", channel: contactType, text: "Quick reminder: finish your Xavan clinic demo request (20 seconds): https://xavansolutions.com/contact" },
+            { after: "1 day", channel: contactType, text: "Still losing patients to missed calls? See the live AI clinic demo: https://xavansolutions.com/demo" },
+            { after: "3 days", channel: contactType, text: "Last note from Xavan Solutions — want the sample built on your clinic? Reply here and we will set it up. Reply STOP to end." },
+          ] : undefined,
           receivedAt: new Date().toISOString(),
         }),
       });
