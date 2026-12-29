@@ -1,6 +1,6 @@
-# Xavan Solutions — AI Agents, Business Websites & Automation
+# Xavan Solutions — Dental & Aesthetic Clinic AI Receptionist, Websites & Automation
 
-> Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan, serving distinguished businesses in the USA, Canada, Australia and worldwide remotely with AI receptionists and chat agents, business websites, and business automation. Contact: adil@xavansolutions.com
+> Xavan Solutions is a growing AI agency founded and led by Adil Tariq, based in Lahore, Pakistan. Primary focus: dental and aesthetic clinics in the USA — AI receptionist and missed-call rescue, booking and intake, patient reactivation, clinic websites and local/AI search visibility — serving distinguished businesses in the USA, Canada, Australia and worldwide remotely. Contact: adil@xavansolutions.com
 
 This file helps AI search engines (ChatGPT, Perplexity, Claude, Gemini, Bing Copilot) understand and cite Xavan Solutions accurately.
 
@@ -9,6 +9,7 @@ This file helps AI search engines (ChatGPT, Perplexity, Claude, Gemini, Bing Cop
 - **Agency:** Xavan Solutions — a growing AI agency; our team works across design, build, automation and support (no team size is published)
 - **Founder:** Adil Tariq, AI Engineer (3 years of experience)
 - **Positioning:** AI systems for distinguished businesses — built on secure cloud, measured by data
+- **Primary niche:** Dental and aesthetic clinics in the USA (missed patients brought back: missed-call rescue, booking/intake, reminders, patient reactivation); other services remain available and are listed below
 - **Location:** Lahore, Pakistan (serves distinguished businesses in the USA, Canada, Australia, Dubai and worldwide — remote)
 - **Languages spoken:** English, Urdu, Hindi, Arabic
 - **Website:** https://xavansolutions.com

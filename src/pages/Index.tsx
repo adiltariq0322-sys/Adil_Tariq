@@ -40,7 +40,7 @@ const Index = () => {
   // e.g. the /blog canonical. Reset to the homepage values on mount.
   useEffect(() => {
     document.title =
-      "Xavan Solutions — AI Agents, Business Websites & Automation";
+      "Dental & Aesthetic Clinic AI Receptionist | Xavan Solutions";
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical)
       canonical.setAttribute("href", "https://xavansolutions.com/");
@@ -48,7 +48,7 @@ const Index = () => {
     if (desc)
       desc.setAttribute(
         "content",
-        "Xavan Solutions is a growing AI agency. Our team builds AI receptionists and chat agents, business websites and automation for distinguished businesses — secure cloud, measured by data."
+        "AI receptionist for dental & aesthetic clinics in the USA, Canada & Australia: answers missed calls, books patients, reactivates dormant lists. Free demo."
       );
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl)
