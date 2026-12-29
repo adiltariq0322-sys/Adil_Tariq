@@ -29,6 +29,7 @@ import restaurantPhoneMd from "../content/blog/ai-phone-answering-for-restaurant
 import autoRepairMd from "../content/blog/ai-receptionist-for-auto-repair-shops.md?raw";
 import walkthrough3dMd from "../content/blog/3d-walkthrough-website-for-listings.md?raw";
 import gymReceptionistMd from "../content/blog/ai-receptionist-for-gyms.md?raw";
+import dentistAiSearchMd from "../content/blog/ai-search-optimization-for-dentists-get-recommended-by-chatgpt.md?raw";
 
 export type BlogPost = {
   slug: string;
@@ -373,6 +374,22 @@ export const blogPosts: BlogPost[] = [
     imageWidth: 2048,
     imageHeight: 1152,
     content: stripFrontmatter(gymReceptionistMd),
+  },
+  {
+    slug: "ai-search-optimization-for-dentists-get-recommended-by-chatgpt",
+    title:
+      "AI search optimization for dentists: how to get your dental practice recommended by ChatGPT",
+    excerpt:
+      "AI search optimization for dentists makes your practice easy for ChatGPT and Google AI to verify and name — here is what to fix first, without anyone guaranteeing a mention.",
+    date: "2026-12-29",
+    updated: "2026-12-29",
+    category: "AI SEO",
+    answer:
+      "Make your practice easy for AI tools to verify: complete Google Business Profile, consistent name/address/phone everywhere, one clear page per treatment, insurance and hours in readable text, and steady genuine reviews. No one can guarantee ChatGPT will recommend you.",
+    image: "/images/blog/businesses-in-chatgpt.webp",
+    imageWidth: 2048,
+    imageHeight: 1152,
+    content: stripFrontmatter(dentistAiSearchMd),
   },
 ];
 

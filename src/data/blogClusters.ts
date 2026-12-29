@@ -33,6 +33,7 @@ export const blogServiceCluster: Record<string, { href: string; label: string }>
   "ai-receptionist-for-auto-repair-shops": { href: "/missed-call-text-back", label: "Missed call text back" },
   "3d-walkthrough-website-for-listings": { href: "/ai-ugc-video-ads", label: "AI video ads, done for you" },
   "ai-receptionist-for-gyms": { href: "/ai-receptionist-for-small-business", label: "AI receptionist for small business" },
+  "ai-search-optimization-for-dentists-get-recommended-by-chatgpt": { href: "/ai-seo", label: "AI SEO — get found in AI answers" },
 };
 
 // Short title-tag overrides for posts whose editorial title has no
