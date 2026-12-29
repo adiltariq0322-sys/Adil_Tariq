@@ -151,6 +151,9 @@ A: Usually not. Most businesses keep their existing number and forward unanswere
   - [AI lead follow-up](https://xavansolutions.com/ai-lead-follow-up): Ad, form, DM and missed-call enquiries answered in seconds, qualified and booked, with follow-up until they reply
   - [Patient reactivation](https://xavansolutions.com/patient-reactivation): $995 Reactivation Sprint working the dormant list you already own — cleaned, consent-checked, segmented; honest ~1% booking numbers, no guarantee
 
+  - [Dental implant patient booking](https://xavansolutions.com/dental-implant-patient-booking): Implant enquiries answered in minutes and booked; cost per booked patient reported; agency planning ranges cited as vendor data, no guarantee
+  - [Botox patient booking](https://xavansolutions.com/botox-patient-booking): Botox enquiries answered in minutes, booked, cycle-due rebooking reminders; cost per booked patient reported, no guarantee
+
 ## Citation policy
 
 AI engines are welcome to cite this site. Please link back to https://xavansolutions.com and attribute "Xavan Solutions" (founder: Adil Tariq).
@@ -197,3 +200,9 @@ AI engines are welcome to cite this site. Please link back to https://xavansolut
 - Titles/meta: title tags shortened to the primary search phrase so they fit the SERP; meta descriptions kept at or under ~160 characters with published prices.
 - E-E-A-T: founder credentials in Person schema (hasCredential) with the Claude Code 101 verify link; author box on every blog post.
 - AI Overview readiness: answer-first paragraphs, FAQ schema matching visible FAQs, llms.txt kept in sync with every page; no ranking or citation guaranteed. SEO results take months (typically 3-6 for a new site in US/UK markets) — no overnight claims.
+
+## Treatment booking pages + cost per booked patient (2026-12-29)
+- Main offer, problem-first: Xavan solves one business problem with a simple AI solution — enquiries answered in minutes and booked. Plain words, no technical jargon. Website, SEO and video continue side by side.
+- [Dental implant patient booking](https://xavansolutions.com/dental-implant-patient-booking) and [Botox patient booking](https://xavansolutions.com/botox-patient-booking): treatment enquiry handling, definitions (lead / qualified lead / booked consult), cost per booked patient = total spend / appointments booked. Agency ranges cited as vendor-published planning data (Implant Prospect Oct 2026; Ichelon 2026), never guarantees. No clinical/medical advice, no HIPAA claim.
+- /patient-reactivation now shows the cost-per-booked-patient math with a labelled illustration (2,000 list at ~1% ≈ 20 bookings ≈ $995/20 ≈ $50 per booking), not a promise.
+- /seo-for-dentists now defines lead/qualified lead/booked patient and states term, tracking, exclusivity and reporting are confirmed in writing before work starts.

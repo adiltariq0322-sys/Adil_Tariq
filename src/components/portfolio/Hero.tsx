@@ -53,7 +53,7 @@ const Hero = memo(() => {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.45, duration: 0.55 }}
             >
-              AI receptionists, chat agents, signature websites and follow-up automation — so searches become calls, and calls become bookings. See a sample first, then judge a tailored demo before any commitment.
+              The problem is simple: enquiries come in, nobody answers in time, and the patient books somewhere else. We fix that one problem with a simple AI solution — every call and message answered in minutes and booked. See a sample first, then judge a tailored demo before any commitment.
             </motion.p>
 
             <motion.div

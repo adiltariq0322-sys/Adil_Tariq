@@ -3,7 +3,7 @@
     "slug": "seo-for-dentists",
     "label": "SEO for dentists",
     "group": "Industries",
-    "updatedAt": "2026-12-19"
+    "updatedAt": "2026-12-29"
   },
   {
     "slug": "missed-call-text-back",
@@ -87,7 +87,7 @@
     "slug": "local-seo",
     "label": "Local SEO",
     "group": "Growth",
-    "updatedAt": "2026-12-19"
+    "updatedAt": "2026-12-26"
   },
   {
     "slug": "ai-receptionist-vs-answering-service",
@@ -117,6 +117,18 @@
     "slug": "patient-reactivation",
     "label": "Patient & client reactivation",
     "group": "Systems",
-    "updatedAt": "2026-12-26"
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "slug": "dental-implant-patient-booking",
+    "label": "Dental implant patient booking",
+    "group": "Clinics",
+    "updatedAt": "2026-12-29"
+  },
+  {
+    "slug": "botox-patient-booking",
+    "label": "Botox patient booking",
+    "group": "Clinics",
+    "updatedAt": "2026-12-29"
   }
 ]
