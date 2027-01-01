@@ -106,7 +106,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "smart-school-management-system",
-    title: "Smart School Management System — QR Attendance, Fees, Results & Parent Dashboard",
+    title: "XavenTech — Smart School Management System: QR Attendance, Fees, Results & Parent Dashboard",
     category: "Web Development",
     secondaryCategories: ["Generative AI"],
     tagline: "School SaaS · QR Gate Attendance · Parent Dashboard, No App Install",

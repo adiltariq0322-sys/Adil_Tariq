@@ -22,7 +22,7 @@ export const TESTIMONIALS: Testimonial[] = [
     business: "Azeem Inspiration Institute",
     href: "https://www.azeeminspirationinstitute.com/",
     linkLabel: "azeeminspirationinstitute.com",
-    caseLine: "Paper registers → Smart School System live: QR attendance, fees and a parent dashboard.",
+    caseLine: "Paper registers → XavenTech live: QR attendance, fees and a parent dashboard.",
   },
   {
     quote:

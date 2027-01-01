@@ -337,7 +337,7 @@ export function BilingualPage() {
 const CASES = [
   {
     name: "Azeem Inspiration Institute",
-    kind: "Smart school system + institute website",
+    kind: "XavenTech school management system + institute website",
     href: "https://www.azeeminspirationinstitute.com/",
     linkLabel: "azeeminspirationinstitute.com",
     body: "A live school management system running the institute's daily work: admissions, attendance, fees, and a parent dashboard parents open with school, guardian mobile, roll number and password — no app to install. Owner and principal views are kept separate, so leadership sees counts and dates while the principal runs one school in detail.",
@@ -373,7 +373,7 @@ const CASES = [
 export function CaseStudiesPage() {
   usePageMeta(
     "Case Studies — Real Work, Labelled Honestly | Xavan Solutions",
-    "Real Xavan Solutions work with honest labels: a live smart school system, the EverShine e-commerce store, and portfolio video work for 360 ArkiDesign. No invented numbers.",
+    "Real Xavan Solutions work with honest labels: XavenTech, our live school management system, the EverShine e-commerce store, and portfolio video work for 360 ArkiDesign. No invented numbers.",
     "/case-studies"
   );
   return (
