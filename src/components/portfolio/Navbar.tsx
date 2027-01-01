@@ -7,7 +7,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 // Primary nav: five links only, agency standard. About / Skills / Contact
 // live in the mobile menu and footer so the desktop bar stays calm.
 const links = [
-  { label: "Services", href: "#services" },
+  { label: "Services", href: "/services" },
   { label: "Products", href: "#products" },
   { label: "Work", href: "#projects" },
   { label: "Blog", href: "/blog" },

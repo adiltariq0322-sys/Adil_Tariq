@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import ScrollProgress from "@/components/portfolio/ScrollProgress";
+import AmbientGlow from "@/components/portfolio/AmbientGlow";
 import Navbar from "@/components/portfolio/Navbar";
 import Hero from "@/components/portfolio/Hero";
 import SectionDivider from "@/components/portfolio/SectionDivider";
@@ -57,6 +58,9 @@ const Index = () => {
 
   return (
   <div className="gradient-bg-animated min-h-screen relative pb-20 sm:pb-0">
+    {/* Fixed neuron/constellation layer behind all sections (z-0);
+        main content paints above it at z-10. */}
+    <AmbientGlow />
     <ScrollProgress />
     <Navbar />
     <main className="relative z-10">
@@ -67,81 +71,81 @@ const Index = () => {
         {/* Proof early, right after the hero — the buyer sees real
             client words before the service list (CUBIG pattern). */}
         <SectionDivider />
-        <SectionReveal variant="fade-up">
+        <SectionReveal>
           <Testimonials />
         </SectionReveal>
 
         <SectionDivider />
-        <SectionReveal variant="scale">
+        <SectionReveal>
           <Services />
         </SectionReveal>
 
         <CtaBand headline="Not sure which system you need first?" sub="Book a private consultation — we find the one leak first, then show you a tailored demo." />
 
         <SectionDivider />
-        <SectionReveal variant="blur">
+        <SectionReveal>
           <ParallaxSection speed={0.15}>
             <About />
           </ParallaxSection>
         </SectionReveal>
 
         <SectionDivider />
-        <SectionReveal variant="fade-up">
+        <SectionReveal>
           <HowItWorks />
         </SectionReveal>
 
         <CtaBand headline="Your competitors are already answering every call. Are you?" sub="See exactly what it costs to fix that — published prices, no sales call required." />
 
         <SectionDivider />
-        <SectionReveal variant="fade-up">
+        <SectionReveal>
           <ServicesByIndustry />
         </SectionReveal>
 
         <SectionDivider />
-        <SectionReveal variant="fade-up">
+        <SectionReveal>
           <WaysIn />
         </SectionReveal>
 
         <SectionDivider />
-        <SectionReveal variant="fade-up">
+        <SectionReveal>
           <Products />
         </SectionReveal>
 
         <SectionDivider />
-        <SectionReveal variant="fade-up">
+        <SectionReveal>
           <ParallaxSection speed={0.15}>
             <AllProjects />
           </ParallaxSection>
         </SectionReveal>
 
         <SectionDivider />
-        <SectionReveal variant="slide-left">
+        <SectionReveal>
           <Skills />
         </SectionReveal>
 
         <CtaBand headline="Ready to be seen as the leader in your market?" sub="Begin with a private consultation and a bespoke demo crafted for your brand. You judge the result before any commitment." />
 
         <SectionDivider />
-        <SectionReveal variant="blur">
+        <SectionReveal>
           <FAQ />
         </SectionReveal>
 
         <CtaBand headline="Still deciding? Start with the sample." sub="No commitment — see how it works, then book a private consultation when you are ready." />
 
         <SectionDivider />
-        <SectionReveal variant="fade-up">
+        <SectionReveal>
           <LatestBlog />
         </SectionReveal>
 
         <SectionDivider />
-        <SectionReveal variant="blur">
+        <SectionReveal>
           <Contact />
         </SectionReveal>
 
         <Footer />
       </>
     </main>
-    <div className={`fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-border bg-background/95 backdrop-blur px-4 py-3 flex gap-3 transition-transform duration-300 ${showSticky ? "translate-y-0" : "translate-y-full pointer-events-none"}`}>
+    <div className={`fixed bottom-0 inset-x-0 z-40 sm:hidden border-t border-border bg-background/95 backdrop-blur px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] flex gap-3 transition-transform duration-300 ${showSticky ? "translate-y-0" : "translate-y-full pointer-events-none"}`}>
       <a href="#contact" data-cta="book-consultation" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm bg-primary text-primary-foreground font-heading font-semibold text-sm">Book a Clinic Demo · 20s</a>
       <a href="/demo" target="_blank" rel="noopener noreferrer" data-cta="see-sample" className="flex-1 text-center min-h-11 flex items-center justify-center rounded-sm border border-secondary/50 font-heading font-semibold text-sm text-foreground">See a Sample</a>
     </div>

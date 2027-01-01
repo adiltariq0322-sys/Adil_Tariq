@@ -24,7 +24,7 @@ const Row = () => (
     {items.map((t) => (
       <span
         key={t}
-        className="text-xs sm:text-sm font-body uppercase tracking-[0.2em] text-muted-foreground/70 whitespace-nowrap transition-colors duration-300 hover:text-neon-emerald"
+        className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] text-muted-foreground/70 whitespace-nowrap transition-colors duration-300 hover:text-neon-emerald"
       >
         {t}
       </span>

@@ -10,21 +10,20 @@ const Testimonials = memo(() => (
   <section id="testimonials" className="section-padding relative scroll-mt-20">
     <div className="max-w-6xl mx-auto">
       <motion.div
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-12 sm:mb-16"
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="text-center mb-10 sm:mb-12"
       >
-        <p className="text-xs sm:text-sm tracking-[0.3em] uppercase text-secondary mb-3 font-body">
+        <p className="eyebrow text-secondary mb-3">
           Client Words
         </p>
         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4">
           Real clients. Real words.
         </h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
-          Real clients, in their own words — follow the links and judge the
-          work yourself.
+        <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto px-2">
+          Published with permission. Follow each link to review the work directly.
         </p>
       </motion.div>
 
@@ -32,10 +31,10 @@ const Testimonials = memo(() => (
         {TESTIMONIALS.map((t, i) => (
           <motion.figure
             key={t.business}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
+            transition={{ duration: 0.52, delay: Math.min(i, 5) * 0.07, ease: [0.22, 1, 0.36, 1] }}
             className="glass-card-hover p-6 sm:p-8 relative flex flex-col overflow-hidden"
           >
             <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-secondary/45 to-transparent" />

@@ -16,6 +16,8 @@ export default {
       fontFamily: {
         heading: ["Space Grotesk Variable", "sans-serif"],
         body: ["DM Sans Variable", "sans-serif"],
+        serif: ["Georgia", "ui-serif", "'Times New Roman'", "serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",

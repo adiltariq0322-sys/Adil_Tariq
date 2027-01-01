@@ -295,7 +295,7 @@ const ClinicIntakeWidget = memo(() => {
   return (
     <>
       <motion.button initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} whileTap={{ scale: 0.96 }} onClick={() => setOpen(true)}
-        className="fixed bottom-24 sm:bottom-6 left-0 right-0 mx-auto w-fit z-50 min-h-[48px] rounded-full bg-primary text-primary-foreground border border-primary/70 shadow-elegant px-4 sm:px-5 font-heading font-semibold text-sm flex items-center gap-2 whitespace-nowrap"
+        className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] sm:bottom-6 left-0 right-0 mx-auto w-fit max-w-[calc(100vw-8.5rem)] sm:max-w-none z-50 min-h-[44px] sm:min-h-[48px] rounded-full bg-primary text-primary-foreground border border-primary/70 shadow-elegant px-3.5 sm:px-5 font-heading font-semibold text-[13px] sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap"
         aria-haspopup="dialog" aria-label="Start clinic intake, 4 quick steps">
         <ClipboardList size={18} /><span className="sm:hidden">Book Demo · 20s</span><span className="hidden sm:inline">Book a Clinic Demo · 20s</span>
       </motion.button>

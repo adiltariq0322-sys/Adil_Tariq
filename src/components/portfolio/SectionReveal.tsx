@@ -1,57 +1,41 @@
-import { useRef, memo } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { memo, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 interface SectionRevealProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
+  /**
+   * Kept for call-site compatibility. All variants now resolve to the same
+   * calm reveal (small rise, no blur, no scale, no long slide) \u2014 the old
+   * scroll-linked blur/scale variants caused jank and smeared text.
+   */
   variant?: "fade-up" | "scale" | "slide-left" | "slide-right" | "blur";
+  /** Optional extra delay in seconds; clamped so stagger stays <= 80ms. */
+  delay?: number;
 }
 
-const desktopVariants = {
-  "fade-up": { initialY: 50, initialScale: 1, initialX: 0, initialBlur: 0 },
-  scale: { initialY: 0, initialScale: 0.92, initialX: 0, initialBlur: 4 },
-  "slide-left": { initialY: 0, initialScale: 1, initialX: -60, initialBlur: 0 },
-  "slide-right": { initialY: 0, initialScale: 1, initialX: 60, initialBlur: 0 },
-  blur: { initialY: 25, initialScale: 0.98, initialX: 0, initialBlur: 8 },
-};
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const mobileVariants = {
-  "fade-up": { initialY: 24, initialScale: 1, initialX: 0, initialBlur: 0 },
-  scale: { initialY: 0, initialScale: 0.96, initialX: 0, initialBlur: 0 },
-  "slide-left": { initialY: 16, initialScale: 1, initialX: 0, initialBlur: 0 },
-  "slide-right": { initialY: 16, initialScale: 1, initialX: 0, initialBlur: 0 },
-  blur: { initialY: 16, initialScale: 0.99, initialX: 0, initialBlur: 0 },
-};
-
-const SectionReveal = memo(({ children, className = "", variant = "fade-up" }: SectionRevealProps) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const isMobile = useIsMobile();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.92", "start 0.45"],
-  });
-
-  const config = isMobile ? mobileVariants[variant] : desktopVariants[variant];
-  // Buttery smooth spring: lower stiffness + higher damping = less bouncy, more elegant
-  const progress = useSpring(scrollYProgress, { stiffness: 60, damping: 28, mass: 0.8 });
-
-  const opacity = useTransform(progress, [0, 1], [0, 1]);
-  const y = useTransform(progress, [0, 1], [config.initialY, 0]);
-  const x = useTransform(progress, [0, 1], [config.initialX, 0]);
-  const scale = useTransform(progress, [0, 1], [config.initialScale, 1]);
-  const blur = useTransform(progress, [0, 1], [config.initialBlur, 0]);
-  const filterStr = useTransform(blur, (v) => v > 0.5 ? `blur(${v}px)` : "none");
+/**
+ * SectionReveal \u2014 one-shot whileInView reveal.
+ * Transform + opacity only: y 20px, 520ms, ease [0.22, 1, 0.36, 1].
+ * Fires once, slightly before the section is fully in view, and renders
+ * statically under prefers-reduced-motion.
+ */
+const SectionReveal = memo(({ children, className = "", delay = 0 }: SectionRevealProps) => {
+  const reduceMotion = useReducedMotion();
+  const clampedDelay = Math.min(Math.max(delay, 0), 0.08);
 
   return (
-    <div ref={ref} className={className}>
-      <motion.div
-        style={{ opacity, y, x, scale, filter: filterStr }}
-        className="will-change-transform backface-hidden"
-      >
-        {children}
-      </motion.div>
-    </div>
+    <motion.div
+      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.52, delay: clampedDelay, ease: EASE }}
+    >
+      {children}
+    </motion.div>
   );
 });
 

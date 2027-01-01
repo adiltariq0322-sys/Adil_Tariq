@@ -18,6 +18,7 @@ const BlogPost = lazy(() => import("./pages/BlogPost.tsx"));
 const Quote = lazy(() => import("./pages/Quote.tsx"));
 const ServicePage = lazy(() => import("./pages/ServicePage.tsx"));
 const Pricing = lazy(() => import("./pages/Pricing.tsx"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage.tsx"));
 const ContactPage = lazy(() => import("./pages/ContactPage.tsx"));
 const MissedCallCalculator = lazy(() => import("./pages/MissedCallCalculator.tsx"));
 const DemoPage = lazy(() => import("./pages/TrustPages.tsx").then(m => ({ default: m.DemoPage })));
@@ -44,8 +45,15 @@ function GlobalContactWidgets() {
   if (!ready || pathname === "/adilgpt") return null;
   return (
     <Suspense fallback={null}>
-      <WhatsAppButton />
-      <ClinicIntakeWidget />
+      {/* Homepage stays clean (Adil, 2027-01-01): no WhatsApp floating
+          button, no floating trio \u2014 one clean intake CTA + chat.
+          WhatsApp floating remains on sub-pages, and WhatsApp links in
+          contact/footer content are untouched. */}
+      {pathname !== "/" && pathname !== "/services" && <WhatsAppButton />}
+      {/* Homepage: ClinicIntake pill hidden too \u2014 the hero carries the
+          booking CTA, leaving "Ask Xavan AI" as the single floating
+          element. Intake remains on sub-pages. */}
+      {pathname !== "/" && pathname !== "/services" && <ClinicIntakeWidget />}
       <AIChatbot />
     </Suspense>
   );
@@ -200,12 +208,12 @@ function FaqSchemaGuard() {
   return null;
 }
 
-const isMobile =
-  typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
-
 const App = () => (
   <MotionConfig
-    reducedMotion={isMobile ? "always" : "user"}
+    // Respect the visitor's own setting on every screen size. The old
+    // mobile "always" disabled all transform animation on phones even
+    // for visitors who never asked for reduced motion.
+    reducedMotion="user"
     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
   >
   <QueryClientProvider client={queryClient}>
@@ -226,6 +234,7 @@ const App = () => (
               <Route path="/blog/:slug" element={<BlogPost />} />
               <Route path="/quote" element={<Quote />} />
               <Route path="/pricing" element={<Pricing />} />
+              <Route path="/services" element={<ServicesPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/missed-call-calculator" element={<MissedCallCalculator />} />
               <Route path="/demo" element={<DemoPage />} />

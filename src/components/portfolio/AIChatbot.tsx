@@ -215,19 +215,20 @@ const AIChatbot = memo(() => {
       <AnimatePresence>
         {!open && (
           <motion.button
-            initial={{ scale: 0, opacity: 0 }}
+            initial={{ scale: 0.92, opacity: 0.35 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0, opacity: 0 }}
+            exit={{ scale: 0.92, opacity: 0 }}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.94 }}
             transition={{ type: "spring", stiffness: 260, damping: 20 }}
             onClick={() => setOpen(true)}
-            className="fixed bottom-20 right-4 sm:bottom-24 sm:right-6 z-50"
-            aria-label="Open AI Chat"
+            className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] right-3 sm:bottom-24 sm:right-6 z-50"
+            aria-label="Ask Xavan AI"
           >
-            <span className="relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-lg bg-primary border border-primary/70 shadow-elegant">
-              <Bot size={26} className="text-primary-foreground" />
-              <span className="absolute -top-1 -right-1 w-3 h-3 bg-secondary rounded-full border-2 border-background" />
+            <span className="relative flex items-center gap-2 min-h-[48px] rounded-full bg-primary border border-primary/70 shadow-elegant pl-4 pr-5 py-3">
+              <Bot size={20} className="text-primary-foreground shrink-0" aria-hidden="true" />
+              <span className="font-heading font-semibold text-sm text-primary-foreground whitespace-nowrap">Ask Xavan AI</span>
+              <span className="absolute -top-1 -right-1 w-3 h-3 bg-secondary rounded-full border-2 border-background" aria-hidden="true" />
             </span>
           </motion.button>
         )}
@@ -257,10 +258,10 @@ const AIChatbot = memo(() => {
                     <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-secondary rounded-full border-2 border-card" />
                   </div>
                   <div className="leading-tight">
-                    <div className="text-[15px] font-bold text-foreground">Xavan Solutions — AI Assistant</div>
+                    <div className="text-[15px] font-bold text-foreground">Ask Xavan AI</div>
                     <div className="text-[11px] text-muted-foreground flex items-center gap-1.5 mt-0.5">
                       <span className={`w-1.5 h-1.5 rounded-full ${chatAvailable ? "bg-secondary" : "bg-muted-foreground"}`} />
-                      AI Assistant · {isStreaming ? "Typing…" : chatAvailable ? "Online" : "Offline"}
+                      Xavan Solutions · {isStreaming ? "Typing…" : chatAvailable ? "Online" : "Offline"}
                     </div>
                   </div>
                 </div>
