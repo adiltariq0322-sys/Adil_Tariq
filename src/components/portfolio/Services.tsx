@@ -28,48 +28,48 @@ export const CLINIC_SERVICES: ClinicService[] = [
   {
     number: "01",
     icon: AudioLines,
-    title: "AI Receptionist & Booking",
-    desc: "Every call answered promptly, day and night, with appointments booked directly into your calendar.",
+    title: "AI Voice Reception & Intelligent Booking",
+    desc: "A composed voice presence for your clinic — every call received with care, every appointment secured in your calendar, around the clock.",
     href: "/dental-answering-service",
   },
   {
     number: "02",
     icon: Bot,
-    title: "Chat & WhatsApp Agents",
-    desc: "Website and WhatsApp enquiries answered in minutes, in your clinic's voice, with a human hand-off when needed.",
+    title: "Conversational Patient Engagement",
+    desc: "Thoughtful, immediate responses across your website and WhatsApp, in your clinic's own voice — with a seamless human hand-off whenever it matters.",
     href: "/ai-lead-follow-up",
   },
   {
     number: "03",
     icon: CalendarClock,
-    title: "Patient Reactivation & Follow-Up",
-    desc: "Dormant patients and unscheduled treatment plans followed up systematically, so quiet lists become booked appointments.",
+    title: "Patient Reactivation Systems",
+    desc: "A considered programme that reawakens dormant patients and unscheduled treatment plans, returning quiet lists to a full diary.",
     href: "/patient-reactivation",
   },
   {
     number: "04",
     icon: Globe,
-    title: "Clinic Websites",
-    desc: "A composed, fast website that presents your clinic with authority and turns visits into enquiries.",
+    title: "Conversion-Focused Clinic Websites",
+    desc: "A refined digital presence that presents your clinic with authority and quietly converts discerning visitors into enquiries.",
     href: "/dental-website-design",
   },
   {
     number: "05",
     icon: Search,
-    title: "Local SEO & AI Search",
-    desc: "Visibility where patients now look first — Google Maps, local search and AI answers — measured and reported plainly.",
+    title: "Local Visibility & AI Search Presence",
+    desc: "Prominence where patients now look first — Google Maps, local discovery and AI answers — measured with clarity and reported with candour.",
     href: "/seo-for-dentists",
   },
   {
     number: "06",
     icon: Clapperboard,
-    title: "Video Ads & Social",
-    desc: "Short-form video and social content produced to a professional standard and measured on enquiries, not views.",
+    title: "Growth Content & Video Studio",
+    desc: "Short-form film and social content produced to an exacting standard, and judged on enquiries generated — never on views alone.",
     href: "/ai-ugc-video-ads",
   },
 ];
 
-export const ALSO_AVAILABLE = ["Automation", "Integrations", "Mobile apps"] as const;
+export const ALSO_AVAILABLE = ["Workflow Automation", "Systems Integration", "Mobile Applications"] as const;
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
