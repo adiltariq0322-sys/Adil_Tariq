@@ -18,7 +18,7 @@ const ServicesPage = () => {
     if (desc)
       desc.setAttribute(
         "content",
-        "Six systems for dental and aesthetic clinics: AI receptionist and booking, chat and WhatsApp agents, patient reactivation, clinic websites, local SEO and AI search, and video ads.",
+        "Six systems for dental and aesthetic clinics: AI voice reception and intelligent booking, conversational patient engagement, patient reactivation systems, conversion-focused clinic websites, local visibility and AI search presence, and a growth content and video studio.",
       );
   }, []);
 
